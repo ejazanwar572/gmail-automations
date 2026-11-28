@@ -89,5 +89,21 @@ class AlertIngestionTests(unittest.TestCase):
             self.assertIn("Gmail token refresh failed", str(ctx.exception))
 
 
+    def test_load_credentials_strips_whitespace_and_extra_quotes(self):
+        from unittest.mock import MagicMock, patch
+        mock_creds_class = MagicMock()
+        with patch.dict("os.environ", {"GMAIL_CREDENTIALS": json.dumps({
+            "client_id": " my_client_id  ",
+            "client_secret": " \"my_client_secret\" ",
+            "refresh_token": " \x27my_refresh_token\x27 ",
+        })}):
+            ai.load_credentials(Path("/nonexistent"), mock_creds_class)
+            mock_creds_class.assert_called_once()
+            _, kwargs = mock_creds_class.call_args
+            self.assertEqual(kwargs["client_id"], "my_client_id")
+            self.assertEqual(kwargs["client_secret"], "my_client_secret")
+            self.assertEqual(kwargs["refresh_token"], "my_refresh_token")
+
+
 if __name__ == "__main__":
     unittest.main()

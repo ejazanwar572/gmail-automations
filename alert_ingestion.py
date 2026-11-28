@@ -135,15 +135,22 @@ def load_credentials(
                 if subkey in flat and isinstance(flat[subkey], dict):
                     flat.update(flat[subkey])
 
+            def clean_str(val: Any) -> Any:
+                if isinstance(val, str):
+                    val = val.strip()
+                    while len(val) >= 2 and ((val[0] == chr(34) and val[-1] == chr(34)) or (val[0] == chr(39) and val[-1] == chr(39))):
+                        val = val[1:-1].strip()
+                return val
+
             def get_field(*names, default=None):
                 for n in names:
                     if n in flat and flat[n]:
-                        return flat[n]
+                        return clean_str(flat[n])
                     if n.lower() in flat and flat[n.lower()]:
-                        return flat[n.lower()]
+                        return clean_str(flat[n.lower()])
                     if n.upper() in flat and flat[n.upper()]:
-                        return flat[n.upper()]
-                return default
+                        return clean_str(flat[n.upper()])
+                return clean_str(default) if default is not None else default
 
             client_id = get_field("client_id")
             client_secret = get_field("client_secret")
