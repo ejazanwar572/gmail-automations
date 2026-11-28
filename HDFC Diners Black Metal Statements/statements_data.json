@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:57:56.554319",
+  "generated_at": "2026-11-28T23:59:10.961440",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
