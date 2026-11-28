@@ -619,5 +619,14 @@
     "message_id": "1a21d365245118e8",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 1399.3,
+    "date": "2026-11-28",
+    "email_date": "2026-11-28T12:47:51+05:30",
+    "merchant": "HENNES N MAURITZ",
+    "message_id": "1a221047c1c768d9",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T05:49:24.831813",
+  "generated_at": "2026-11-28T21:56:44.591841",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
@@ -2635,6 +2635,15 @@
       "date": "2026-11-27",
       "merchant": "RELIANCE DIGITAL",
       "amount": 121990.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
+    },
+    {
+      "date": "2026-11-28",
+      "merchant": "HENNES N MAURITZ",
+      "amount": 1399.3,
       "type": "debit",
       "source": "gmail-api-unbilled",
       "card_ending": "2360",

@@ -754,5 +754,23 @@
     "message_id": "1a21be81c38b2631",
     "source": "gmail-api",
     "subject": "Credit Card Transaction Alert"
+  },
+  {
+    "amount": 798.0,
+    "date": "2026-11-28",
+    "email_date": "2026-11-28T07:54:38+00:00",
+    "merchant": "LIFE STYLE INTERNATION",
+    "message_id": "1a221262ece18812",
+    "source": "gmail-api",
+    "subject": "Credit Card Transaction Alert"
+  },
+  {
+    "amount": 2060.87,
+    "date": "2026-11-28",
+    "email_date": "2026-11-28T08:44:00+00:00",
+    "merchant": "MAX HYPERMARKET INDIA",
+    "message_id": "1a2215361905505d",
+    "source": "gmail-api",
+    "subject": "Credit Card Transaction Alert"
   }
 ]
