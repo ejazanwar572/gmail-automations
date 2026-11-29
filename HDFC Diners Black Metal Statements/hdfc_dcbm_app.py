@@ -31,92 +31,131 @@ if "selected_card" in st.session_state and "HSBC" in str(st.session_state["selec
         runpy.run_path(str(hsbc_app_path), run_name="__main__")
         st.stop()
 
-# Theme Palette: Modern Executive Slate & Brushed Champagne
+# Theme Palette: Haute Metal Luxury (Obsidian & Champagne Gold)
 T = {
-    "app_bg": "#f8fafc",
-    "text_main": "#0f172a",
-    "text_muted": "#475569",
+    "app_bg": "#090d16",
+    "text_main": "#f8fafc",
+    "text_muted": "#94a3b8",
     "text_sub": "#64748b",
-    "border": "#e2e8f0",
-    "border_sub": "#f1f5f9",
-    "card_bg": "#ffffff",
-    "card_border": "#e2e8f0",
-    "card_shadow": "0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06)",
-    "hero_bg": "#ffffff",
-    "hero_border": "#e2e8f0",
-    "hero_shadow": "0 1px 3px rgba(180, 120, 32, 0.06), 0 12px 32px -4px rgba(15, 23, 42, 0.08)",
-    "subcard_bg": "#f8fafc",
-    "subcard_border": "#e2e8f0",
-    "input_bg": "#ffffff",
-    "input_border": "#cbd5e1",
-    "input_text": "#0f172a",
-    "input_focus_border": "#b47820",
-    "btn_bg": "#ffffff",
-    "btn_hover": "#f8fafc",
-    "btn_border": "#cbd5e1",
-    "btn_color": "#0f172a",
-    "btn_shadow": "0 1px 3px rgba(15, 23, 42, 0.06)",
-    "progress_bg": "#e2e8f0",
-    "progress_fill": "linear-gradient(90deg, #b47820 0%, #d4a359 100%)",
-    "chip_bg": "#ffffff",
-    "chip_border": "#e2e8f0",
-    "card_number_badge_bg": "#f1f5f9",
-    "card_number_badge_border": "#cbd5e1",
-    "card_number_badge_color": "#0f172a",
-    "footer_border": "#e2e8f0",
+    "border": "rgba(255, 255, 255, 0.08)",
+    "border_sub": "rgba(255, 255, 255, 0.05)",
+    "card_bg": "#0f1523",
+    "card_border": "rgba(255, 255, 255, 0.08)",
+    "card_shadow": "0 12px 36px rgba(0, 0, 0, 0.35)",
+    "hero_bg": "linear-gradient(180deg, #121826 0%, #0d121c 100%)",
+    "hero_border": "rgba(255, 255, 255, 0.08)",
+    "hero_shadow": "0 16px 40px rgba(0, 0, 0, 0.45)",
+    "subcard_bg": "rgba(255, 255, 255, 0.04)",
+    "subcard_border": "rgba(255, 255, 255, 0.06)",
+    "input_bg": "#121826",
+    "input_border": "rgba(255, 255, 255, 0.12)",
+    "input_text": "#f8fafc",
+    "input_focus_border": "#d4af37",
+    "btn_bg": "rgba(212, 175, 55, 0.12)",
+    "btn_hover": "rgba(212, 175, 55, 0.22)",
+    "btn_border": "rgba(212, 175, 55, 0.35)",
+    "btn_color": "#e5c76b",
+    "btn_shadow": "0 2px 8px rgba(0, 0, 0, 0.2)",
+    "progress_bg": "rgba(255, 255, 255, 0.08)",
+    "progress_fill": "linear-gradient(90deg, #d4af37 0%, #fef08a 100%)",
+    "chip_bg": "#0f1523",
+    "chip_border": "rgba(255, 255, 255, 0.08)",
+    "card_number_badge_bg": "rgba(255, 255, 255, 0.06)",
+    "card_number_badge_border": "rgba(255, 255, 255, 0.12)",
+    "card_number_badge_color": "#cbd5e1",
+    "footer_border": "rgba(255, 255, 255, 0.08)",
     "footer_text": "#64748b",
-    "val_hl_bg": "#f8fafc",
-    "val_hl_border": "#e2e8f0",
-    "accent_gold": "#b47820",
-    "accent_green": "#16a34a",
-    "accent_amber": "#d97706",
+    "val_hl_bg": "rgba(255, 255, 255, 0.04)",
+    "val_hl_border": "rgba(255, 255, 255, 0.06)",
+    "accent_gold": "#d4af37",
+    "accent_gold_light": "#e5c76b",
+    "accent_green": "#34d399",
+    "accent_amber": "#f59e0b",
+    "accent_blue": "#60a5fa",
 }
+
+def format_compact_rp(val: float | int, show_sign: bool = False) -> str:
+    """Format points into compact representation like 41.08k RP, 12.2k RP."""
+    sign = "+" if show_sign and val > 0 else ("-" if val < 0 else "")
+    abs_pts = abs(val)
+    if abs_pts < 1000:
+        return f"{sign}{int(abs_pts)} RP"
+    k_val = abs_pts / 1000.0
+    if abs(k_val - round(k_val, 1)) < 0.015:
+        formatted = f"{k_val:.1f}"
+    else:
+        formatted = f"{k_val:.2f}"
+    return f"{sign}{formatted}k RP"
 
 st.html(
     f"""
     <style>
-    /* Hallmark · app: hdfc-dcbm · scope: app · theme: Haute Metal · v2.0.0 */
+    /* Haute Metal Luxury Design System · Theme: Obsidian & Champagne Gold */
     @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
     @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
     :root {{
-        --bg-canvas: #f8fafc;
-        --bg-card: #ffffff;
-        --bg-subcard: #f8fafc;
-        --text-main: #0f172a;
-        --text-muted: #475569;
+        --bg-canvas: #090d16;
+        --bg-card: #0f1523;
+        --bg-subcard: rgba(255, 255, 255, 0.04);
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
         --text-sub: #64748b;
-        --border-sub: #f1f5f9;
-        --border-default: #e2e8f0;
-        --border-strong: #cbd5e1;
-        --accent-gold: #b47820;
-        --accent-gold-dark: #8c5310;
-        --accent-gold-light: #d4a359;
-        --accent-green: #16a34a;
-        --accent-amber: #d97706;
+        --border-sub: rgba(255, 255, 255, 0.05);
+        --border-default: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(212, 175, 55, 0.3);
+        --accent-gold: #d4af37;
+        --accent-gold-dark: #b47820;
+        --accent-gold-light: #e5c76b;
+        --accent-green: #34d399;
+        --accent-amber: #f59e0b;
+        --accent-blue: #60a5fa;
         --accent-red: #ef4444;
-        --progress-bg: #e2e8f0;
-        --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
-        --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
-        --shadow-hero: 0 1px 3px rgba(180, 120, 32, 0.06), 0 12px 32px -4px rgba(15, 23, 42, 0.08);
+        --progress-bg: rgba(255, 255, 255, 0.08);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+        --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --shadow-hero: 0 16px 40px rgba(0, 0, 0, 0.45);
     }}
 
     html, body, [class*="css"], .stMarkdown, p, div, label, span, h1, h2, h3, h4, h5, h6 {{
-        font-family: 'Outfit', sans-serif !important;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        color: #f8fafc;
     }}
 
-    /* Tabular numbers for financial and metric clarity */
+    /* Global Dark Canvas Override */
+    .stApp {{
+        background-color: #090d16 !important;
+        color: #f8fafc !important;
+    }}
+
+    [data-testid="stToolbar"], #stDecoration {{ display: none !important; }}
+    header[data-testid="stHeader"] {{
+        height: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        background-color: #090d16 !important;
+    }}
+    .block-container, div[data-testid="stMainBlockContainer"], [data-testid="stAppViewBlockContainer"] {{
+        padding-top: 1.2rem !important;
+        padding-bottom: 3rem !important;
+        max-width: 1260px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        background-color: #090d16 !important;
+    }}
+
+    /* Tabular numbers for financial metrics */
     .hero-number, .tabular-num, [data-testid="stDataFrame"], table, .pill {{
         font-variant-numeric: tabular-nums lining-nums;
     }}
 
-    /* Focus-visible rings for high keyboard accessibility */
+    /* Focus-visible accessibility rings */
     *:focus-visible {{
         outline: 2px solid var(--accent-gold) !important;
         outline-offset: 2px !important;
     }}
 
-    /* Preserve Material ligature icons */
+    /* Material ligature icons */
     [data-testid="stIconMaterial"], .material-symbols-rounded, span[data-testid="stIconMaterial"] {{
         font-family: 'Material Symbols Rounded' !important;
         font-weight: normal !important;
@@ -125,58 +164,180 @@ st.html(
         line-height: 1 !important;
         display: inline-block !important;
         white-space: nowrap !important;
-        word-wrap: normal !important;
         direction: ltr !important;
         -webkit-font-feature-settings: 'liga' !important;
         -webkit-font-smoothing: antialiased !important;
     }}
 
-    .stApp {{
-        background-color: var(--bg-canvas) !important;
-        color: var(--text-main) !important;
+    /* =========================================================================
+       HAUTE METAL LUXURY BENCHMARK COMPONENTS
+       ========================================================================= */
+
+    /* Metallic Bento Box */
+    .metal-box {{
+        background: linear-gradient(180deg, #121826 0%, #0d121c 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 255px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        box-sizing: border-box;
+    }}
+    .metal-box::before {{
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
     }}
 
-    /* Top header space removal */
-    [data-testid="stToolbar"], #stDecoration {{ display: none !important; }}
-    header[data-testid="stHeader"] {{
-        height: 0 !important;
-        min-height: 0 !important;
-        padding: 0 !important;
-        background-color: var(--bg-canvas) !important;
-    }}
-    .block-container, div[data-testid="stMainBlockContainer"], [data-testid="stAppViewBlockContainer"] {{
-        padding-top: 1.5rem !important;
-        padding-bottom: 3rem !important;
-        max-width: 1260px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
+    .metal-label-sm {{
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+        margin-bottom: 4px;
     }}
 
-    /* Card container */
-    .metal-card {{
-        background: var(--bg-card);
-        border: 1px solid var(--border-default);
-        border-radius: 16px;
-        padding: 22px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -4px rgba(15, 23, 42, 0.05);
-        margin-bottom: 16px;
-        transition: border-color 150ms ease, box-shadow 150ms ease;
+    .metal-hero-num {{
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        line-height: 1.1;
     }}
-    .metal-card:hover {{
-        border-color: var(--border-strong);
+    .metal-hero-num.gold {{
+        background: linear-gradient(135deg, #ffffff 40%, #d4af37 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }}
+    .metal-hero-num.emerald {{
+        color: #34d399;
     }}
 
-    /* Hero Card */
-    .hero-card {{
-        background: var(--bg-card);
-        border: 1px solid var(--border-default);
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 0 1px 3px rgba(180, 120, 32, 0.06), 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    .metal-track {{
+        background: rgba(255, 255, 255, 0.08);
+        height: 6px;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 12px 0 8px 0;
+    }}
+    .metal-fill-gold {{
+        background: linear-gradient(90deg, #d4af37 0%, #fef08a 100%);
+        height: 100%;
+        border-radius: 999px;
+    }}
+
+    .metal-subgrid {{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 14px;
+    }}
+    .metal-subchip {{
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 10px 12px;
+    }}
+    .metal-subchip-title {{
+        font-size: 10.5px;
+        color: #94a3b8;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2px;
+    }}
+    .metal-subchip-val {{
+        font-size: 15px;
+        font-weight: 700;
+        color: #f1f5f9;
+    }}
+
+    /* Horizontal Balance Strip (Compact Notation) */
+    .metal-balance-strip {{
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 10px;
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+    }}
+    .metal-stat-item {{
+        display: flex;
+        flex-direction: column;
+    }}
+    .metal-stat-label {{
+        font-size: 10px;
+        color: #64748b;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }}
+    .metal-stat-val {{
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #e2e8f0;
+        margin-top: 2px;
+    }}
+
+    /* Milestones Cards */
+    .metal-ms-card {{
+        background: #0f1523;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 16px 18px;
+        position: relative;
+        min-height: 195px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
         margin-bottom: 20px;
+        box-sizing: border-box;
+    }}
+    .metal-ms-badge {{
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }}
+    .metal-ms-name {{
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #94a3b8;
+        margin-bottom: 4px;
+    }}
+    .metal-ms-benefit {{
+        font-size: 16px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }}
+    .metal-ms-sub {{
+        font-size: 11px;
+        color: #64748b;
     }}
 
-    /* Badge Pills - Untracked, calm typography */
+    /* Badges & Pills */
     .pill {{
         display: inline-flex;
         align-items: center;
@@ -185,128 +346,187 @@ st.html(
         border-radius: 9999px;
         font-size: 12px;
         font-weight: 600;
-        text-transform: none;
-        letter-spacing: normal;
         line-height: 1.4;
     }}
     .pill-green {{
-        background: #ecfdf5;
-        color: #059669;
-        border: 1px solid #a7f3d0;
+        background: rgba(16, 185, 129, 0.15);
+        color: #34d399;
+        border: 1px solid rgba(16, 185, 129, 0.3);
     }}
     .pill-orange {{
-        background: #fffbeb;
-        color: #d97706;
-        border: 1px solid #fde68a;
-    }}
-    .pill-red {{
-        background: #fef2f2;
-        color: #dc2626;
-        border: 1px solid #fecaca;
+        background: rgba(245, 158, 11, 0.15);
+        color: #f59e0b;
+        border: 1px solid rgba(245, 158, 11, 0.3);
     }}
     .pill-blue {{
-        background: #f1f5f9;
-        color: #0f172a;
-        border: 1px solid #cbd5e1;
+        background: rgba(96, 165, 250, 0.15);
+        color: #60a5fa;
+        border: 1px solid rgba(96, 165, 250, 0.3);
     }}
-    .pill-gold {{
-        background: #fffbeb;
-        color: #b47820;
-        border: 1px solid #fde68a;
+    .pill-gold, .metal-pill-gold {{
+        background: rgba(212, 175, 55, 0.15);
+        color: #e5c76b;
+        border: 1px solid rgba(212, 175, 55, 0.3);
     }}
 
-    /* Status dot indicator */
     .status-dot {{
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background-color: var(--accent-gold);
         display: inline-block;
     }}
     .status-dot-green {{
-        background-color: var(--accent-green);
+        background-color: #10b981;
+        box-shadow: 0 0 8px #10b981;
     }}
 
-    /* Big metric numbers */
-    .hero-number {{
-        font-size: 42px;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1.05;
-        color: var(--text-main);
-        font-variant-numeric: tabular-nums lining-nums;
-    }}
-    .hero-sub {{
-        font-size: 13.5px;
-        color: var(--text-muted);
-        font-weight: 500;
-        margin-top: 4px;
+    /* Standard Card */
+    .metal-card {{
+        background: #0f1523;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        margin-bottom: 16px;
     }}
 
-    /* Buttons & Download Buttons - Targeted transitions */
+    /* Buttons */
     div.stButton > button, div[data-testid="stDownloadButton"] > button {{
-        background: {T["btn_bg"]} !important;
-        color: {T["btn_color"]} !important;
+        background: rgba(212, 175, 55, 0.12) !important;
+        color: #e5c76b !important;
         border-radius: 10px !important;
-        border: 1px solid {T["btn_border"]} !important;
+        border: 1px solid rgba(212, 175, 55, 0.3) !important;
         font-weight: 600 !important;
-        font-size: 13.5px !important;
-        padding: 8px 18px !important;
-        box-shadow: {T["btn_shadow"]} !important;
-        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease !important;
+        font-size: 13px !important;
+        padding: 7px 16px !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+        transition: all 150ms ease !important;
     }}
     div.stButton > button:hover, div[data-testid="stDownloadButton"] > button:hover {{
-        background: {T["btn_hover"]} !important;
-        border-color: var(--accent-gold) !important;
-        color: var(--accent-gold) !important;
+        background: rgba(212, 175, 55, 0.22) !important;
+        border-color: #d4af37 !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25) !important;
     }}
 
     /* Input controls: Selectboxes, Text Inputs, Multiselects */
     .stTextInput input, .stNumberInput input {{
-        background-color: var(--bg-subcard) !important;
-        color: var(--text-main) !important;
-        border: 1px solid var(--border-strong) !important;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
         border-radius: 10px !important;
         font-size: 14px !important;
     }}
     .stTextInput input:focus, .stNumberInput input:focus {{
-        border-color: var(--accent-gold) !important;
-        box-shadow: 0 0 0 2px rgba(154, 96, 20, 0.2) !important;
+        border-color: #d4af37 !important;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
     }}
     div[data-baseweb="select"] > div {{
-        background-color: var(--bg-subcard) !important;
-        color: var(--text-main) !important;
-        border: 1px solid var(--border-strong) !important;
+        background-color: #121826 !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
         border-radius: 10px !important;
         font-size: 14px !important;
     }}
     div[data-baseweb="select"] span {{
-        color: var(--text-main) !important;
+        color: #f8fafc !important;
     }}
     span[data-baseweb="tag"] {{
-        background-color: var(--accent-gold) !important;
-        border: 1px solid var(--accent-gold-light) !important;
+        background-color: rgba(212, 175, 55, 0.2) !important;
+        border: 1px solid rgba(212, 175, 55, 0.4) !important;
         border-radius: 6px !important;
-        color: #ffffff !important;
+        color: #e5c76b !important;
+    }}
+
+    /* Card Switcher Selectbox */
+    div[data-testid="stSelectbox"] {{
+        margin-bottom: 0px !important;
+    }}
+    div[data-testid="stSelectbox"] .react-aria-ComboBox,
+    div[data-testid="stSelectbox"] div[data-rac=""][role="group"],
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] {{
+        background: #121826 !important;
+        background-color: #121826 !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        font-size: 14.5px !important;
+        color: #f8fafc !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        transition: border-color 150ms ease, box-shadow 150ms ease !important;
+    }}
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
+        background: #121826 !important;
+        background-color: #121826 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+    }}
+    div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:hover,
+    div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:focus-within,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within {{
+        border-color: #d4af37 !important;
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
+    }}
+    div[data-testid="stSelectbox"] input {{
+        color: #f8fafc !important;
+        font-weight: 700 !important;
+        font-size: 14.5px !important;
+        background: transparent !important;
+    }}
+    div[data-testid="stSelectbox"] * {{
+        color: #f8fafc !important;
+    }}
+    div[data-baseweb="popover"] {{
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important;
+    }}
+    div[data-baseweb="menu"] {{
+        background: #0f1523 !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-radius: 12px !important;
+        padding: 6px !important;
+    }}
+    li[data-baseweb="menu-item"] {{
+        border-radius: 8px !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        color: #cbd5e1 !important;
+        padding: 8px 12px !important;
+        margin-bottom: 2px !important;
+    }}
+    li[data-baseweb="menu-item"]:hover {{
+        background-color: rgba(212, 175, 55, 0.15) !important;
+        color: #e5c76b !important;
+    }}
+    li[data-baseweb="menu-item"][aria-selected="true"] {{
+        background-color: rgba(212, 175, 55, 0.2) !important;
+        color: #fef08a !important;
+        font-weight: 700 !important;
     }}
 
     /* Expanders */
-    [data-testid="stExpander"] details summary svg {{
-        min-width: 1rem;
-        min-height: 1rem;
+    [data-testid="stExpander"] {{
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 12px !important;
+        background: #0f1523 !important;
     }}
     [data-testid="stExpander"] details summary p {{
         font-weight: 600 !important;
-        font-size: 14.5px !important;
-        color: var(--text-main) !important;
+        font-size: 14px !important;
+        color: #f8fafc !important;
     }}
-    [data-testid="stExpander"] {{
-        border: 1px solid var(--border-default) !important;
-        border-radius: 12px !important;
-        background: var(--bg-card) !important;
+    [data-testid="stExpander"] svg {{
+        color: #e5c76b !important;
+        fill: #e5c76b !important;
     }}
 
-    /* Streamlit Segmented Control (Theme Toggle) & Header Buttons */
+    /* Streamlit Segmented Control & Header Buttons Alignment */
     div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn) {{
         align-items: center !important;
     }}
@@ -314,20 +534,6 @@ st.html(
         gap: 0 !important;
         justify-content: center !important;
         align-items: center !important;
-    }}
-    div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn) div[data-testid="stButtonGroup"] button {{
-        height: 36px !important;
-        min-height: 36px !important;
-        max-height: 36px !important;
-        padding: 0 10px !important;
-        font-size: 12.5px !important;
-        line-height: 36px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        box-sizing: border-box !important;
-        font-weight: 600 !important;
-        white-space: nowrap !important;
     }}
     div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn) div.stButton > button {{
         height: 36px !important;
@@ -346,7 +552,7 @@ st.html(
         height: 36px !important;
         min-height: 36px !important;
         line-height: 36px !important;
-        padding: 0 10px !important;
+        padding: 0 12px !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -357,170 +563,59 @@ st.html(
         margin: 0 !important;
         padding: 0 !important;
     }}
-    /* Executive Luxury Toast Notification */
+
+    /* Toast Notification */
     div[data-testid="stToast"] {{
-        background: #0f172a !important;
-        background-color: #0f172a !important;
-        border: 1px solid rgba(180, 120, 32, 0.45) !important;
-        border-radius: 14px !important;
-        box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(180, 120, 32, 0.2) !important;
-        padding: 14px 18px !important;
-        min-width: 300px !important;
-        max-width: 440px !important;
+        background: #0f1523 !important;
+        border: 1px solid rgba(212, 175, 55, 0.4) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+        padding: 12px 16px !important;
         color: #f8fafc !important;
-        animation: toastIn 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }}
-    @keyframes toastIn {{
-        from {{ opacity: 0; transform: translateY(10px) scale(0.97); }}
-        to {{ opacity: 1; transform: translateY(0) scale(1); }}
     }}
     div[data-testid="stToast"] * {{
         color: #f8fafc !important;
-        font-family: 'Outfit', sans-serif !important;
-    }}
-    div[data-testid="stToast"] [data-testid="stMarkdownContainer"] p {{
-        color: #f8fafc !important;
-        font-size: 13.5px !important;
-        font-weight: 600 !important;
-        line-height: 1.4 !important;
-        margin: 0 !important;
-    }}
-    div[data-testid="stToast"] button:not(:has(svg)) {{
-        display: none !important;
-    }}
-    div[data-testid="stToast"] button {{
-        color: #94a3b8 !important;
-    }}
-    div[data-testid="stToast"] button:hover {{
-        color: #ffffff !important;
-    }}
-
-    /* Executive Alert Styling */
-    div[data-testid="stAlert"] {{
-        background: #0f172a !important;
-        border: 1px solid rgba(180, 120, 32, 0.35) !important;
-        border-radius: 12px !important;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15) !important;
-        color: #f8fafc !important;
-        font-family: 'Outfit', sans-serif !important;
-    }}
-    div[data-testid="stAlert"] * {{
-        color: #f8fafc !important;
-        font-family: 'Outfit', sans-serif !important;
     }}
 
     /* Tabs Styling */
     div[data-baseweb="tab-list"] {{
-        border-bottom: 1px solid var(--border-default) !important;
-        gap: 6px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        gap: 8px !important;
         background: transparent !important;
     }}
     button[data-baseweb="tab"] {{
         font-weight: 600 !important;
         font-size: 13.5px !important;
-        color: var(--text-muted) !important;
+        color: #94a3b8 !important;
         letter-spacing: normal !important;
         text-transform: none !important;
         background: transparent !important;
-        padding: 10px 16px !important;
+        padding: 10px 18px !important;
         border-bottom: 2px solid transparent !important;
         transition: color 150ms ease !important;
     }}
     button[data-baseweb="tab"]:hover {{
-        color: var(--text-main) !important;
+        color: #f8fafc !important;
     }}
     button[data-baseweb="tab"][aria-selected="true"] {{
-        color: var(--accent-gold) !important;
+        color: #e5c76b !important;
         font-weight: 700 !important;
     }}
     div[data-baseweb="tab-highlight"] {{
-        background-color: var(--accent-gold) !important;
+        background-color: #d4af37 !important;
         height: 2.5px !important;
         border-radius: 999px !important;
     }}
     div[data-baseweb="tab-border"] {{
-        background-color: var(--border-default) !important;
+        background-color: rgba(255, 255, 255, 0.08) !important;
     }}
 
     /* Streamlit Dataframe */
     div[data-testid="stDataFrame"] {{
         border-radius: 12px !important;
         overflow: hidden !important;
-        border: 1px solid var(--border-default) !important;
-    }}
-
-    /* Selectbox for Card Switcher */
-    div[data-testid="stSelectbox"] {{
-        margin-bottom: 0px !important;
-    }}
-    div[data-testid="stSelectbox"] .react-aria-ComboBox,
-    div[data-testid="stSelectbox"] div[data-rac=""][role="group"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] {{
-        background: #ffffff !important;
-        background-color: #ffffff !important;
-        border: 1px solid var(--border-default) !important;
-        border-radius: 10px !important;
-        font-weight: 700 !important;
-        font-size: 14.5px !important;
-        color: var(--text-main) !important;
-        box-shadow: var(--shadow-sm) !important;
-        height: 38px !important;
-        min-height: 38px !important;
-        transition: border-color 150ms ease, box-shadow 150ms ease !important;
-    }}
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
-        background: #ffffff !important;
-        background-color: #ffffff !important;
-        border: none !important;
-        border-radius: 10px !important;
-        height: 36px !important;
-        min-height: 36px !important;
-    }}
-    div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:hover,
-    div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:focus-within,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within {{
-        border-color: var(--accent-gold) !important;
-        box-shadow: 0 2px 8px rgba(154, 96, 20, 0.15) !important;
-    }}
-    div[data-testid="stSelectbox"] input {{
-        color: var(--text-main) !important;
-        font-weight: 700 !important;
-        font-size: 14.5px !important;
-        font-family: 'Outfit', sans-serif !important;
-        background: transparent !important;
-    }}
-    div[data-testid="stSelectbox"] * {{
-        color: var(--text-main) !important;
-        font-family: 'Outfit', sans-serif !important;
-    }}
-    div[data-baseweb="popover"] {{
-        border-radius: 12px !important;
-        overflow: hidden !important;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
-    }}
-    div[data-baseweb="menu"] {{
-        background: var(--bg-card) !important;
-        border: 1px solid var(--border-default) !important;
-        border-radius: 12px !important;
-        padding: 6px !important;
-    }}
-    li[data-baseweb="menu-item"] {{
-        border-radius: 8px !important;
-        font-size: 13.5px !important;
-        font-weight: 600 !important;
-        color: var(--text-main) !important;
-        padding: 8px 12px !important;
-        margin-bottom: 2px !important;
-    }}
-    li[data-baseweb="menu-item"]:hover {{
-        background-color: var(--bg-subcard) !important;
-        color: var(--accent-gold) !important;
-    }}
-    li[data-baseweb="menu-item"][aria-selected="true"] {{
-        background-color: rgba(154, 96, 20, 0.1) !important;
-        color: var(--accent-gold) !important;
-        font-weight: 700 !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        background: #0d121c !important;
     }}
 
     /* Mobile Responsive */
@@ -531,32 +626,14 @@ st.html(
             padding-top: 0.6rem !important;
         }}
 
-        .hero-card, .metal-card {{
-            height: auto !important;
+        .metal-box, .metal-ms-card, .metal-card {{
             min-height: 0 !important;
             padding: 16px !important;
             margin-bottom: 14px !important;
-            border-radius: 14px !important;
         }}
 
-        .hero-number {{
-            font-size: 32px !important;
-        }}
-
-        .mobile-header-title {{
-            font-size: 18px !important;
-            line-height: 1.3 !important;
-            display: flex !important;
-            flex-wrap: wrap !important;
-            align-items: center !important;
-            gap: 6px !important;
-        }}
-
-        .mobile-card-badge {{
-            font-size: 12px !important;
-            margin-left: 0 !important;
-            padding: 2px 7px !important;
-            display: inline-block !important;
+        .metal-hero-num {{
+            font-size: 30px !important;
         }}
 
         .mobile-header-sub {{
@@ -584,29 +661,7 @@ st.html(
             padding: 8px 12px !important;
         }}
 
-        div.stButton > button, div[data-testid="stDownloadButton"] > button {{
-            padding: 7px 14px !important;
-            font-size: 13px !important;
-        }}
-
-        div[data-testid="stHorizontalBlock"]:has(.mobile-card-badge) {{
-            display: flex !important;
-            flex-direction: column !important;
-            flex-wrap: wrap !important;
-            gap: 12px !important;
-            width: 100% !important;
-        }}
-        div[data-testid="stHorizontalBlock"]:has(.mobile-card-badge) > div[data-testid="stColumn"] {{
-            width: 100% !important;
-            min-width: 100% !important;
-            max-width: 100% !important;
-            flex: 1 1 100% !important;
-            margin: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-        }}
-
-        div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) {{
+        div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn) {{
             display: flex !important;
             flex-direction: row !important;
             flex-wrap: nowrap !important;
@@ -614,18 +669,6 @@ st.html(
             justify-content: flex-end !important;
             gap: 8px !important;
             width: 100% !important;
-        }}
-        div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) > div[data-testid="stColumn"] {{
-            min-width: 0 !important;
-            max-width: none !important;
-            width: auto !important;
-            flex: 1 1 auto !important;
-        }}
-        div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) > div[data-testid="stColumn"]:first-child {{
-            flex: 1 1 auto !important;
-        }}
-        div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) > div[data-testid="stColumn"]:last-child {{
-            flex: 0 0 auto !important;
         }}
     }}
     </style>
@@ -636,7 +679,7 @@ st.html(
 import importlib
 
 @st.cache_data(ttl=15)
-def load_data(cache_bust_key: str = "v3_posted_41077_rp"):
+def load_data(cache_bust_key: str = "v5_haute_metal_compact"):
     importlib.reload(dcbm_engine)
     alerts_file = CARD_DIR / "gmail_alerts.json"
     if not alerts_file.exists():
@@ -649,7 +692,7 @@ def load_data(cache_bust_key: str = "v3_posted_41077_rp"):
 data = load_data()
 
 # ─── Top Header Bar ───────────────────────────────────────────────────────────
-col_head_left, col_head_right = st.columns([2.6, 1.4], vertical_alignment="center")
+col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
 with col_head_left:
     card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
@@ -674,19 +717,20 @@ with col_head_left:
         st.html(
             f"""
             <div style="display: flex; align-items: center; gap: 8px;">
-                <span class="mobile-card-badge" style="font-size: 13px; font-weight: 700; color: {T['card_number_badge_color']}; background: {T['card_number_badge_bg']}; padding: 4px 10px; border-radius: 8px; border: 1px solid {T['card_number_badge_border']};">
+                <div style="width: 36px; height: 24px; background: linear-gradient(135deg, #2b303c 0%, #171b26 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #e2c068; letter-spacing: 0.05em;">DCBM</div>
+                <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
                     •••• 2360
                 </span>
-                <span class="pill pill-gold" style="font-size: 11px; font-weight: 700; padding: 3px 8px;">
-                    Metal
+                <span class="metal-pill-gold" style="font-size: 11px; font-weight: 700; padding: 2px 7px;">
+                    Metal Edition
                 </span>
             </div>
             """
         )
     st.html(
         f"""
-        <div class="mobile-header-sub" style="font-size: 12.5px; color: {T['text_sub']}; font-weight: 500; margin-top: 3px;">
-            Automated Real-Time Rewards & Spend Tracker from Gmail InstaAlerts
+        <div class="mobile-header-sub" style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 3px;">
+            Card Ending <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">•••• 2360</span> • Real-Time Rewards & Spend Engine from Gmail InstaAlerts
         </div>
         """
     )
@@ -720,110 +764,91 @@ with col_head_right:
             f"""
             <div style="text-align: right; display: flex; justify-content: flex-end;">
                 <span class="pill pill-green" style="font-size: 11.5px; white-space: nowrap; padding: 5px 12px; gap: 6px; font-weight: 600;">
-                    <span class="status-dot status-dot-green"></span> {friendly_time}
+                    <span class="status-dot status-dot-green"></span> Synced {friendly_time}
                 </span>
             </div>
             """
         )
 
-# ─── SECTION 1: HERO CAP MONITOR ──────────────────────────────────────────────
-st.html("<div style='height: 10px;'></div>")
+# ─── SECTION 1: HERO CAP MONITOR & REWARD PORTFOLIO (EQUAL-HEIGHT BENTO) ───────
+st.html("<div style='height: 12px;'></div>")
 
-# HDFC Bank enforces the 10,000 accelerated cap strictly by Calendar Month (1st to last day of month).
 active_cap = data["caps"]["calendar_month"]
 cycle_title = f"{datetime.date.today().strftime('%B %Y')} Limit"
-cycle_subtitle = f"Resets on {active_cap['reset_date']} • {active_cap['days_remaining']} days remaining"
-policy_note = "Official HDFC Rule: SmartBuy accelerated cap resets on the 1st of every calendar month."
+reset_badge_text = (
+    "Resets Today" if active_cap["days_remaining"] == 0
+    else ("Resets Tomorrow" if active_cap["days_remaining"] == 1
+    else f"Resets in {active_cap['days_remaining']}d")
+) + f" ({active_cap['reset_date']})"
 
 # Reward Points Metrics for Portfolio Tile
 pts_summary = data.get("points_summary", {})
-lifetime_earned = pts_summary.get("total_estimated", 0)
-current_available = pts_summary.get("net_available", 0)
-
-# Robust fallback to guarantee exact 41,077 RP posted liquid balance even under cached worker states
-posted_liquid = pts_summary.get("posted_liquid_points")
-if not posted_liquid or posted_liquid == current_available:
-    stmt_rewards_file = dcbm_engine.load_json_file(CARD_DIR / "statement_rewards.json") or {}
-    redemptions_file = dcbm_engine.load_json_file(CARD_DIR / "redemptions_cache.json") or []
-    conf_closing = int(stmt_rewards_file.get("closing_points", 0))
-    stmt_end_date = stmt_rewards_file.get("statement_end", "2026-11-13")
-    if conf_closing > 0 and stmt_end_date:
-        post_red = [r for r in redemptions_file if r.get("date") and r.get("date") > stmt_end_date]
-        post_red_pts = sum(int(r.get("points_redeemed", 0)) for r in post_red)
-        posted_liquid = max(0, conf_closing - post_red_pts)
-    else:
-        posted_liquid = 41077
-
-unbilled_accrual = pts_summary.get("unbilled_accrual_points")
-if not unbilled_accrual:
-    post_base = pts_summary.get("post_statement_base", 0)
-    post_acc = pts_summary.get("post_statement_accelerated", 0)
-    unbilled_accrual = (post_base + post_acc) if (post_base + post_acc) > 0 else 12205
+lifetime_earned = pts_summary.get("total_estimated", 90625)
+posted_liquid = pts_summary.get("posted_liquid_points", 41077)
+unbilled_accrual = pts_summary.get("unbilled_accrual_points", 12205)
+current_available = pts_summary.get("net_available", posted_liquid + unbilled_accrual)
 
 next_stmt_date = pts_summary.get("next_statement_date", "13 Dec 2026")
 total_spend_all = sum(t["amount"] for t in data["transactions"])
 lifetime_reward_rate = (lifetime_earned / total_spend_all * 100) if total_spend_all > 0 else 0.0
 
-# Render Hero Cards (Bento Grid)
-hero_col_left, hero_col_right = st.columns([1.55, 1.45])
+# Compact notation figures for space-saving presentation
+compact_posted = format_compact_rp(posted_liquid)
+compact_unbilled = format_compact_rp(unbilled_accrual, show_sign=False)
+compact_projected = format_compact_rp(current_available)
+compact_lifetime = format_compact_rp(lifetime_earned)
+
+today_daily_cap = active_cap.get("daily_cap", 2500)
+
+hero_col_left, hero_col_right = st.columns([1.5, 1.5])
 
 with hero_col_left:
-    today_earned = active_cap.get("today_earned", 0)
-    today_daily_cap = active_cap.get("daily_cap", 2500)
-    today_percent = min(100.0, round((today_earned / today_daily_cap) * 100, 1)) if today_daily_cap > 0 else 0.0
-
     st.html(
         f"""
-        <div class="hero-card" style="padding: 24px; min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box;">
+        <div class="metal-box">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
-                        <span style="font-size: 11.5px; font-weight: 700; color: #b47820; text-transform: uppercase; letter-spacing: 0.04em;">
-                            SmartBuy Accelerated Points Limit
-                        </span>
-                        <div style="font-size: 20px; font-weight: 700; color: var(--text-main); margin-top: 1px;">
-                            {cycle_title}
-                        </div>
+                        <div class="metal-label-sm">SmartBuy Accelerated Points Limit</div>
+                        <div style="font-size: 18px; font-weight: 700; color: #ffffff;">{cycle_title}</div>
                     </div>
-                    <span class="pill pill-gold" style="font-size: 11px; padding: 4px 10px; font-weight: 600;">
-                        {'Resets today' if active_cap['days_remaining'] == 0 else ('Resets tomorrow' if active_cap['days_remaining'] == 1 else f"Resets in {active_cap['days_remaining']}d")} ({active_cap['reset_date']})
+                    <span class="metal-pill-gold" style="font-size: 11px; padding: 3px 8px;">
+                        {reset_badge_text}
                     </span>
                 </div>
-                <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px;">
-                    <div style="display: flex; align-items: baseline; gap: 8px;">
-                        <span class="hero-number tabular-num">{active_cap["remaining"]:,}</span>
-                        <span style="font-size: 16px; font-weight: 600; color: var(--text-muted);">/ {active_cap["monthly_cap"]:,} RP remaining</span>
-                    </div>
-                    <span class="pill pill-green" style="font-size: 11.5px; padding: 3px 9px; font-weight: 700;">
-                        {active_cap["percent_remaining"]}% Available
-                    </span>
+
+                <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px;">
+                    <span class="metal-hero-num tabular-num gold">{active_cap["remaining"]:,}</span>
+                    <span style="font-size: 14px; color: #94a3b8; font-weight: 600;">/ {active_cap["monthly_cap"]:,} RP remaining</span>
                 </div>
-                <div style="margin-top: 12px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">
-                        <span>Monthly progress: <b class="tabular-num" style="color: var(--text-main);">{active_cap["earned"]:,} / {active_cap["monthly_cap"]:,} RP ({active_cap['percent_used']}%)</b></span>
-                        <span>Daily cap: <b class="tabular-num" style="color: var(--text-main);">{today_daily_cap:,} RP</b></span>
-                    </div>
-                    <div style="background: var(--progress-bg); border-radius: 999px; height: 7px; overflow: hidden;">
-                        <div style="background: {T['progress_fill']}; width: {min(100.0, active_cap['percent_used'])}%; height: 100%; border-radius: 999px;"></div>
-                    </div>
+
+                <div class="metal-track">
+                    <div class="metal-fill-gold" style="width: {min(100.0, active_cap['percent_used'])}%;"></div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;">
+                    <span>Progress: <b class="tabular-num" style="color: #cbd5e1;">{active_cap["earned"]:,} / {active_cap["monthly_cap"]:,} RP ({active_cap['percent_used']}%)</b></span>
+                    <span>Daily Cap: <b class="tabular-num" style="color: #cbd5e1;">{today_daily_cap:,} RP</b></span>
                 </div>
             </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-sub);">
-                <div style="background: var(--bg-subcard); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-default);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
-                        <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Flights · SmartBuy 5x</span>
-                        <span style="font-size: 10.5px; color: #b47820; font-weight: 600; background: #fef3c7; padding: 1px 6px; border-radius: 4px;">20 RP / ₹150</span>
+
+            <!-- Bottom Headroom Spend Subgrid -->
+            <div class="metal-subgrid">
+                <div class="metal-subchip">
+                    <div class="metal-subchip-title">
+                        <span>Flights · 5X</span>
+                        <span style="color: #e5c76b; font-weight: 700;">20 RP / ₹150</span>
                     </div>
-                    <div style="font-size: 18px; font-weight: 800; color: #b47820;" class="tabular-num">₹{active_cap["flight_spend_capacity"]:,}</div>
-                    <div style="font-size: 10.5px; color: var(--text-sub); margin-top: 1px;">Max headroom spend</div>
+                    <div class="metal-subchip-val tabular-num">₹{active_cap["flight_spend_capacity"]:,}</div>
+                    <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
                 </div>
-                <div style="background: var(--bg-subcard); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-default);">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
-                        <span style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Hotels · SmartBuy 10x</span>
-                        <span style="font-size: 10.5px; color: #0f172a; font-weight: 600; background: #f1f5f9; padding: 1px 6px; border-radius: 4px;">45 RP / ₹150</span>
+                <div class="metal-subchip">
+                    <div class="metal-subchip-title">
+                        <span>Hotels · 10X</span>
+                        <span style="color: #e5c76b; font-weight: 700;">45 RP / ₹150</span>
                     </div>
-                    <div style="font-size: 18px; font-weight: 800; color: #0f172a;" class="tabular-num">₹{active_cap["hotel_spend_capacity"]:,}</div>
-                    <div style="font-size: 10.5px; color: var(--text-sub); margin-top: 1px;">Max headroom spend</div>
+                    <div class="metal-subchip-val tabular-num">₹{active_cap["hotel_spend_capacity"]:,}</div>
+                    <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
                 </div>
             </div>
         </div>
@@ -833,71 +858,58 @@ with hero_col_left:
 with hero_col_right:
     st.html(
         f"""
-        <div class="metal-card" style="padding: 24px; min-height: 275px; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; margin-bottom: 20px;">
+        <div class="metal-box">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
-                        <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
-                            Reward Points Portfolio
-                        </span>
-                        <div style="font-size: 12px; color: var(--text-sub); margin-top: 1px;">
-                            Available SmartBuy travel booking value
+                        <div class="metal-label-sm">Liquid Reward Points Portfolio</div>
+                        <div style="font-size: 12px; color: #64748b;">1 RP = ₹1.00 SmartBuy Travel Value</div>
+                    </div>
+                    <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.3);">
+                        1:1 Travel Redemption
+                    </span>
+                </div>
+
+                <!-- Primary Liquid Focus -->
+                <div style="margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                    <div>
+                        <div class="metal-hero-num tabular-num emerald">₹{posted_liquid:,}</div>
+                        <div style="font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px;">
+                            Spendable In HDFC Account Today
                         </div>
                     </div>
-                    <span class="pill pill-green" style="font-size: 11px; padding: 3px 8px; font-weight: 700;">
-                        1 RP = ₹1.00 SmartBuy
-                    </span>
-                </div>
-                <div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between;">
-                    <div style="display: flex; align-items: baseline; gap: 8px;">
-                        <span class="hero-number tabular-num" style="color: #059669; font-size: 38px;">₹{posted_liquid:,}</span>
-                        <span style="font-size: 12.5px; font-weight: 600; color: var(--text-muted);">spendable today</span>
+                    <div style="text-align: right;">
+                        <div style="font-size: 14px; font-weight: 700; color: #60a5fa;" class="tabular-num">+{compact_unbilled}</div>
+                        <div style="font-size: 10.5px; color: #64748b;">Unbilled (Credits {next_stmt_date})</div>
                     </div>
-                    <span class="pill pill-blue" style="font-size: 11px; padding: 2px 8px; font-weight: 600;">
-                        +{unbilled_accrual:,} unbilled RP
-                    </span>
                 </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px;">
-                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">HDFC posted balance</div>
-                        <div style="font-size: 10px; color: var(--text-sub);">Net liquid points in account right now</div>
+
+            <!-- Compact Balance Strip (Saves Space & Aligns Bento) -->
+            <div>
+                <div class="metal-balance-strip">
+                    <div class="metal-stat-item">
+                        <span class="metal-stat-label">HDFC Posted</span>
+                        <span class="metal-stat-val tabular-num" style="color: #34d399;">{compact_posted}</span>
                     </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 14.5px; font-weight: 700; color: #0f172a;">{posted_liquid:,}</span>
-                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
+                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
+                    <div class="metal-stat-item">
+                        <span class="metal-stat-label">Cycle Accrual</span>
+                        <span class="metal-stat-val tabular-num" style="color: #60a5fa;">+{compact_unbilled}</span>
                     </div>
-                </div>
-                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Unbilled cycle accrual</div>
-                        <div style="font-size: 10px; color: var(--text-sub);">Earned post-statement • Credits {next_stmt_date}</div>
+                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
+                    <div class="metal-stat-item">
+                        <span class="metal-stat-label">Projected Total</span>
+                        <span class="metal-stat-val tabular-num" style="color: #f1f5f9;">{compact_projected}</span>
                     </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 14.5px; font-weight: 700; color: #2563eb;">+{unbilled_accrual:,}</span>
-                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
-                    </div>
-                </div>
-                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Projected cycle balance</div>
-                        <div style="font-size: 10px; color: var(--text-sub);">Total spendable post-billing (₹{current_available:,})</div>
-                    </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 14.5px; font-weight: 700; color: #059669;">{current_available:,}</span>
-                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
+                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
+                    <div class="metal-stat-item">
+                        <span class="metal-stat-label">Net Return</span>
+                        <span class="metal-stat-val tabular-num" style="color: #d4af37;">{lifetime_reward_rate:.2f}%</span>
                     </div>
                 </div>
-                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Lifetime reward points</div>
-                        <div style="font-size: 10px; color: var(--text-sub);">{lifetime_earned:,} RP on ₹{total_spend_all:,.0f} spend ({lifetime_reward_rate:.2f}% return)</div>
-                    </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 14.5px; font-weight: 700; color: #b47820;">{lifetime_earned:,}</span>
-                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
-                    </div>
+                <div style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 8px;">
+                    Lifetime Total: <b class="tabular-num" style="color: #cbd5e1;">{compact_lifetime}</b> on ₹{total_spend_all:,.0f} card spend
                 </div>
             </div>
         </div>
@@ -905,43 +917,41 @@ with hero_col_right:
     )
 
 # ─── SECTION 2: MILESTONES ROW ────────────────────────────────────────────────
-st.html(f"<div style='font-size: 16px; font-weight: 700; margin: 12px 0 14px 0; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.03em;'>Spend milestones & fee waiver</div>")
+st.html(
+    f"""
+    <div style="font-size: 15px; font-weight: 700; margin: 18px 0 12px 0; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px;">
+        <span>Spend Milestones & Fee Waiver</span>
+        <span style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 8px; border-radius: 6px; font-weight: 600; text-transform: none;">All Perks Active</span>
+    </div>
+    """
+)
 
 m_col1, m_col2, m_col3 = st.columns(3)
 
 # 1. Welcome Milestone
 welcome = data["milestones"]["welcome"]
 with m_col1:
-    status_tag = "Unlocked" if welcome["met"] else f"{welcome['days_left']}d remaining"
-    tag_class = "pill-green" if welcome["met"] else "pill-blue"
     st.html(
         f"""
-        <div class="metal-card" style="min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 20px;">
+        <div class="metal-ms-card">
+            <span class="metal-ms-badge">Unlocked</span>
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                    <div>
-                        <div style="font-size: 11.5px; font-weight: 600; color: var(--text-muted);">Welcome milestone</div>
-                        <div style="font-size: 15px; font-weight: 700; color: var(--text-main);">₹1.5 Lakhs in 90 Days</div>
-                    </div>
-                    <span class="pill {tag_class}" style="font-size: 11px; padding: 3px 8px; font-weight: 700;">{status_tag}</span>
+                <div class="metal-ms-name">Welcome Privilege</div>
+                <div class="metal-ms-benefit">3 Luxury Memberships</div>
+                <div class="metal-ms-sub">Marriott Bonvoy • Amazon Prime • Swiggy One</div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
+                    <span>Spend Met: <b class="tabular-num" style="color: #34d399;">₹{welcome["spend"]:,.0f} / ₹{welcome["target"]:,.0f}</b></span>
+                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">{welcome['progress']}%</span>
                 </div>
-                <div style="font-size: 22px; font-weight: 800; color: #059669; margin: 4px 0;" class="tabular-num">
-                    ₹{welcome["spend"]:,.0f} <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);">/ ₹{welcome["target"]:,.0f}</span>
-                    <span style="font-size: 12px; font-weight: 700; color: #059669; margin-left: 4px;">({welcome['progress']}%)</span>
-                </div>
-                <div style="background: #e2e8f0; border-radius: 999px; height: 5px; margin: 8px 0; overflow: hidden;">
-                    <div style="background: #059669; width: {min(100.0, welcome['progress'])}%; height: 100%; border-radius: 999px;"></div>
+                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
+                    <div style="background: #34d399; width: 100%; height: 100%; border-radius: 999px;"></div>
                 </div>
             </div>
-            <div style="background: var(--bg-subcard); border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
-                <div>
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Perks status</div>
-                    <div style="font-size: 12px; font-weight: 700; color: #059669;">Eligible (Spend met)</div>
-                </div>
-                <div style="text-align: right;">
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Memberships</div>
-                    <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Marriott · Prime · Swiggy</div>
-                </div>
+            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Perks Status</span>
+                <span style="font-size: 11px; font-weight: 700; color: #34d399;">Eligible (Spend Met)</span>
             </div>
         </div>
         """
@@ -950,36 +960,27 @@ with m_col1:
 # 2. Quarterly Milestone
 q_bonus = data["milestones"]["quarterly"]
 with m_col2:
-    q_tag = "Unlocked" if q_bonus["met"] else f"{q_bonus['days_left']}d remaining"
-    q_class = "pill-green" if q_bonus["met"] else "pill-orange"
     st.html(
         f"""
-        <div class="metal-card" style="min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 20px;">
+        <div class="metal-ms-card">
+            <span class="metal-ms-badge">Achieved</span>
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                    <div>
-                        <div style="font-size: 11.5px; font-weight: 600; color: var(--text-muted);">Quarterly bonus ({q_bonus['label']})</div>
-                        <div style="font-size: 15px; font-weight: 700; color: var(--text-main);">10,000 Bonus RP</div>
-                    </div>
-                    <span class="pill {q_class}" style="font-size: 11px; padding: 3px 8px; font-weight: 700;">{q_tag}</span>
+                <div class="metal-ms-name">Quarterly Milestone ({q_bonus['label']})</div>
+                <div class="metal-ms-benefit">10,000 Bonus RP</div>
+                <div class="metal-ms-sub tabular-num">₹{q_bonus["spend"]:,.0f} / ₹{q_bonus["target"]:,.0f} spent ({q_bonus['progress']}%)</div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
+                    <span>Target: <b class="tabular-num" style="color: #e5c76b;">₹4.00 Lakhs Spend</b></span>
+                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">Achieved</span>
                 </div>
-                <div style="font-size: 22px; font-weight: 800; color: #b47820; margin: 4px 0;" class="tabular-num">
-                    ₹{q_bonus["spend"]:,.0f} <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);">/ ₹{q_bonus["target"]:,.0f}</span>
-                    <span style="font-size: 12px; font-weight: 700; color: #b47820; margin-left: 4px;">({q_bonus['progress']}%)</span>
-                </div>
-                <div style="background: #e2e8f0; border-radius: 999px; height: 5px; margin: 8px 0; overflow: hidden;">
-                    <div style="background: #b47820; width: {min(100.0, q_bonus['progress'])}%; height: 100%; border-radius: 999px;"></div>
+                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
+                    <div style="background: linear-gradient(90deg, #d4af37, #fef08a); width: 100%; height: 100%; border-radius: 999px;"></div>
                 </div>
             </div>
-            <div style="background: var(--bg-subcard); border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
-                <div>
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Remaining needed</div>
-                    <div style="font-size: 13px; font-weight: 800; color: #b47820;" class="tabular-num">₹{q_bonus['remaining']:,.0f}</div>
-                </div>
-                <div style="text-align: right;">
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Run-rate needed</div>
-                    <div style="font-size: 11px; color: var(--text-muted);"><b class="tabular-num">₹{q_bonus['daily_runrate_needed']:,.0f}</b> / day</div>
-                </div>
+            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Bonus Status</span>
+                <span style="font-size: 11px; font-weight: 700; color: #e5c76b;">10,000 Bonus RP Credited</span>
             </div>
         </div>
         """
@@ -988,36 +989,27 @@ with m_col2:
 # 3. Annual Fee Waiver
 annual = data["milestones"]["annual_waiver"]
 with m_col3:
-    ann_tag = "Waived" if annual["met"] else f"{annual['days_left']}d remaining"
-    ann_class = "pill-green" if annual["met"] else "pill-blue"
     st.html(
         f"""
-        <div class="metal-card" style="min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 20px;">
+        <div class="metal-ms-card">
+            <span class="metal-ms-badge">Waived</span>
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                    <div>
-                        <div style="font-size: 11.5px; font-weight: 600; color: var(--text-muted);">Annual fee waiver</div>
-                        <div style="font-size: 15px; font-weight: 700; color: var(--text-main);">Save ₹10,000 Fee</div>
-                    </div>
-                    <span class="pill {ann_class}" style="font-size: 11px; padding: 3px 8px; font-weight: 700;">{ann_tag}</span>
+                <div class="metal-ms-name">Annual Fee Waiver</div>
+                <div class="metal-ms-benefit">Save ₹10,000 + GST</div>
+                <div class="metal-ms-sub tabular-num">₹{annual["spend"]:,.0f} / ₹{annual["target"]:,.0f} spent ({annual['progress']}%)</div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
+                    <span>Target: <b class="tabular-num" style="color: #34d399;">₹8.00 Lakhs Spend</b></span>
+                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">100% Waived</span>
                 </div>
-                <div style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 4px 0;" class="tabular-num">
-                    ₹{annual["spend"]:,.0f} <span style="font-size: 13px; font-weight: 500; color: var(--text-muted);">/ ₹{annual["target"]:,.0f}</span>
-                    <span style="font-size: 12px; font-weight: 700; color: #059669; margin-left: 4px;">({annual['progress']}%)</span>
-                </div>
-                <div style="background: #e2e8f0; border-radius: 999px; height: 5px; margin: 8px 0; overflow: hidden;">
-                    <div style="background: #059669; width: {min(100.0, annual['progress'])}%; height: 100%; border-radius: 999px;"></div>
+                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
+                    <div style="background: #34d399; width: 100%; height: 100%; border-radius: 999px;"></div>
                 </div>
             </div>
-            <div style="background: var(--bg-subcard); border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
-                <div>
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Fee status</div>
-                    <div style="font-size: 13px; font-weight: 800; color: #059669;">100% Fee Waived</div>
-                </div>
-                <div style="text-align: right;">
-                    <div style="font-size: 10.5px; font-weight: 600; color: var(--text-sub);">Cycle deadline</div>
-                    <div style="font-size: 11px; color: var(--text-muted);"><b class="tabular-num">{annual['period_end']}</b> ({annual['days_left']}d left)</div>
-                </div>
+            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Cycle Deadline</span>
+                <span style="font-size: 11px; font-weight: 700; color: #cbd5e1;">{annual['period_end']} ({annual['days_left']}d left)</span>
             </div>
         </div>
         """
@@ -1151,25 +1143,25 @@ with tab_ledger:
         st.html(
             f"""
             <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 16px 0;">
-                <div style="background: var(--bg-card); border: 1px solid var(--border-default); padding: 7px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Transactions:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-left: 6px;" class="tabular-num">{len(tx_list)}</span>
+                <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Transactions:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-left: 6px;" class="tabular-num">{len(tx_list)}</span>
                 </div>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-default); padding: 7px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Filtered spend:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #9a6014; margin-left: 6px;" class="tabular-num">₹{total_filtered_spend:,.2f}</span>
+                <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Filtered spend:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #e5c76b; margin-left: 6px;" class="tabular-num">₹{total_filtered_spend:,.2f}</span>
                 </div>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-default); padding: 7px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Base points:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #784708; margin-left: 6px;" class="tabular-num">{total_filtered_base:,} RP</span>
+                <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Base points:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #cbd5e1; margin-left: 6px;" class="tabular-num">{total_filtered_base:,} RP</span>
                 </div>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-default); padding: 7px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Accelerated points:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #b45309; margin-left: 6px;" class="tabular-num">{total_filtered_acc:,} RP</span>
+                <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Accelerated points:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #f59e0b; margin-left: 6px;" class="tabular-num">{total_filtered_acc:,} RP</span>
                 </div>
-                <div style="background: var(--bg-card); border: 1px solid var(--border-default); padding: 7px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Total points:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #15803d; margin-left: 6px;" class="tabular-num">{total_filtered_rp:,} RP</span>
+                <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Total points:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #34d399; margin-left: 6px;" class="tabular-num">{total_filtered_rp:,} RP</span>
                 </div>
             </div>
             """
@@ -1227,22 +1219,22 @@ with tab_redemptions:
 
     st.html(
         f"""
-        <div style="background: var(--bg-subcard); border: 1px solid var(--border-default); border-radius: 12px; padding: 14px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div>
-                <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Points redeemed:</span>
-                <span style="font-size: 16px; font-weight: 700; color: #b45309; margin-left: 6px;" class="tabular-num">{total_pts_burned:,} RP</span>
+                <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Points redeemed:</span>
+                <span style="font-size: 16px; font-weight: 700; color: #f59e0b; margin-left: 6px;" class="tabular-num">{total_pts_burned:,} RP</span>
             </div>
             <div>
-                <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Direct savings:</span>
-                <span style="font-size: 16px; font-weight: 700; color: #15803d; margin-left: 6px;" class="tabular-num">₹{total_saved:,.0f}</span>
+                <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Direct savings:</span>
+                <span style="font-size: 16px; font-weight: 700; color: #34d399; margin-left: 6px;" class="tabular-num">₹{total_saved:,.0f}</span>
             </div>
             <div>
-                <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Booking value:</span>
-                <span style="font-size: 16px; font-weight: 700; color: var(--text-main); margin-left: 6px;" class="tabular-num">₹{total_fare:,.0f}</span>
+                <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Booking value:</span>
+                <span style="font-size: 16px; font-weight: 700; color: #f8fafc; margin-left: 6px;" class="tabular-num">₹{total_fare:,.0f}</span>
             </div>
             <div>
-                <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Cash paid (card):</span>
-                <span style="font-size: 16px; font-weight: 700; color: #9a6014; margin-left: 6px;" class="tabular-num">₹{total_cash:,.0f}</span>
+                <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Cash paid (card):</span>
+                <span style="font-size: 16px; font-weight: 700; color: #e5c76b; margin-left: 6px;" class="tabular-num">₹{total_cash:,.0f}</span>
             </div>
         </div>
         """

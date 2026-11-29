@@ -156,6 +156,15 @@ class DcbmEngineTests(unittest.TestCase):
         self.assertEqual(55202, pts["confirmed_closing"])
         self.assertEqual(14125, pts["post_statement_redeemed"])
 
+    def test_format_compact_rp(self):
+        self.assertEqual("41.08k RP", dcbm_engine.format_compact_rp(41077))
+        self.assertEqual("+12.2k RP", dcbm_engine.format_compact_rp(12205, show_sign=True))
+        self.assertEqual("12.2k RP", dcbm_engine.format_compact_rp(12205, show_sign=False))
+        self.assertEqual("53.37k RP", dcbm_engine.format_compact_rp(53372))
+        self.assertEqual("90.62k RP", dcbm_engine.format_compact_rp(90625))
+        self.assertEqual("500 RP", dcbm_engine.format_compact_rp(500))
+        self.assertEqual("2.5k RP", dcbm_engine.format_compact_rp(2500))
+
 
 if __name__ == "__main__":
     unittest.main()

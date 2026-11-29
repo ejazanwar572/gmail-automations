@@ -27,6 +27,19 @@ BASE_POINTS_PER_150 = 5  # Standard 3.33% reward rate (5 RP per Rs. 150)
 MONTHLY_ACCELERATED_CAP = 10000
 DAILY_ACCELERATED_CAP = 2500
 
+def format_compact_rp(val: float | int, show_sign: bool = False) -> str:
+    """Format points into compact representation like 41.08k RP, 12.2k RP."""
+    sign = "+" if show_sign and val > 0 else ("-" if val < 0 else "")
+    abs_pts = abs(val)
+    if abs_pts < 1000:
+        return f"{sign}{int(abs_pts)} RP"
+    k_val = abs_pts / 1000.0
+    if abs(k_val - round(k_val, 1)) < 0.015:
+        formatted = f"{k_val:.1f}"
+    else:
+        formatted = f"{k_val:.2f}"
+    return f"{sign}{formatted}k RP"
+
 # Regular expressions for auto-classifying merchants
 SMARTBUY_FLIGHT_PATTERN = re.compile(
     r"(?:via\s+smartbu|via\s+smart|smartbuy).*?(?:flight|emt|easemytrip|yatra|goibibo|cleartrip)|(?:emt|yatra|goibibo|cleartrip).*?(?:flight).*?(?:via\s+smartbu|via\s+smart|smartbuy)",
