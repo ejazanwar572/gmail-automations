@@ -2,7 +2,7 @@
   "alert_count": 86,
   "annual_fee": {
     "amount": 999,
-    "days_left": 211,
+    "days_left": 210,
     "progress": 87651.16,
     "remaining": 112348.84,
     "waiver_spend": 200000.0
@@ -12,12 +12,12 @@
     "name": "HSBC Live+ Credit Card"
   },
   "cycle": {
-    "days_remaining": 14,
+    "days_remaining": 13,
     "end": "2026-12-13",
     "spend": 6618.87,
     "start": "2026-11-14"
   },
-  "generated_at": "2026-11-29T23:57:36.290658+05:30",
+  "generated_at": "2026-11-30T00:13:21.622108+05:30",
   "period_totals": {
     "cashback": {
       "current_cycle": 189.12,

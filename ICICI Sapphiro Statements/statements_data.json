@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-11-29T18:37:18.246840+00:00",
+  "statements_count": 6,
+  "statements": [
+    {
+      "filename": "5241XXXXXXXX9009_314235_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "November 16, 2025 to April 15, 2026",
+      "period_start": "2025-11-16",
+      "period_end": "2026-04-15",
+      "credit_limit": 300000.0,
+      "available_credit": 289273.0,
+      "summary": {
+        "previous_balance": 0.0,
+        "purchases": 10727.0,
+        "cash_advances": 0.0,
+        "payments": 0.0
+      }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_335636_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "April 16, 2026 to May 15, 2026",
+      "period_start": "2026-04-16",
+      "period_end": "2026-05-15",
+      "credit_limit": 300000.0,
+      "available_credit": 310628.0,
+      "summary": {
+        "previous_balance": 10727.0,
+        "purchases": 0.0,
+        "cash_advances": 0.0,
+        "payments": 21355.0
+      }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "May 16, 2026 to June 15, 2026",
+      "period_start": "2026-05-16",
+      "period_end": "2026-06-15",
+      "credit_limit": 300000.0,
+      "available_credit": 293617.0,
+      "summary": {
+        "previous_balance": 10628.0,
+        "purchases": 17015.0,
+        "cash_advances": 0.0,
+        "payments": 4.0
+      }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_256748_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "June 16, 2026 to July 15, 2026",
+      "period_start": "2026-06-16",
+      "period_end": "2026-07-15",
+      "credit_limit": 300000.0,
+      "available_credit": 300000.0,
+      "summary": {
+        "previous_balance": 6383.0,
+        "purchases": 0.0,
+        "cash_advances": 0.0,
+        "payments": 6383.0
+      }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "July 16, 2026 to October 15, 2026",
+      "period_start": "2026-07-16",
+      "period_end": "2026-10-15",
+      "credit_limit": 300000.0,
+      "available_credit": 266240.0,
+      "summary": {
+        "previous_balance": 0.0,
+        "purchases": 33760.0,
+        "cash_advances": 0.0,
+        "payments": 0.0
+      }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_339893_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "October 16, 2026 to November 15, 2026",
+      "period_start": "2026-10-16",
+      "period_end": "2026-11-15",
+      "credit_limit": 300000.0,
+      "available_credit": 300000.0,
+      "summary": {
+        "previous_balance": 33760.0,
+        "purchases": 0.0,
+        "cash_advances": 0.0,
+        "payments": 33760.0
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "date": "2026-10-31",
+      "serial_no": "14471319352",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "BBPS Payment received",
+      "amount": 28133.33,
+      "is_credit": true,
+      "is_payment": true,
+      "source": "5241XXXXXXXX9009_339893_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-10-12",
+      "serial_no": "14350947184",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "RELIANCE DIGITAL 6368 823001 IN",
+      "amount": 22707.5,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-10-10",
+      "serial_no": "14333364770",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "Razorpay*Blinkit Gurugram IN",
+      "amount": 1125.0,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-10-08",
+      "serial_no": "14336673669",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PYUFlipkart Bengaluru IN",
+      "amount": 4300.83,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-07-01",
+      "serial_no": "13699707837",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "BBPS Payment received",
+      "amount": 6383.0,
+      "is_credit": true,
+      "is_payment": true,
+      "source": "5241XXXXXXXX9009_256748_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-06-06",
+      "serial_no": "13548703520",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+      "amount": 2.0,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-06-05",
+      "serial_no": "13553785942",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+      "amount": 2.0,
+      "is_credit": true,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-06-05",
+      "serial_no": "13553785527",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+      "amount": 2.0,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-06-05",
+      "serial_no": "13548703571",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+      "amount": 2.0,
+      "is_credit": true,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-05-16",
+      "serial_no": "13429797796",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "IBIBO GROUP PVT LTD PG 1 GURGAON IN",
+      "amount": 17011.0,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-05-09",
+      "serial_no": "13382862959",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+      "amount": 10628.0,
+      "is_credit": true,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_335636_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-05-02",
+      "serial_no": "13336175874",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "BBPS Payment received",
+      "amount": 10727.0,
+      "is_credit": true,
+      "is_payment": true,
+      "source": "5241XXXXXXXX9009_335636_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-04-12",
+      "serial_no": "13220782015",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+      "amount": 10727.0,
+      "is_credit": false,
+      "is_payment": false,
+      "source": "5241XXXXXXXX9009_314235_Retail_Sapphiro_NORM.pdf"
+    }
+  ]
+}

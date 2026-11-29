@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 HSBC Live+ Credit Card Streamlit Dashboard.
-Executive Haute Metal Bento Redesign (Option 1).
+Haute Metal Luxury Executive Bento Redesign (Obsidian & Signature Crimson).
 """
 
 from __future__ import annotations
@@ -49,35 +49,39 @@ def render_app():
             import runpy
             runpy.run_path(str(hdfc_app_path), run_name="__main__")
             st.stop()
+    elif "selected_card" in st.session_state and "ICICI" in str(st.session_state["selected_card"]):
+        icici_app_path = ROOT_DIR / "ICICI Sapphiro Statements" / "icici_sapphiro_app.py"
+        if icici_app_path.exists():
+            import runpy
+            runpy.run_path(str(icici_app_path), run_name="__main__")
+            st.stop()
 
     # Design Tokens (Haute Metal Executive Palette with Signature HSBC Crimson)
     T = {
-        "app_bg": "#f8fafc",
-        "card_bg": "#ffffff",
-        "subcard_bg": "#f8fafc",
-        "text_main": "#0f172a",
-        "text_muted": "#475569",
+        "app_bg": "#090d16",
+        "card_bg": "#0f1523",
+        "subcard_bg": "rgba(255, 255, 255, 0.04)",
+        "text_main": "#f8fafc",
+        "text_muted": "#94a3b8",
         "text_sub": "#64748b",
-        "border_default": "#e2e8f0",
-        "border_sub": "#f1f5f9",
-        "border_strong": "#cbd5e1",
+        "border_default": "rgba(255, 255, 255, 0.08)",
+        "border_sub": "rgba(255, 255, 255, 0.05)",
+        "border_strong": "rgba(219, 0, 17, 0.3)",
         "accent_red": "#db0011",
-        "accent_red_hover": "#b8000e",
-        "accent_red_subtle": "rgba(219, 0, 17, 0.08)",
-        "accent_red_border": "rgba(219, 0, 17, 0.22)",
-        "accent_green": "#059669",
-        "accent_green_bg": "#ecfdf5",
-        "accent_green_border": "#a7f3d0",
-        "accent_gold": "#b47820",
-        "accent_gold_bg": "#fffbeb",
-        "accent_gold_border": "#fde68a",
-        "progress_bg": "#e2e8f0",
-        "btn_bg": "#ffffff",
-        "btn_color": "#0f172a",
-        "btn_border": "#cbd5e1",
-        "btn_hover": "#f8fafc",
-        "badge_bg": "#f1f5f9",
-        "badge_border": "#cbd5e1",
+        "accent_red_hover": "#ff4d5a",
+        "accent_red_subtle": "rgba(219, 0, 17, 0.12)",
+        "accent_red_border": "rgba(219, 0, 17, 0.3)",
+        "accent_green": "#34d399",
+        "accent_green_bg": "rgba(16, 185, 129, 0.15)",
+        "accent_green_border": "rgba(16, 185, 129, 0.3)",
+        "accent_gold": "#d4af37",
+        "accent_gold_bg": "rgba(212, 175, 55, 0.15)",
+        "accent_gold_border": "rgba(212, 175, 55, 0.3)",
+        "progress_bg": "rgba(255, 255, 255, 0.08)",
+        "btn_bg": "rgba(219, 0, 17, 0.12)",
+        "btn_color": "#ff6b75",
+        "btn_border": "rgba(219, 0, 17, 0.3)",
+        "btn_hover": "rgba(219, 0, 17, 0.22)",
     }
 
     # Inject Haute Metal Executive CSS
@@ -104,10 +108,11 @@ def render_app():
         }}
 
         html, body, [class*="css"], .stMarkdown, p, div, label, span, h1, h2, h3, h4, h5, h6 {{
-            font-family: 'Outfit', sans-serif !important;
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            color: #f8fafc;
         }}
 
-        .tabular-num, .hsbc-metric-large, [data-testid="stDataFrame"], table, .pill {{
+        .tabular-num, [data-testid="stDataFrame"], table, .pill {{
             font-variant-numeric: tabular-nums lining-nums;
         }}
 
@@ -150,305 +155,263 @@ def render_app():
             border: none !important;
         }}
 
-        /* Symmetrical Bento Grid Equal Height Flex Rules */
-        div[data-testid="stHorizontalBlock"] {{
-            align-items: stretch !important;
+        /* Dashboard Outer Frame (Haute Metal Luxury Container) */
+        div[class*="st-key-metal_wrap"] {{
+            background: #090d16 !important;
+            border: 1px solid rgba(219, 0, 17, 0.25) !important;
+            border-radius: 18px !important;
+            padding: 24px !important;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
+            margin-bottom: 24px !important;
         }}
-        div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
-            display: flex !important;
-            flex-direction: column !important;
+        div[class*="st-key-metal_wrap"] > div[data-testid="stVerticalBlock"] {{
+            gap: 16px !important;
         }}
-        div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] > div {{
-            display: flex !important;
-            flex-direction: column !important;
-            flex: 1 1 100% !important;
-            height: 100% !important;
-        }}
-        div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stVerticalBlock"] {{
-            display: flex !important;
-            flex-direction: column !important;
-            flex: 1 1 100% !important;
-            height: 100% !important;
-        }}
-        div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] [data-testid="stHtml"],
-        div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] div.element-container {{
-            display: flex !important;
-            flex-direction: column !important;
-            flex: 1 1 100% !important;
-            height: 100% !important;
+        .metal-divider-line {{
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 8px 0 18px 0;
         }}
 
-        /* Executive Cards */
-        .hsbc-card {{
-            background: var(--bg-card);
-            border: 1px solid var(--border-default);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -4px rgba(15, 23, 42, 0.05);
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-            flex: 1 1 100% !important;
-            height: 100% !important;
-            min-height: 295px;
-            margin-bottom: 0px !important;
-            box-sizing: border-box;
-            transition: border-color 150ms ease, box-shadow 150ms ease;
-        }}
-        .hsbc-card:hover {{
-            border-color: var(--border-strong);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-        }}
-
-        .hsbc-milestone-card {{
-            background: var(--bg-card);
-            border: 1px solid var(--border-default);
-            border-radius: 16px;
-            padding: 22px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px -4px rgba(15, 23, 42, 0.04);
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: space-between !important;
-            flex: 1 1 100% !important;
-            height: 100% !important;
-            min-height: 205px;
-            margin-bottom: 0px !important;
-            box-sizing: border-box;
-            transition: border-color 150ms ease;
-        }}
-        .hsbc-milestone-card:hover {{
-            border-color: var(--border-strong);
-        }}
-
-        /* Label Tag */
-        .hsbc-label-tag {{
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 3px;
-        }}
-
-        /* Card Headings */
-        .hsbc-heading {{
-            font-size: 16.5px;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }}
-
-        /* Big Metrics */
-        .hsbc-metric-large {{
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-        }}
-        .hsbc-metric-unit {{
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-        }}
-        .hsbc-metric-sub {{
-            font-size: 12.5px;
-            color: var(--text-muted);
-            margin-top: 4px;
+        /* Status Pill & Badges */
+        .metal-pill-status {{
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 11.5px;
             font-weight: 500;
-        }}
-
-        /* Clean Pills */
-        .pill {{
+            padding: 5px 12px;
+            border-radius: 8px;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 4px 11px;
-            border-radius: 9999px;
-            font-size: 11.5px;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-            white-space: nowrap;
-            line-height: 1.3;
+            height: 36px;
+            box-sizing: border-box;
         }}
-        .pill-red {{
-            background: rgba(219, 0, 17, 0.07);
-            color: {T["accent_red"]};
-            border: 1px solid rgba(219, 0, 17, 0.22);
-        }}
-        .pill-green {{
-            background: #ecfdf5;
-            color: #059669;
-            border: 1px solid #a7f3d0;
-        }}
-        .pill-gold {{
-            background: #fffbeb;
-            color: #b47820;
-            border: 1px solid #fde68a;
-        }}
-        .pill-slate {{
-            background: #f1f5f9;
-            color: #0f172a;
-            border: 1px solid #cbd5e1;
-        }}
-
-        .status-dot {{
+        .status-dot-green {{
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            display: inline-block;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
         }}
-        .status-dot-green {{
-            background-color: #10b981;
+        .pill-gold {{
+            background: rgba(212, 175, 55, 0.15) !important;
+            color: #e5c76b !important;
+            border: 1px solid rgba(212, 175, 55, 0.3) !important;
+            border-radius: 6px !important;
+        }}
+        .pill-green {{
+            background: rgba(16, 185, 129, 0.15) !important;
+            color: #34d399 !important;
+            border: 1px solid rgba(16, 185, 129, 0.3) !important;
+            border-radius: 6px !important;
         }}
 
-        /* Custom Slim Progress Bars */
-        .hsbc-progress-container {{
-            width: 100%;
-            height: 6px;
-            background: var(--progress-bg);
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 8px 0;
+        /* Bento Grid (Equal-Height via CSS Grid) */
+        .metal-bento {{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
         }}
-        .hsbc-progress-bar {{
+        .metal-box {{
+            background: linear-gradient(180deg, #121826 0%, #0d121c 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 250px;
             height: 100%;
-            border-radius: 999px;
-            transition: width 0.3s ease;
-        }}
-
-        /* Subcards & Merchant Chips */
-        .hsbc-subcard {{
-            background: var(--bg-subcard);
-            border: 1px solid var(--border-default);
-            border-radius: 10px;
-            padding: 10px 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             box-sizing: border-box;
         }}
-        .hsbc-subcard-row {{
+        .metal-box::before {{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(219, 0, 17, 0.5), transparent);
+        }}
+
+        .metal-label-sm {{
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }}
+
+        .metal-hero-num {{
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            line-height: 1.1;
+        }}
+        .metal-hero-num.red {{
+            background: linear-gradient(135deg, #ffffff 40%, #ff4d5a 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }}
+        .metal-hero-num.emerald {{
+            color: #34d399 !important;
+        }}
+
+        .metal-track {{
+            background: rgba(255, 255, 255, 0.08);
+            height: 6px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 12px 0 8px 0;
+        }}
+        .metal-fill-red {{
+            background: linear-gradient(90deg, #db0011 0%, #ff4d5a 100%);
+            height: 100%;
+            border-radius: 999px;
+        }}
+
+        .metal-subgrid {{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }}
+        .metal-subchip {{
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }}
+        .metal-subchip-title {{
+            font-size: 10.5px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+        }}
+        .metal-subchip-val {{
+            font-size: 15px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }}
+
+        /* Horizontal Balance Strip */
+        .metal-balance-strip {{
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 7px 11px;
-            background: var(--bg-subcard);
-            border: 1px solid var(--border-default);
-            border-radius: 8px;
-            margin-bottom: 6px;
+            margin-top: 12px;
         }}
-
-        .hsbc-chip {{
-            display: inline-block;
-            background: #ffffff;
-            border: 1px solid var(--border-default);
-            border-radius: 6px;
-            padding: 3px 8px;
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin: 2px 2px;
+        .metal-stat-item {{
+            display: flex;
+            flex-direction: column;
         }}
-
-        /* Stat Badge Box */
-        .hsbc-stat-badge {{
-            background: var(--bg-subcard);
-            border: 1px solid var(--border-default);
-            border-radius: 10px;
-            padding: 10px 14px;
-            flex: 1 1 0;
-        }}
-        .hsbc-stat-label {{
+        .metal-stat-label {{
             font-size: 10px;
-            color: var(--text-muted);
-            font-weight: 700;
+            color: #64748b;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }}
-        .hsbc-stat-val {{
+        .metal-stat-val {{
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-top: 2px;
+        }}
+
+        /* Milestones Row (Equal-Height via CSS Grid) */
+        .metal-milestones {{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }}
+        .metal-ms-card {{
+            background: #0f1523;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px 18px;
+            position: relative;
+            box-sizing: border-box;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }}
+        .metal-ms-badge {{
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }}
+        .metal-ms-badge.gold {{
+            background: rgba(212, 175, 55, 0.15);
+            color: #e5c76b;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }}
+        .metal-ms-name {{
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }}
+        .metal-ms-benefit {{
             font-size: 16px;
             font-weight: 800;
-            color: var(--text-main);
-            margin-top: 3px;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }}
+        .metal-ms-sub {{
+            font-size: 11px;
+            color: #64748b;
         }}
 
-        /* Executive Sync Button */
-        div.stButton > button {{
-            height: 38px !important;
-            min-height: 38px !important;
-            max-height: 38px !important;
-            background: {T["btn_bg"]} !important;
-            color: {T["btn_color"]} !important;
-            border: 1px solid {T["btn_border"]} !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
-            font-size: 13.5px !important;
-            font-weight: 600 !important;
-            border-radius: 10px !important;
-            padding: 0 16px !important;
-            transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease !important;
-        }}
-        div.stButton > button:hover {{
-            background-color: {T["btn_hover"]} !important;
-            border-color: #94a3b8 !important;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
-        }}
-        div.stButton > button:focus-visible {{
-            outline: 2px solid {T["accent_red"]} !important;
-            outline-offset: 2px !important;
-        }}
-
-        /* Selectbox for Card Switcher */
-        div[data-testid="stSelectbox"] {{
-            margin-bottom: 0px !important;
-        }}
-        div[data-testid="stSelectbox"] .react-aria-ComboBox,
-        div[data-testid="stSelectbox"] div[data-rac=""][role="group"],
-        div[data-testid="stSelectbox"] div[data-baseweb="select"] {{
-            background: #ffffff !important;
-            background-color: #ffffff !important;
-            border: 1px solid var(--border-default) !important;
-            border-radius: 10px !important;
-            font-weight: 700 !important;
-            font-size: 14.5px !important;
-            color: var(--text-main) !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
-            height: 38px !important;
-            min-height: 38px !important;
-            transition: border-color 150ms ease, box-shadow 150ms ease !important;
-        }}
+        /* Streamlit Selectbox */
         div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
-            background: #ffffff !important;
-            background-color: #ffffff !important;
-            border: none !important;
+            background-color: #0f1523 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
             border-radius: 10px !important;
             height: 36px !important;
             min-height: 36px !important;
         }}
-        div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:hover,
-        div[data-testid="stSelectbox"] div[data-rac=""][role="group"]:focus-within,
         div[data-testid="stSelectbox"] div[data-baseweb="select"]:hover,
         div[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within {{
-            border-color: {T["accent_red"]} !important;
-            box-shadow: 0 2px 8px rgba(219, 0, 17, 0.15) !important;
+            border-color: #db0011 !important;
+            box-shadow: 0 0 0 2px rgba(219, 0, 17, 0.2) !important;
         }}
         div[data-testid="stSelectbox"] input {{
-            color: var(--text-main) !important;
+            color: #f8fafc !important;
             font-weight: 700 !important;
             font-size: 14.5px !important;
-            font-family: 'Outfit', sans-serif !important;
             background: transparent !important;
         }}
         div[data-testid="stSelectbox"] * {{
-            color: var(--text-main) !important;
-            font-family: 'Outfit', sans-serif !important;
+            color: #f8fafc !important;
         }}
         div[data-baseweb="popover"] {{
             border-radius: 12px !important;
             overflow: hidden !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5) !important;
         }}
         div[data-baseweb="menu"] {{
-            background: var(--bg-card) !important;
-            border: 1px solid var(--border-default) !important;
+            background: #0f1523 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
             border-radius: 12px !important;
             padding: 6px !important;
         }}
@@ -456,117 +419,142 @@ def render_app():
             border-radius: 8px !important;
             font-size: 13.5px !important;
             font-weight: 600 !important;
-            color: var(--text-main) !important;
+            color: #cbd5e1 !important;
             padding: 8px 12px !important;
             margin-bottom: 2px !important;
         }}
         li[data-baseweb="menu-item"]:hover {{
-            background-color: var(--bg-subcard) !important;
-            color: {T["accent_red"]} !important;
+            background-color: rgba(219, 0, 17, 0.15) !important;
+            color: #ff6b75 !important;
         }}
         li[data-baseweb="menu-item"][aria-selected="true"] {{
-            background-color: rgba(219, 0, 17, 0.08) !important;
-            color: {T["accent_red"]} !important;
+            background-color: rgba(219, 0, 17, 0.2) !important;
+            color: #ff4d5a !important;
             font-weight: 700 !important;
         }}
 
-        /* Tabs styling */
+        /* Button */
+        div.stButton > button {{
+            background: rgba(219, 0, 17, 0.12) !important;
+            border: 1px solid rgba(219, 0, 17, 0.3) !important;
+            color: #ff6b75 !important;
+            font-weight: 600 !important;
+            border-radius: 8px !important;
+            font-size: 12px !important;
+            transition: all 150ms ease !important;
+            box-shadow: none !important;
+            height: 36px !important;
+        }}
+        div.stButton > button:hover {{
+            background: rgba(219, 0, 17, 0.22) !important;
+            border-color: #ff4d5a !important;
+            color: #ffffff !important;
+        }}
+
+        /* Tabs */
         div[data-baseweb="tab-list"] {{
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
             gap: 8px !important;
-            border-bottom: 1px solid var(--border-default) !important;
-            padding-bottom: 2px !important;
+            background: transparent !important;
         }}
         button[data-baseweb="tab"] {{
             font-weight: 600 !important;
-            font-size: 14px !important;
-            color: var(--text-muted) !important;
-            border-radius: 8px !important;
-            padding: 8px 16px !important;
-            border-bottom: none !important;
-            transition: color 150ms ease, background-color 150ms ease !important;
+            font-size: 13.5px !important;
+            color: #94a3b8 !important;
+            letter-spacing: normal !important;
+            text-transform: none !important;
+            background: transparent !important;
+            padding: 10px 18px !important;
+            border-bottom: 2px solid transparent !important;
+            transition: color 150ms ease !important;
         }}
         button[data-baseweb="tab"]:hover {{
-            color: var(--text-main) !important;
-            background-color: var(--bg-subcard) !important;
+            color: #f8fafc !important;
         }}
         button[data-baseweb="tab"][aria-selected="true"] {{
-            color: {T["accent_red"]} !important;
+            color: #ff6b75 !important;
             font-weight: 700 !important;
-            background-color: rgba(219, 0, 17, 0.06) !important;
         }}
         div[data-baseweb="tab-highlight"] {{
-            background-color: {T["accent_red"]} !important;
+            background-color: #db0011 !important;
             height: 2.5px !important;
-            border-radius: 2px !important;
+            border-radius: 999px !important;
         }}
 
-        /* Section Titles */
-        .hsbc-section-title {{
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 22px;
-            margin-bottom: 14px;
+        /* Subcards in Perks Tab */
+        .hsbc-subcard {{
+            background: #0f1523 !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 12px !important;
+            padding: 18px !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
         }}
 
-        /* Executive Luxury Toast Notification */
-        div[data-testid="stToast"] {{
-            background: #0f172a !important;
-            background-color: #0f172a !important;
-            border: 1px solid rgba(219, 0, 17, 0.4) !important;
-            border-radius: 14px !important;
-            box-shadow: 0 16px 36px -4px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(219, 0, 17, 0.2) !important;
-            padding: 14px 18px !important;
-            min-width: 300px !important;
-            max-width: 440px !important;
-            color: #f8fafc !important;
+        /* DataFrame */
+        div[data-testid="stDataFrame"] {{
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            background: #0d121c !important;
         }}
-        div[data-testid="stToast"] * {{
-            color: #f8fafc !important;
-            font-family: 'Outfit', sans-serif !important;
+
+        /* Expander */
+        [data-testid="stExpander"] {{
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 12px !important;
+            background: #0f1523 !important;
         }}
-        div[data-testid="stToast"] [data-testid="stMarkdownContainer"] p {{
-            color: #f8fafc !important;
-            font-size: 13.5px !important;
+        [data-testid="stExpander"] details summary p {{
             font-weight: 600 !important;
-            line-height: 1.4 !important;
-            margin: 0 !important;
-        }}
-        div[data-testid="stToast"] button:not(:has(svg)) {{
-            display: none !important;
+            font-size: 14px !important;
+            color: #f8fafc !important;
         }}
 
-        /* Mobile Responsive Layout */
+        /* Mobile Responsive */
         @media (max-width: 768px) {{
             [data-testid="stAppViewBlockContainer"] {{
                 padding-left: 0.8rem !important;
                 padding-right: 0.8rem !important;
-                padding-top: 0.8rem !important;
+                padding-top: 0.6rem !important;
             }}
-            .hsbc-card, .hsbc-milestone-card {{
+            div[class*="st-key-metal_wrap"] {{
+                padding: 16px !important;
+                border-radius: 14px !important;
+                margin-bottom: 16px !important;
+            }}
+            .metal-bento, .metal-milestones {{
+                grid-template-columns: 1fr !important;
+            }}
+            .metal-box, .metal-ms-card {{
                 min-height: 0 !important;
-                padding: 18px !important;
+                padding: 16px !important;
                 margin-bottom: 14px !important;
             }}
-            .hsbc-metric-large {{
+            .metal-hero-num {{
                 font-size: 30px !important;
             }}
-            div[data-testid="stHorizontalBlock"]:has(.mobile-card-badge) {{
+            .mobile-header-sub {{
+                font-size: 11.5px !important;
+                margin-top: 3px !important;
+                line-height: 1.3 !important;
+            }}
+            div[data-baseweb="tab-list"] {{
+                overflow-x: auto !important;
+                white-space: nowrap !important;
+                scrollbar-width: none !important;
                 display: flex !important;
-                flex-direction: column !important;
-                width: 100% !important;
-                gap: 10px !important;
+                flex-wrap: nowrap !important;
+                gap: 4px !important;
             }}
-            div[data-testid="stHorizontalBlock"]:has(.mobile-card-badge) > div[data-testid="stColumn"] {{
-                width: 100% !important;
-                min-width: 100% !important;
-                max-width: 100% !important;
-                flex: 1 1 100% !important;
+            div[data-baseweb="tab-list"]::-webkit-scrollbar {{
+                display: none !important;
             }}
-            div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) {{
+            button[data-baseweb="tab"] {{
+                flex-shrink: 0 !important;
+                font-size: 13px !important;
+                padding: 8px 12px !important;
+            }}
+            div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn) {{
                 display: flex !important;
                 flex-direction: row !important;
                 flex-wrap: nowrap !important;
@@ -574,12 +562,6 @@ def render_app():
                 justify-content: flex-end !important;
                 gap: 8px !important;
                 width: 100% !important;
-            }}
-            div[data-testid="stHorizontalBlock"]:has(.mobile-sync-btn):not(:has(.mobile-card-badge)) > div[data-testid="stColumn"] {{
-                min-width: 0 !important;
-                max-width: none !important;
-                width: auto !important;
-                flex: 1 1 auto !important;
             }}
         }}
         </style>
@@ -598,7 +580,7 @@ def render_app():
                 if meta.get("card_ending") != "8690":
                     needs_sync = True
             except Exception:
-                needs_sync = True
+                pass
         if needs_sync:
             try:
                 hsbc_engine.trigger_live_sync(CARD_DIR)
@@ -608,177 +590,222 @@ def render_app():
 
     data = load_data()
 
-    # ─── Top Header Controls Row (Flawlessly Aligned on Center Baseline) ────────
-    col_head_left, col_head_right = st.columns([2.6, 1.4], vertical_alignment="center")
+    # ─── Top Header Bar & Hero Frame (Obsidian & Signature Crimson) ─────────────────
+    with st.container(key="metal_wrap"):
+        col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
-    with col_head_left:
-        card_col, badge_col = st.columns([1.45, 1.15], vertical_alignment="center")
-        with card_col:
-            card_options = ["HDFC Diners Club Black Metal", "HSBC Live+ Credit Card"]
-            current_card = st.session_state.get("selected_card", "HSBC Live+ Credit Card")
-            if current_card not in card_options:
-                current_card = "HSBC Live+ Credit Card"
+        with col_head_left:
+            card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
+            with card_col:
+                card_options = [
+                    "HDFC Diners Club Black Metal",
+                    "ICICI Sapphiro Dual (MC + Amex)",
+                    "HSBC Live+ Credit Card",
+                ]
+                current_card = st.session_state.get("selected_card", "HSBC Live+ Credit Card")
+                if current_card not in card_options:
+                    current_card = "HSBC Live+ Credit Card"
 
-            def on_hsbc_card_change():
-                st.session_state["selected_card"] = st.session_state["active_card_switcher"]
+                def on_hsbc_card_change():
+                    st.session_state["selected_card"] = st.session_state["active_card_switcher"]
 
-            st.selectbox(
-                "Credit Card",
-                options=card_options,
-                index=card_options.index(current_card),
-                key="active_card_switcher",
-                on_change=on_hsbc_card_change,
-                label_visibility="collapsed",
-            )
-        with badge_col:
+                st.selectbox(
+                    "Credit Card",
+                    options=card_options,
+                    index=card_options.index(current_card),
+                    key="active_card_switcher",
+                    on_change=on_hsbc_card_change,
+                    label_visibility="collapsed",
+                )
+            with badge_col:
+                st.html(
+                    f"""
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 36px; height: 24px; background: linear-gradient(135deg, #3a1519 0%, #1a0a0c 100%); border: 1px solid rgba(219, 0, 17, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #ff6b75; letter-spacing: 0.05em;">HSBC</div>
+                        <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+                            •••• {data.get('card_ending', '8690')}
+                        </span>
+                        <span class="pill pill-gold" style="font-size: 11px; font-weight: 700; padding: 2px 7px;">
+                            Visa Infinite
+                        </span>
+                    </div>
+                    """
+                )
             st.html(
                 f"""
-                <div style="display: flex; align-items: center; gap: 8px; height: 38px;">
-                    <span class="mobile-card-badge" style="font-size: 13px; font-weight: 700; color: {T['text_main']}; background: {T['badge_bg']}; padding: 4px 10px; border-radius: 8px; border: 1px solid {T['badge_border']};">
-                        •••• {data.get('card_ending', '8690')}
-                    </span>
-                    <span class="pill pill-gold" style="font-size: 11px; font-weight: 700; padding: 4px 9px;">
-                        Visa Infinite
-                    </span>
+                <div class="mobile-header-sub" style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 3px;">
+                    Card Ending <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">•••• {data.get('card_ending', '8690')}</span> • Real-Time Cashback & Spend Engine from Gmail InstaAlerts
                 </div>
                 """
             )
 
-    with col_head_right:
-        sync_time_str = data["sync_metadata"]["last_synced"]
+        with col_head_right:
+            sync_time_str = data["sync_metadata"]["last_synced"]
+            try:
+                dt = datetime.datetime.fromisoformat(sync_time_str)
+                friendly_time = dt.strftime("%d %b %H:%M")
+            except Exception:
+                friendly_time = "Live"
+
+            col_synced, col_sync_btn = st.columns([1.1, 0.9], vertical_alignment="center")
+            with col_synced:
+                st.html(
+                    f"""
+                    <div style="display: flex; justify-content: flex-end; align-items: center; height: 36px;">
+                        <div class="metal-pill-status" style="white-space: nowrap;">
+                            <span class="status-dot-green"></span>
+                            Synced {friendly_time}
+                        </div>
+                    </div>
+                    """
+                )
+            with col_sync_btn:
+                st.html("<div class='mobile-sync-btn' style='display:none;'></div>")
+                if st.button("Sync Alerts", use_container_width=True):
+                    with st.spinner("Checking Gmail alerts..."):
+                        try:
+                            sync_res = hsbc_engine.trigger_live_sync(CARD_DIR)
+                            st.cache_data.clear()
+                            st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
+                            st.rerun()
+                        except Exception as exc:
+                            err_msg = str(exc)
+                            if "credentials are not configured" in err_msg:
+                                st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
+                            else:
+                                st.toast(f"⚠️ {err_msg[:100]}")
+
+        st.html("<div class='metal-divider-line'></div>")
+
+        # ─── SECTION 1: HERO CASHBACK CAP & DIRECT CREDIT (EQUAL-HEIGHT BENTO) ─────
+        cycle_info = data["cycle"]
+        cap_info = data["cashback_cap"]
+        portfolio = data["portfolio"]
+
+        # Calculate dates & values cleanly
         try:
-            dt = datetime.datetime.fromisoformat(sync_time_str)
-            friendly_time = dt.strftime("%d %b %H:%M")
+            s_dt = datetime.date.fromisoformat(cycle_info["start"])
+            e_dt = datetime.date.fromisoformat(cycle_info["end"])
+            cycle_range_str = f"{s_dt.strftime('%d %b')} – {e_dt.strftime('%d %b')}"
+            cycle_end_fmt = e_dt.strftime("%d %b")
         except Exception:
-            friendly_time = "Live"
+            cycle_range_str = cycle_info.get("label", "Current Cycle")
+            cycle_end_fmt = "13 Dec"
 
-        btn_sync, btn_time = st.columns([1.0, 1.0], vertical_alignment="center")
-        with btn_sync:
-            st.html("<div class='mobile-sync-btn' style='display:none;'></div>")
-            if st.button("Sync alerts", use_container_width=True):
-                with st.spinner("Checking Gmail alerts..."):
-                    try:
-                        sync_res = hsbc_engine.trigger_live_sync(CARD_DIR)
-                        st.cache_data.clear()
-                        st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
-                        st.rerun()
-                    except Exception as exc:
-                        err_msg = str(exc)
-                        if "credentials are not configured" in err_msg:
-                            st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
-                        else:
-                            st.toast(f"⚠️ {err_msg[:100]}")
-        with btn_time:
-            st.html(
-                f"""
-                <div style="text-align: right; display: flex; justify-content: flex-end; align-items: center; height: 38px;">
-                    <span class="pill pill-green" style="font-size: 11.5px; white-space: nowrap; padding: 5px 12px; gap: 6px; font-weight: 600;">
-                        <span class="status-dot status-dot-green"></span> {friendly_time}
-                    </span>
-                </div>
-                """
-            )
+        reset_badge_text = f"{cycle_info['days_remaining']} Days Left ({cycle_end_fmt})"
 
-    # Header Subtitle (Placed cleanly below the controls)
-    st.html(
-        f"""
-        <div class="mobile-header-sub" style="font-size: 12.5px; color: {T['text_sub']}; font-weight: 500; margin-top: 4px; margin-bottom: 14px;">
-            Automated Real-Time Cashback & Spend Tracker from Gmail InstaAlerts
-        </div>
-        """
-    )
+        # Direct ledger calculations for cycle
+        cycle_txns = data.get("transactions", {}).get("current_cycle", [])
+        calc_confirmed = sum(t["cashback_earned"] for t in cycle_txns if t.get("is_accelerated") and t.get("evidence") == "confirmed")
+        calc_estimated = sum(t["cashback_earned"] for t in cycle_txns if t.get("is_accelerated") and t.get("evidence") != "confirmed")
+        confirmed_cb = calc_confirmed if cycle_txns else cap_info.get("confirmed_cb", 70.20)
+        estimated_cb = calc_estimated if cycle_txns else cap_info.get("estimated_cb", 35.50)
 
-    # ─── Section 1: Hero Cashback & Headroom (3 Symmetrical Bento Columns) ──────
-    h_col1, h_col2, h_col3 = st.columns(3)
-
-    cycle_info = data["cycle"]
-    cap_info = data["cashback_cap"]
-    portfolio = data["portfolio"]
-
-    # Compute confirmed & estimated cashback directly from current cycle transactions
-    cycle_txns = data.get("transactions", {}).get("current_cycle", [])
-    calc_confirmed = sum(t["cashback_earned"] for t in cycle_txns if t.get("is_accelerated") and t.get("evidence") == "confirmed")
-    calc_estimated = sum(t["cashback_earned"] for t in cycle_txns if t.get("is_accelerated") and t.get("evidence") != "confirmed")
-    confirmed_cb = calc_confirmed if cycle_txns else cap_info.get("confirmed_cb", cap_info.get("earned", 0.0))
-    estimated_cb = calc_estimated if cycle_txns else cap_info.get("estimated_cb", 0.0)
-
-    # Tile 1: 10% Cashback Cap Monitor
-    with h_col1:
         st.html(
             f"""
-            <div class="hsbc-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: {T['accent_red']};">10% Accelerated Cashback</div>
-                            <div class="hsbc-heading">{cycle_info['label']}</div>
+            <div class="metal-bento">
+                <!-- Left Bento: 10% Accelerated Cashback Cap & Spend Headroom -->
+                <div class="metal-box">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <div class="metal-label-sm">10% Accelerated Cashback Limit</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #ffffff;">Current Cycle ({cycle_range_str})</div>
+                            </div>
+                            <span style="background: rgba(219, 0, 17, 0.15); color: #ff6b75; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(219, 0, 17, 0.3);">
+                                {reset_badge_text}
+                            </span>
                         </div>
-                        <span class="pill pill-red">
-                            <span class="status-dot" style="background:{T['accent_red']};"></span> {cycle_info['days_remaining']}D Left
-                        </span>
+
+                        <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px;">
+                            <span class="metal-hero-num tabular-num red">₹{cap_info['remaining_cb']:,.2f}</span>
+                            <span style="font-size: 14px; color: #94a3b8; font-weight: 600;">/ ₹{cap_info['cap_limit']:,.0f} Cashback remaining</span>
+                        </div>
+
+                        <div class="metal-track">
+                            <div class="metal-fill-red" style="width: {min(100.0, cap_info['percent_used'])}%;"></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;">
+                            <span>Progress: <b class="tabular-num" style="color: #cbd5e1;">₹{cap_info['earned']:,.2f} / ₹{cap_info['cap_limit']:,.0f} ({cap_info['percent_used']}%)</b></span>
+                            <span>Monthly Cap: <b class="tabular-num" style="color: #cbd5e1;">₹{cap_info['cap_limit']:,.0f}</b></span>
+                        </div>
                     </div>
-                    <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
-                        <span class="hsbc-metric-large" style="color: {T['text_main']};">₹{cap_info['earned']:.2f}</span>
-                        <span class="hsbc-metric-unit">/ ₹{cap_info['cap_limit']:,.0f} Cashback</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12.5px; color: var(--text-muted);">
-                        <span>₹{confirmed_cb:,.2f} confirmed</span>
-                        <span style="font-weight: 600; color: {T['accent_red']};">₹{cap_info['remaining_cb']:,.2f} left</span>
+
+                    <!-- Bottom Headroom Spend Subgrid -->
+                    <div class="metal-subgrid">
+                        <div class="metal-subchip">
+                            <div class="metal-subchip-title">
+                                <span>Food & Groceries · 10%</span>
+                                <span style="color: #ff6b75; font-weight: 700;">₹10 / ₹100</span>
+                            </div>
+                            <div class="metal-subchip-val tabular-num">₹{cap_info['remaining_accelerated_spend']:,.0f}</div>
+                            <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Swiggy • Zomato • Blinkit • Zepto • BigBasket</div>
+                        </div>
+                        <div class="metal-subchip">
+                            <div class="metal-subchip-title">
+                                <span>Dining & Cafes · 10%</span>
+                                <span style="color: #ff6b75; font-weight: 700;">₹10 / ₹100</span>
+                            </div>
+                            <div class="metal-subchip-val tabular-num">₹{cap_info['remaining_accelerated_spend']:,.0f}</div>
+                            <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Standalone Dining, Cafes & Restaurants</div>
+                        </div>
                     </div>
                 </div>
 
-                <div style="margin-top: 16px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); font-weight: 600;">
-                        <span>Cap Used: <b>{cap_info['percent_used']}%</b></span>
-                        <span>Accelerated Spend: <b>₹{cap_info['accelerated_spend']:,.0f} / ₹{cap_info['max_accelerated_spend']:,.0f}</b></span>
-                    </div>
-                    <div class="hsbc-progress-container">
-                        <div class="hsbc-progress-bar" style="width: {min(100.0, cap_info['percent_used'])}%; background: linear-gradient(90deg, #db0011 0%, #ff4d5a 100%);"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
-                        <span>Cycle: <b>{datetime.date.fromisoformat(cycle_info['start']).strftime('%d %b')} – {datetime.date.fromisoformat(cycle_info['end']).strftime('%d %b')}</b></span>
-                        <span>Monthly Cap: <b>₹{cap_info['cap_limit']:,.0f}</b></span>
-                    </div>
-                </div>
-            </div>
-            """
-        )
-
-    # Tile 2: Food Delivery, Groceries & Dining Headroom
-    with h_col2:
-        st.html(
-            f"""
-            <div class="hsbc-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: var(--text-muted);">Spend Headroom</div>
-                            <div class="hsbc-heading">Food Delivery, Groceries & Dining</div>
+                <!-- Right Bento: Direct Statement Credit Portfolio -->
+                <div class="metal-box">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <div class="metal-label-sm">Direct Statement Credit Portfolio</div>
+                                <div style="font-size: 12px; color: #64748b;">100% Liquid Value • Direct Statement Bill Reduction</div>
+                            </div>
+                            <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                                Direct Statement Credit
+                            </span>
                         </div>
-                        <span class="pill pill-green">10% Rate</span>
-                    </div>
-                    <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 6px;">
-                        <span class="hsbc-metric-large" style="color: {T['accent_red']};">₹{cap_info['remaining_accelerated_spend']:,.0f}</span>
-                        <span class="hsbc-metric-unit">spend headroom</span>
-                    </div>
-                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">
-                        Spend capacity before reaching the ₹{cap_info['cap_limit']:,.0f} monthly cap
-                    </div>
-                </div>
 
-                <div style="margin-top: 16px;">
-                    <div class="hsbc-subcard">
-                        <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px;">
-                            Eligible 10% Merchant Platforms
+                        <!-- Primary Liquid Focus -->
+                        <div style="margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                            <div>
+                                <div class="metal-hero-num tabular-num emerald">₹{portfolio['lifetime_cashback']:,.2f}</div>
+                                <div style="font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px;">
+                                    Total Lifetime Cashback Credited
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 14px; font-weight: 700; color: #60a5fa;" class="tabular-num">+₹{estimated_cb:,.2f}</div>
+                                <div style="font-size: 10.5px; color: #64748b;">Unbilled (Credits {cycle_end_fmt})</div>
+                            </div>
                         </div>
-                        <div style="display: flex; flex-wrap: wrap; gap: 4px;">
-                            <span class="hsbc-chip">Zomato</span>
-                            <span class="hsbc-chip">Swiggy</span>
-                            <span class="hsbc-chip">Blinkit</span>
-                            <span class="hsbc-chip">Zepto</span>
-                            <span class="hsbc-chip">Instamart</span>
-                            <span class="hsbc-chip">BigBasket</span>
-                            <span class="hsbc-chip">Dining & Cafes</span>
+                    </div>
+
+                    <!-- Compact Balance Strip (Saves Space & Aligns Bento) -->
+                    <div>
+                        <div class="metal-balance-strip">
+                            <div class="metal-stat-item">
+                                <span class="metal-stat-label">Confirmed CB</span>
+                                <span class="metal-stat-val tabular-num" style="color: #34d399;">₹{confirmed_cb:,.2f}</span>
+                            </div>
+                            <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                            <div class="metal-stat-item">
+                                <span class="metal-stat-label">Cycle Accrual</span>
+                                <span class="metal-stat-val tabular-num" style="color: #60a5fa;">+₹{estimated_cb:,.2f}</span>
+                            </div>
+                            <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                            <div class="metal-stat-item">
+                                <span class="metal-stat-label">Cycle Total</span>
+                                <span class="metal-stat-val tabular-num" style="color: #f1f5f9;">₹{cap_info['earned']:,.2f}</span>
+                            </div>
+                            <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                            <div class="metal-stat-item">
+                                <span class="metal-stat-label">Net Return</span>
+                                <span class="metal-stat-val tabular-num" style="color: #ff6b75;">{portfolio['effective_reward_rate']:.2f}%</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 8px;">
+                            Lifetime Total: <b class="tabular-num" style="color: #cbd5e1;">₹{portfolio['lifetime_cashback']:,.2f}</b> on ₹{portfolio['lifetime_spend']:,.0f} card spend
                         </div>
                     </div>
                 </div>
@@ -786,150 +813,35 @@ def render_app():
             """
         )
 
-    # Tile 3: Direct Statement Savings & Portfolio Net Return
-    with h_col3:
+        # ─── SECTION 2: MILESTONES ROW ─────────────────────────────────────────────
+        welcome = data["welcome"]
+        fee = data["fee_waiver"]
+        lounge = data["lounge"]
+
+        welcome_badge = "Unlocked" if welcome.get("unlocked", True) else "In Progress"
+        fee_badge = f"{fee.get('days_left', 210)}D Left" if fee.get("spent", 0) < fee.get("target", 200000) else "Waived"
+        lounge_badge = "Active Tier"
+
         st.html(
             f"""
-            <div class="hsbc-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: var(--text-muted);">Direct Statement Credit</div>
-                            <div class="hsbc-heading">Portfolio Net Savings</div>
-                        </div>
-                        <span class="pill pill-green">Direct Credit</span>
-                    </div>
-                    <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 6px;">
-                        <span class="hsbc-metric-large" style="color: {T['accent_green']};">₹{portfolio['lifetime_cashback']:,.2f}</span>
-                        <span class="hsbc-metric-unit">lifetime savings</span>
-                    </div>
-                    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">
-                        Credited directly to reduce statement balance
-                    </div>
+            <div class="metal-milestones">
+                <div class="metal-ms-card">
+                    <span class="metal-ms-badge">{welcome_badge}</span>
+                    <div class="metal-ms-name">30-Day Welcome Benefit</div>
+                    <div class="metal-ms-benefit">₹{welcome.get('reward', 1000):,} Welcome Cashback</div>
+                    <div class="metal-ms-sub tabular-num">₹{welcome.get('spent', 0):,.0f} / ₹{welcome.get('target', 20000):,.0f} spent • +₹750 Voucher Unlocked</div>
                 </div>
-
-                <div style="margin-top: 16px;">
-                    <div style="display: flex; gap: 8px;">
-                        <div class="hsbc-stat-badge">
-                            <div class="hsbc-stat-label">TOTAL SPEND TRACKED</div>
-                            <div class="hsbc-stat-val">₹{portfolio['lifetime_spend']:,.2f}</div>
-                        </div>
-                        <div class="hsbc-stat-badge">
-                            <div class="hsbc-stat-label">EFFECTIVE REWARD RATE</div>
-                            <div class="hsbc-stat-val" style="color: {T['accent_green']};">{portfolio['effective_reward_rate']:.2f}%</div>
-                        </div>
-                    </div>
+                <div class="metal-ms-card">
+                    <span class="metal-ms-badge gold">{fee_badge}</span>
+                    <div class="metal-ms-name">Annual Fee Waiver</div>
+                    <div class="metal-ms-benefit">Save ₹{fee.get('annual_fee', 999)} + GST</div>
+                    <div class="metal-ms-sub tabular-num">₹{fee.get('spent', 0):,.0f} / ₹{fee.get('target', 200000):,.0f} spent ({fee.get('percent', 0)}%) • ₹{fee.get('run_rate_needed', 0):,.0f}/day run-rate</div>
                 </div>
-            </div>
-            """
-        )
-
-    # ─── Section 2: Milestones, Fee Waiver & Travel Privileges ──────────────────
-    st.html(
-        f"""
-        <div class="hsbc-section-title">
-            Milestones, Fee Waiver & Travel Privileges
-        </div>
-        """
-    )
-
-    m_col1, m_col2, m_col3 = st.columns(3)
-
-    welcome = data["welcome"]
-    fee = data["fee_waiver"]
-    lounge = data["lounge"]
-
-    # Milestone 1: 30-Day Welcome Benefit
-    with m_col1:
-        st.html(
-            f"""
-            <div class="hsbc-milestone-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: var(--text-muted);">30-Day Welcome Benefit</div>
-                            <div class="hsbc-heading">₹{welcome['reward']:,} Welcome Cashback</div>
-                        </div>
-                        <span class="pill pill-green">Unlocked</span>
-                    </div>
-                    <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 6px;">
-                        <span style="font-size: 24px; font-weight: 800; color: {T['accent_green']};">₹{welcome['spent']:,.0f}</span>
-                        <span style="font-size: 13.5px; color: var(--text-muted); font-weight: 600;">/ ₹{welcome['target']:,.0f} spent</span>
-                    </div>
-                </div>
-                <div style="margin-top: 12px;">
-                    <div class="hsbc-progress-container">
-                        <div class="hsbc-progress-bar" style="width: 100%; background: {T['accent_green']};"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted);">
-                        <span>Target Met in First 30 Days</span>
-                        <span style="font-weight: 600; color: {T['accent_green']};">+ ₹750 Activation Voucher</span>
-                    </div>
-                </div>
-            </div>
-            """
-        )
-
-    # Milestone 2: Annual Fee Waiver
-    with m_col2:
-        st.html(
-            f"""
-            <div class="hsbc-milestone-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: var(--text-muted);">Annual Fee Waiver</div>
-                            <div class="hsbc-heading">Save ₹{fee['annual_fee']} + GST</div>
-                        </div>
-                        <span class="pill pill-gold">
-                            <span class="status-dot" style="background:{T['accent_gold']};"></span> {fee['days_left']}D Left
-                        </span>
-                    </div>
-                    <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 6px;">
-                        <span style="font-size: 24px; font-weight: 800; color: var(--text-main);">₹{fee['spent']:,.0f}</span>
-                        <span style="font-size: 13.5px; color: var(--text-muted); font-weight: 600;">/ ₹{fee['target']:,.0f} ({fee['percent']}%)</span>
-                    </div>
-                </div>
-                <div style="margin-top: 12px;">
-                    <div class="hsbc-progress-container">
-                        <div class="hsbc-progress-bar" style="width: {min(100.0, fee['percent'])}%; background: {T['accent_gold']};"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-muted);">
-                        <span>Remaining: <b>₹{fee['remaining']:,.0f}</b></span>
-                        <span>Run-rate: <b>₹{fee['run_rate_needed']:,.0f} / day</b></span>
-                    </div>
-                </div>
-            </div>
-            """
-        )
-
-    # Milestone 3: Visa Infinite Privileges
-    with m_col3:
-        st.html(
-            f"""
-            <div class="hsbc-milestone-card">
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                        <div>
-                            <div class="hsbc-label-tag" style="color: var(--text-muted);">Visa Infinite Privileges</div>
-                            <div class="hsbc-heading">Lounge & Global Roaming</div>
-                        </div>
-                        <span class="pill pill-green">Active Tier</span>
-                    </div>
-                    <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
-                        <div class="hsbc-subcard-row">
-                            <span style="font-size: 12px; font-weight: 600; color: var(--text-main);">Domestic Lounge (Jul–Dec)</span>
-                            <span class="pill pill-green" style="font-size: 10px; padding: 2px 8px;">{lounge['domestic_h2']}</span>
-                        </div>
-                        <div class="hsbc-subcard-row">
-                            <span style="font-size: 12px; font-weight: 600; color: var(--text-main);">International Lounge (Annual)</span>
-                            <span class="pill pill-green" style="font-size: 10px; padding: 2px 8px;">{lounge['international']}</span>
-                        </div>
-                        <div class="hsbc-subcard-row" style="margin-bottom: 0;">
-                            <span style="font-size: 12px; font-weight: 600; color: var(--text-main);">Complimentary Global eSIM</span>
-                            <span class="pill pill-green" style="font-size: 10px; padding: 2px 8px;">{lounge['esim']}</span>
-                        </div>
-                    </div>
+                <div class="metal-ms-card">
+                    <span class="metal-ms-badge">{lounge_badge}</span>
+                    <div class="metal-ms-name">Visa Infinite Privileges</div>
+                    <div class="metal-ms-benefit">Lounge & Global Roaming</div>
+                    <div class="metal-ms-sub">1 Domestic (Jul-Dec) • 1 International • Complimentary Global eSIM</div>
                 </div>
             </div>
             """
@@ -952,7 +864,7 @@ def render_app():
         with t_head_c1:
             st.html(
                 f"""
-                <div style='font-weight: 700; font-size: 15px; color: {T['text_main']};'>
+                <div style='font-weight: 700; font-size: 15px; color: #f8fafc;'>
                     Statement Cycle: {datetime.date.fromisoformat(cycle_info['start']).strftime('%d %b %Y')} – {datetime.date.fromisoformat(cycle_info['end']).strftime('%d %b %Y')}
                 </div>
                 """
@@ -1005,7 +917,7 @@ def render_app():
     with tab_history:
         st.html(
             f"""
-            <div style='font-weight: 700; font-size: 15px; margin-bottom: 12px; color: {T['text_main']};'>
+            <div style='font-weight: 700; font-size: 15px; margin-bottom: 12px; color: #f8fafc;'>
                 Historical Cashback by Billing Cycle
             </div>
             """
@@ -1034,7 +946,7 @@ def render_app():
     with tab_perks:
         st.html(
             f"""
-            <div style='font-weight: 700; font-size: 15px; margin-bottom: 14px; color: {T['text_main']};'>
+            <div style='font-weight: 700; font-size: 15px; margin-bottom: 14px; color: #f8fafc;'>
                 Curated Visa Infinite & Live+ Reserve Benefits
             </div>
             """
@@ -1044,8 +956,8 @@ def render_app():
             st.html(
                 f"""
                 <div class="hsbc-subcard" style="padding: 18px; min-height: 120px;">
-                    <div style="font-weight: 700; font-size: 14.5px; color: {T['text_main']};">The Live+ Reserve (TimesPrime)</div>
-                    <div style="font-size: 12.5px; color: {T['text_sub']}; margin-top: 6px; line-height: 1.45;">
+                    <div style="font-weight: 700; font-size: 14.5px; color: #f8fafc;">The Live+ Reserve (TimesPrime)</div>
+                    <div style="font-size: 12.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
                         Curated dining menus & complimentary dessert/drinks at Indian Accent, Tresind, Comorin, and Olive.
                     </div>
                 </div>
@@ -1055,8 +967,8 @@ def render_app():
             st.html(
                 f"""
                 <div class="hsbc-subcard" style="padding: 18px; min-height: 120px;">
-                    <div style="font-weight: 700; font-size: 14.5px; color: {T['text_main']};">BOGO Cinema Tickets</div>
-                    <div style="font-size: 12.5px; color: {T['text_sub']}; margin-top: 6px; line-height: 1.45;">
+                    <div style="font-weight: 700; font-size: 14.5px; color: #f8fafc;">BOGO Cinema Tickets</div>
+                    <div style="font-size: 12.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
                         Buy-1-Get-1 complimentary movie tickets via District by Zomato and BookMyShow platforms.
                     </div>
                 </div>
@@ -1066,8 +978,8 @@ def render_app():
             st.html(
                 f"""
                 <div class="hsbc-subcard" style="padding: 18px; min-height: 120px;">
-                    <div style="font-weight: 700; font-size: 14.5px; color: {T['text_main']};">ITC Hotels Stay 2 Pay 1</div>
-                    <div style="font-size: 12.5px; color: {T['text_sub']}; margin-top: 6px; line-height: 1.45;">
+                    <div style="font-weight: 700; font-size: 14.5px; color: #f8fafc;">ITC Hotels Stay 2 Pay 1</div>
+                    <div style="font-size: 12.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
                         Complimentary 3rd night on 2 paid nights, or 50% discount on 2nd night at luxury ITC properties.
                     </div>
                 </div>

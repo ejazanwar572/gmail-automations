@@ -1,0 +1,442 @@
+{
+  "fy_label": "FY 2026-27",
+  "q_label": "Q4 2026",
+  "q_days_left": 31,
+  "sync_metadata": {
+    "alert_count": 9,
+    "last_synced": "2026-11-30T00:07:17.421451+05:30",
+    "status": "ok"
+  },
+  "portfolio": {
+    "credit_limit": 300000.0,
+    "available_credit": 271358.77,
+    "utilization_pct": 9.5,
+    "gross_fy": 90143.23,
+    "discounts_fy": 5626.67,
+    "discount_rate_pct": 6.24,
+    "refunds_fy": 10632.0,
+    "settled_fy": 84516.56,
+    "net_fy": 73884.56,
+    "unbilled_total": 28641.23,
+    "amex_net": 53243.5,
+    "mc_net": 20641.06,
+    "amex_pct": 72.1,
+    "mc_pct": 27.9
+  },
+  "gates": {
+    "bms": {
+      "spend": 56774.56,
+      "target": 25000.0,
+      "pct": 100.0,
+      "remaining": 0.0,
+      "met": true
+    },
+    "lounge": {
+      "spend": 56774.56,
+      "target": 75000.0,
+      "pct": 75.7,
+      "remaining": 18225.44,
+      "met": false
+    },
+    "milestone": {
+      "spend": 73884.56,
+      "target": 400000.0,
+      "pct": 18.5,
+      "remaining": 326115.44,
+      "met": false
+    },
+    "waiver": {
+      "spend": 73884.56,
+      "target": 600000.0,
+      "pct": 12.3,
+      "remaining": 526115.44,
+      "met": false
+    }
+  },
+  "monthly_history": [
+    {
+      "year": 2026,
+      "month": 11,
+      "label": "November 2026",
+      "gross": 28641.23,
+      "discounts": 0.0,
+      "refunds": 0.0,
+      "net_spend": 28641.23,
+      "amex_spend": 12400.0,
+      "mc_spend": 16241.23,
+      "tx_count": 2,
+      "transactions": [
+        {
+          "date": "2026-11-29",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "AMAZON PAY INDIA PRIVA",
+          "gross_amount": 16241.23,
+          "settled_amount": 16241.23,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 16241.23,
+          "status": "UNBILLED",
+          "billed": false
+        },
+        {
+          "date": "2026-11-27",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "RELIANCE DIGITAL T9OE",
+          "gross_amount": 12400.0,
+          "settled_amount": 12400.0,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 12400.0,
+          "status": "UNBILLED",
+          "billed": false
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 10,
+      "label": "October 2026",
+      "gross": 33760.0,
+      "discounts": 5626.67,
+      "refunds": 0.0,
+      "net_spend": 28133.33,
+      "amex_spend": 23832.5,
+      "mc_spend": 4300.83,
+      "tx_count": 3,
+      "transactions": [
+        {
+          "date": "2026-10-12",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "RELIANCE DIGITAL 6368 823001 IN",
+          "gross_amount": 27249.0,
+          "settled_amount": 22707.5,
+          "discount_saved": 4541.5,
+          "refund_amount": 0.0,
+          "net_amount": 22707.5,
+          "status": "DISCOUNTED",
+          "billed": true
+        },
+        {
+          "date": "2026-10-10",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "Razorpay*Blinkit Gurugram IN",
+          "gross_amount": 1350.0,
+          "settled_amount": 1125.0,
+          "discount_saved": 225.0,
+          "refund_amount": 0.0,
+          "net_amount": 1125.0,
+          "status": "DISCOUNTED",
+          "billed": true
+        },
+        {
+          "date": "2026-10-08",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "PYUFlipkart Bengaluru IN",
+          "gross_amount": 5161.0,
+          "settled_amount": 4300.83,
+          "discount_saved": 860.17,
+          "refund_amount": 0.0,
+          "net_amount": 4300.83,
+          "status": "DISCOUNTED",
+          "billed": true
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 6,
+      "label": "June 2026",
+      "gross": 4.0,
+      "discounts": 0.0,
+      "refunds": 4.0,
+      "net_spend": 0.0,
+      "amex_spend": 0.0,
+      "mc_spend": 0.0,
+      "tx_count": 4,
+      "transactions": [
+        {
+          "date": "2026-06-06",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+          "gross_amount": 2.0,
+          "settled_amount": 2.0,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 2.0,
+          "status": "SETTLED",
+          "billed": true
+        },
+        {
+          "date": "2026-06-05",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+          "gross_amount": 2.0,
+          "settled_amount": 2.0,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 2.0,
+          "status": "SETTLED",
+          "billed": true
+        },
+        {
+          "date": "2026-06-05",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+          "gross_amount": 0.0,
+          "settled_amount": 0.0,
+          "discount_saved": 0.0,
+          "refund_amount": 2.0,
+          "net_amount": -2.0,
+          "status": "REFUNDED",
+          "billed": true
+        },
+        {
+          "date": "2026-06-05",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+          "gross_amount": 0.0,
+          "settled_amount": 0.0,
+          "discount_saved": 0.0,
+          "refund_amount": 2.0,
+          "net_amount": -2.0,
+          "status": "REFUNDED",
+          "billed": true
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 5,
+      "label": "May 2026",
+      "gross": 17011.0,
+      "discounts": 0.0,
+      "refunds": 10628.0,
+      "net_spend": 6383.0,
+      "amex_spend": 17011.0,
+      "mc_spend": -10628.0,
+      "tx_count": 2,
+      "transactions": [
+        {
+          "date": "2026-05-16",
+          "card_ending": "9006",
+          "card_label": "AMEX ••9006",
+          "merchant": "IBIBO GROUP PVT LTD PG 1 GURGAON IN",
+          "gross_amount": 17011.0,
+          "settled_amount": 17011.0,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 17011.0,
+          "status": "SETTLED",
+          "billed": true
+        },
+        {
+          "date": "2026-05-09",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+          "gross_amount": 0.0,
+          "settled_amount": 0.0,
+          "discount_saved": 0.0,
+          "refund_amount": 10628.0,
+          "net_amount": -10628.0,
+          "status": "REFUNDED",
+          "billed": true
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "month": 4,
+      "label": "April 2026",
+      "gross": 10727.0,
+      "discounts": 0.0,
+      "refunds": 0.0,
+      "net_spend": 10727.0,
+      "amex_spend": 0.0,
+      "mc_spend": 10727.0,
+      "tx_count": 1,
+      "transactions": [
+        {
+          "date": "2026-04-12",
+          "card_ending": "9009",
+          "card_label": "MC ••9009",
+          "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+          "gross_amount": 10727.0,
+          "settled_amount": 10727.0,
+          "discount_saved": 0.0,
+          "refund_amount": 0.0,
+          "net_amount": 10727.0,
+          "status": "SETTLED",
+          "billed": true
+        }
+      ]
+    }
+  ],
+  "transactions": [
+    {
+      "date": "2026-11-29",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA",
+      "gross_amount": 16241.23,
+      "settled_amount": 16241.23,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 16241.23,
+      "status": "UNBILLED",
+      "billed": false
+    },
+    {
+      "date": "2026-11-27",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "RELIANCE DIGITAL T9OE",
+      "gross_amount": 12400.0,
+      "settled_amount": 12400.0,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 12400.0,
+      "status": "UNBILLED",
+      "billed": false
+    },
+    {
+      "date": "2026-10-12",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "RELIANCE DIGITAL 6368 823001 IN",
+      "gross_amount": 27249.0,
+      "settled_amount": 22707.5,
+      "discount_saved": 4541.5,
+      "refund_amount": 0.0,
+      "net_amount": 22707.5,
+      "status": "DISCOUNTED",
+      "billed": true
+    },
+    {
+      "date": "2026-10-10",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "Razorpay*Blinkit Gurugram IN",
+      "gross_amount": 1350.0,
+      "settled_amount": 1125.0,
+      "discount_saved": 225.0,
+      "refund_amount": 0.0,
+      "net_amount": 1125.0,
+      "status": "DISCOUNTED",
+      "billed": true
+    },
+    {
+      "date": "2026-10-08",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PYUFlipkart Bengaluru IN",
+      "gross_amount": 5161.0,
+      "settled_amount": 4300.83,
+      "discount_saved": 860.17,
+      "refund_amount": 0.0,
+      "net_amount": 4300.83,
+      "status": "DISCOUNTED",
+      "billed": true
+    },
+    {
+      "date": "2026-06-06",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+      "gross_amount": 2.0,
+      "settled_amount": 2.0,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 2.0,
+      "status": "SETTLED",
+      "billed": true
+    },
+    {
+      "date": "2026-06-05",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+      "gross_amount": 2.0,
+      "settled_amount": 2.0,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 2.0,
+      "status": "SETTLED",
+      "billed": true
+    },
+    {
+      "date": "2026-06-05",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "PAX INNOVATION ICT SER Bangalore IN",
+      "gross_amount": 0.0,
+      "settled_amount": 0.0,
+      "discount_saved": 0.0,
+      "refund_amount": 2.0,
+      "net_amount": -2.0,
+      "status": "REFUNDED",
+      "billed": true
+    },
+    {
+      "date": "2026-06-05",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "PayU*PAX INNOVATION ICT S Bangalore IN",
+      "gross_amount": 0.0,
+      "settled_amount": 0.0,
+      "discount_saved": 0.0,
+      "refund_amount": 2.0,
+      "net_amount": -2.0,
+      "status": "REFUNDED",
+      "billed": true
+    },
+    {
+      "date": "2026-05-16",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "IBIBO GROUP PVT LTD PG 1 GURGAON IN",
+      "gross_amount": 17011.0,
+      "settled_amount": 17011.0,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 17011.0,
+      "status": "SETTLED",
+      "billed": true
+    },
+    {
+      "date": "2026-05-09",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+      "gross_amount": 0.0,
+      "settled_amount": 0.0,
+      "discount_saved": 0.0,
+      "refund_amount": 10628.0,
+      "net_amount": -10628.0,
+      "status": "REFUNDED",
+      "billed": true
+    },
+    {
+      "date": "2026-04-12",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "FLIPKART INTERNET PVT BANGALORE IN",
+      "gross_amount": 10727.0,
+      "settled_amount": 10727.0,
+      "discount_saved": 0.0,
+      "refund_amount": 0.0,
+      "net_amount": 10727.0,
+      "status": "SETTLED",
+      "billed": true
+    }
+  ]
+}

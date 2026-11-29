@@ -14,6 +14,7 @@ import sys
 PROJECT_DIR = Path(__file__).resolve().parent
 HSBC_DIR = PROJECT_DIR / "HSBC Live Plus Statements"
 HDFC_DIR = PROJECT_DIR / "HDFC Diners Black Metal Statements"
+ICICI_DIR = PROJECT_DIR / "ICICI Sapphiro Statements"
 LOG_FILE = PROJECT_DIR / "sync_daemon.log"
 
 
@@ -65,7 +66,7 @@ def push_changes_if_any() -> bool:
     try:
         remove_stale_index_lock()
         status_proc = subprocess.run(
-            ["git", "status", "--porcelain", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements"],
+            ["git", "status", "--porcelain", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements"],
             cwd=str(PROJECT_DIR),
             capture_output=True,
             text=True,
@@ -78,7 +79,7 @@ def push_changes_if_any() -> bool:
 
         log(f"📦 Detected {len(changed_files)} changed files. Committing and pushing to origin...")
         subprocess.run(
-            ["git", "add", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements"],
+            ["git", "add", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements"],
             cwd=str(PROJECT_DIR),
             check=True,
             timeout=15,
@@ -120,7 +121,8 @@ def main():
     log("Starting Credit Card Alert Sync Cycle...")
     hsbc_ok = run_card_workflow("HSBC Live+", HSBC_DIR)
     hdfc_ok = run_card_workflow("HDFC Diners Black Metal", HDFC_DIR)
-    if hsbc_ok or hdfc_ok:
+    icici_ok = run_card_workflow("ICICI Sapphiro Dual", ICICI_DIR)
+    if hsbc_ok or hdfc_ok or icici_ok:
         push_changes_if_any()
     log("Sync cycle completed.")
     log("=" * 60)

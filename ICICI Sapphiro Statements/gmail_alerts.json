@@ -1,0 +1,74 @@
+[
+  {
+    "amount": 16241.23,
+    "card_ending": "9009",
+    "card_label": "MC \u2022\u20229009",
+    "date": "2026-11-29",
+    "merchant": "AMAZON PAY INDIA PRIVA",
+    "message_id": "1a22872532416f54"
+  },
+  {
+    "amount": 12400.0,
+    "card_ending": "9006",
+    "card_label": "AMEX \u2022\u20229006",
+    "date": "2026-11-27",
+    "merchant": "RELIANCE DIGITAL T9OE",
+    "message_id": "1a21d387d171d17a"
+  },
+  {
+    "amount": 27249.0,
+    "card_ending": "9006",
+    "card_label": "AMEX \u2022\u20229006",
+    "date": "2026-10-12",
+    "merchant": "RELIANCE DIGITAL 6368",
+    "message_id": "1a130c01b7940ad6"
+  },
+  {
+    "amount": 1350.0,
+    "card_ending": "9006",
+    "card_label": "AMEX \u2022\u20229006",
+    "date": "2026-10-10",
+    "merchant": "RAZORPAY RETAIL GROCERIES",
+    "message_id": "1a126420b4590719"
+  },
+  {
+    "amount": 5161.0,
+    "card_ending": "9009",
+    "card_label": "MC \u2022\u20229009",
+    "date": "2026-10-08",
+    "merchant": "PYU*Flipkart",
+    "message_id": "1a117ccecbe6e9d4"
+  },
+  {
+    "amount": 2.0,
+    "card_ending": "9009",
+    "card_label": "MC \u2022\u20229009",
+    "date": "2026-06-06",
+    "merchant": "PAX INNOVATION ICT SER",
+    "message_id": "19e9943c686d905e"
+  },
+  {
+    "amount": 2.0,
+    "card_ending": "9006",
+    "card_label": "AMEX \u2022\u20229006",
+    "date": "2026-06-06",
+    "merchant": "PAYU LODGING PG",
+    "message_id": "19e9941e4661d0d8"
+  },
+  {
+    "amount": 17011.0,
+    "card_ending": "9006",
+    "card_label": "AMEX \u2022\u20229006",
+    "date": "2026-05-16",
+    "merchant": "IBIBO GROUP PVT LTD PG 1",
+    "message_id": "19e31fb11e6a983b"
+  },
+  {
+    "amount": 10727.0,
+    "card_ending": "9009",
+    "card_label": "MC \u2022\u20229009",
+    "date": "2026-04-12",
+    "merchant": "FLIPKART INTERNET PVT",
+    "message_id": "19d818d637308883"
+  }
+]

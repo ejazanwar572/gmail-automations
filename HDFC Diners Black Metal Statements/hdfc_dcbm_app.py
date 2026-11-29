@@ -30,6 +30,12 @@ if "selected_card" in st.session_state and "HSBC" in str(st.session_state["selec
         import runpy
         runpy.run_path(str(hsbc_app_path), run_name="__main__")
         st.stop()
+elif "selected_card" in st.session_state and "ICICI" in str(st.session_state["selected_card"]):
+    icici_app_path = ROOT_DIR / "ICICI Sapphiro Statements" / "icici_sapphiro_app.py"
+    if icici_app_path.exists():
+        import runpy
+        runpy.run_path(str(icici_app_path), run_name="__main__")
+        st.stop()
 
 # Theme Palette: Haute Metal Luxury (Obsidian & Champagne Gold)
 T = {
@@ -753,7 +759,11 @@ with st.container(key="metal_wrap"):
     with col_head_left:
         card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
         with card_col:
-            card_options = ["HDFC Diners Club Black Metal", "HSBC Live+ Credit Card"]
+            card_options = [
+                "HDFC Diners Club Black Metal",
+                "ICICI Sapphiro Dual (MC + Amex)",
+                "HSBC Live+ Credit Card",
+            ]
             current_card = st.session_state.get("selected_card", "HDFC Diners Club Black Metal")
             if current_card not in card_options:
                 current_card = "HDFC Diners Club Black Metal"
