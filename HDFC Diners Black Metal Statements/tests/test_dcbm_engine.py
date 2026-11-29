@@ -146,6 +146,16 @@ class DcbmEngineTests(unittest.TestCase):
         self.assertIn("redemptions", data)
         self.assertGreaterEqual(len(data["redemptions"]), 1)
 
+    def test_posted_liquid_balance_and_unbilled_accruals(self):
+        data = dcbm_engine.compute_all_dashboard_data(CARD_DIR, as_of=date(2026, 11, 29))
+        pts = data["points_summary"]
+        self.assertIn("posted_liquid_points", pts)
+        self.assertIn("unbilled_accrual_points", pts)
+        self.assertEqual(41077, pts["posted_liquid_points"])
+        self.assertEqual(12205, pts["unbilled_accrual_points"])
+        self.assertEqual(55202, pts["confirmed_closing"])
+        self.assertEqual(14125, pts["post_statement_redeemed"])
+
 
 if __name__ == "__main__":
     unittest.main()

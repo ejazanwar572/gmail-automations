@@ -506,6 +506,22 @@ def compute_all_dashboard_data(
     # Net available points = Gross estimated earned - Points redeemed
     net_available_points = max(0, total_estimated_points - total_points_redeemed)
 
+    # Official posted liquid balance in HDFC account:
+    # Confirmed statement closing balance minus any redemptions made post-statement
+    confirmed_closing_points = int(stmt_rewards.get("closing_points", 0))
+    if stmt_end and confirmed_closing_points > 0:
+        post_stmt_redemptions = [
+            r for r in redemptions
+            if r.get("date") and r.get("date") > stmt_end.isoformat()
+        ]
+        post_stmt_redeemed_pts = sum(int(r.get("points_redeemed", 0)) for r in post_stmt_redemptions)
+        posted_liquid_points = max(0, confirmed_closing_points - post_stmt_redeemed_pts)
+    else:
+        post_stmt_redeemed_pts = 0
+        posted_liquid_points = net_available_points
+
+    unbilled_accrual_points = post_stmt_base + post_stmt_acc
+
     # Valuation breakdown
     # If quarterly milestone is met, include the 10,000 bonus points
     projected_points_with_bonus = net_available_points + (q_bonus_pts if q_met else 0)
@@ -568,6 +584,11 @@ def compute_all_dashboard_data(
             "total_estimated": total_estimated_points,
             "total_redeemed": total_points_redeemed,
             "net_available": net_available_points,
+            "posted_liquid_points": posted_liquid_points,
+            "unbilled_accrual_points": unbilled_accrual_points,
+            "confirmed_closing": confirmed_closing_points,
+            "post_statement_redeemed": post_stmt_redeemed_pts,
+            "next_statement_date": billing_end.strftime("%d %b %Y"),
             "confirmed_statement": confirmed_total_points,
             "post_statement_base": post_stmt_base,
             "post_statement_accelerated": post_stmt_acc,
@@ -801,6 +822,8 @@ def write_report(card_dir: Path | str = CARD_DIR, as_of: date | None = None) -> 
         "## 5. Points Summary",
         f"- Total estimated points: {data['points_summary']['total_estimated']:,}",
         f"- Net available points: {data['points_summary']['net_available']:,}",
+        f"- HDFC posted liquid points: {data['points_summary'].get('posted_liquid_points', data['points_summary']['net_available']):,}",
+        f"- Unbilled cycle accrual: {data['points_summary'].get('unbilled_accrual_points', 0):,}",
         f"- Redemptions count: {data['redemptions_summary']['total_count']}",
         "",
     ]

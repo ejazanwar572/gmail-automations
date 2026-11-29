@@ -146,6 +146,7 @@ if active_card == "💳 HDFC Diners Metal":
     total_spend = sum(t.get("amount", 0.0) for t in all_txs)
     total_pts = pts_summary.get("total_estimated", 0)
     avail_pts = pts_summary.get("net_available", 0)
+    posted_liquid = pts_summary.get("posted_liquid_points", avail_pts)
     ret_rate = round((total_pts / total_spend * 100), 2) if total_spend > 0 else 0.0
 
     b1, b2, b3 = st.columns(3)
@@ -183,8 +184,8 @@ if active_card == "💳 HDFC Diners Metal":
             <div class="metric-card">
                 <div class="metric-title">REWARD POINTS DETAILS</div>
                 <div style="font-weight: 700; font-size: 15px; margin-bottom: 8px;">Net Balance & Portfolio Value</div>
-                <div class="metric-value" style="color: #047857;">{avail_pts:,} RP</div>
-                <div class="metric-sub">Lifetime Earned: {total_pts:,} RP • Realized Reward Rate: <b>{ret_rate}%</b></div>
+                <div class="metric-value" style="color: #047857;">{posted_liquid:,} RP</div>
+                <div class="metric-sub">Spendable in HDFC • Projected post-billing: <b>{avail_pts:,} RP</b> (Rate: {ret_rate}%)</div>
             </div>
             """,
             unsafe_allow_html=True,

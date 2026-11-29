@@ -736,6 +736,9 @@ policy_note = "Official HDFC Rule: SmartBuy accelerated cap resets on the 1st of
 pts_summary = data["points_summary"]
 lifetime_earned = pts_summary.get("total_estimated", 0)
 current_available = pts_summary.get("net_available", 0)
+posted_liquid = pts_summary.get("posted_liquid_points", current_available)
+unbilled_accrual = pts_summary.get("unbilled_accrual_points", 0)
+next_stmt_date = pts_summary.get("next_statement_date", "13 Dec 2026")
 total_spend_all = sum(t["amount"] for t in data["transactions"])
 lifetime_reward_rate = (lifetime_earned / total_spend_all * 100) if total_spend_all > 0 else 0.0
 
@@ -823,38 +826,55 @@ with hero_col_right:
                         1 RP = ₹1.00 SmartBuy
                     </span>
                 </div>
-                <div style="margin-top: 4px;">
-                    <span class="hero-number tabular-num" style="color: #059669; font-size: 38px;">₹{current_available:,}</span>
+                <div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between;">
+                    <div style="display: flex; align-items: baseline; gap: 8px;">
+                        <span class="hero-number tabular-num" style="color: #059669; font-size: 38px;">₹{posted_liquid:,}</span>
+                        <span style="font-size: 12.5px; font-weight: 600; color: var(--text-muted);">spendable today</span>
+                    </div>
+                    <span class="pill pill-blue" style="font-size: 11px; padding: 2px 8px; font-weight: 600;">
+                        +{unbilled_accrual:,} unbilled RP
+                    </span>
                 </div>
             </div>
-            <div style="display: flex; flex-direction: column; gap: 7px; margin-top: 14px;">
-                <div style="background: var(--bg-subcard); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 12px;">
+                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">HDFC posted balance</div>
+                        <div style="font-size: 10px; color: var(--text-sub);">Net liquid points in account right now</div>
+                    </div>
+                    <div style="text-align: right;" class="tabular-num">
+                        <span style="font-size: 14.5px; font-weight: 700; color: #0f172a;">{posted_liquid:,}</span>
+                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
+                    </div>
+                </div>
+                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Unbilled cycle accrual</div>
+                        <div style="font-size: 10px; color: var(--text-sub);">Earned post-statement • Credits {next_stmt_date}</div>
+                    </div>
+                    <div style="text-align: right;" class="tabular-num">
+                        <span style="font-size: 14.5px; font-weight: 700; color: #2563eb;">+{unbilled_accrual:,}</span>
+                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
+                    </div>
+                </div>
+                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Projected cycle balance</div>
+                        <div style="font-size: 10px; color: var(--text-sub);">Total spendable post-billing (₹{current_available:,})</div>
+                    </div>
+                    <div style="text-align: right;" class="tabular-num">
+                        <span style="font-size: 14.5px; font-weight: 700; color: #059669;">{current_available:,}</span>
+                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
+                    </div>
+                </div>
+                <div style="background: var(--bg-subcard); padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
                     <div>
                         <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Lifetime reward points</div>
-                        <div style="font-size: 10.5px; color: var(--text-sub);">Total points earned to date</div>
+                        <div style="font-size: 10px; color: var(--text-sub);">{lifetime_earned:,} RP on ₹{total_spend_all:,.0f} spend ({lifetime_reward_rate:.2f}% return)</div>
                     </div>
                     <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 15px; font-weight: 700; color: #b47820;">{lifetime_earned:,}</span>
-                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);"> RP</span>
-                    </div>
-                </div>
-                <div style="background: var(--bg-subcard); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Current spendable balance</div>
-                        <div style="font-size: 10.5px; color: var(--text-sub);">Net liquid points in account</div>
-                    </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 15px; font-weight: 700; color: #0f172a;">{current_available:,}</span>
-                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted);"> RP</span>
-                    </div>
-                </div>
-                <div style="background: var(--bg-subcard); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-default); display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <div style="font-size: 11.5px; color: var(--text-muted); font-weight: 600;">Net reward rate</div>
-                        <div style="font-size: 10.5px; color: var(--text-sub);">{lifetime_earned:,} RP on ₹{total_spend_all:,.0f} spend</div>
-                    </div>
-                    <div style="text-align: right;" class="tabular-num">
-                        <span style="font-size: 15px; font-weight: 700; color: #059669;">{lifetime_reward_rate:.2f}%</span>
+                        <span style="font-size: 14.5px; font-weight: 700; color: #b47820;">{lifetime_earned:,}</span>
+                        <span style="font-size: 10.5px; font-weight: 600; color: var(--text-muted);"> RP</span>
                     </div>
                 </div>
             </div>

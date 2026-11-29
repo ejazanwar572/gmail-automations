@@ -82,7 +82,7 @@
     "total_cycle_points": 9045,
     "transaction_count": 7
   },
-  "generated_at": "2026-11-29T21:55:45.878415+05:30",
+  "generated_at": "2026-11-29T22:35:44.705455+05:30",
   "quarterly_bonus": {
     "bonus_points": 10000,
     "daily_runrate_needed": 0.0,
@@ -95,13 +95,18 @@
     "target": 400000.0
   },
   "rewards": {
+    "confirmed_closing": 55202,
     "confirmed_statement": 78420,
     "mode": "Confirmed Statement Baseline + Live Gmail Tracking",
     "net_available": 53372,
+    "next_statement_date": "13 Dec 2026",
     "post_statement_accelerated": 6120,
     "post_statement_base": 6085,
+    "post_statement_redeemed": 14125,
+    "posted_liquid_points": 41077,
     "total_estimated": 90625,
-    "total_redeemed": 37253
+    "total_redeemed": 37253,
+    "unbilled_accrual_points": 12205
   },
   "run_id": "ee64f60b-a39c-4647-9915-0693654dae40",
   "schema_version": 1,
