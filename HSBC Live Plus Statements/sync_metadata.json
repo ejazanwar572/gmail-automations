@@ -98,10 +98,10 @@
   "previous_count": 86,
   "query": "(subject:\"Credit Card Transaction Alert\" OR subject:\"You have used your HSBC Credit Card ending with 8690 for a purchase transaction\") -in:spam -in:trash",
   "rejected_count": 0,
-  "run_id": "ad89ef70-f59b-431a-83d0-4da239f1ee1d",
+  "run_id": "fbe26fae-ecf4-4645-8b71-cda206445bf8",
   "skipped_duplicate_count": 0,
   "source": "gmail-api",
-  "synced_at": "2026-11-29T15:24:00.892105+00:00",
+  "synced_at": "2026-11-29T16:25:12.875347+00:00",
   "unique_alert_count": 86,
   "warnings": []
 }
