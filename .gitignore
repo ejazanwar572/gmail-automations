@@ -19,3 +19,4 @@ sync_daemon.log
 dcbm_reflex/.web/
 dcbm_reflex/.states/
 dcbm_reflex/reflex.lock/
+.DS_Store

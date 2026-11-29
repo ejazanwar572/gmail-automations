@@ -174,6 +174,53 @@ st.html(
        ========================================================================= */
 
     /* Metallic Bento Box */
+    /* Dashboard Outer Frame (Sample A) */
+    div[class*="st-key-metal_wrap"] {{
+        background: #090d16 !important;
+        border: 1px solid rgba(212, 175, 55, 0.2) !important;
+        border-radius: 18px !important;
+        padding: 24px !important;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35) !important;
+        margin-bottom: 24px !important;
+    }}
+    div[class*="st-key-metal_wrap"] > div[data-testid="stVerticalBlock"] {{
+        gap: 16px !important;
+    }}
+    .metal-divider-line {{
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 8px 0 18px 0;
+    }}
+
+    /* Concept A Status Pill */
+    .metal-pill-status {{
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #94a3b8;
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 5px 12px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        box-sizing: border-box;
+    }}
+    .status-dot-green {{
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+    }}
+
+    /* Concept A Bento Grid (Equal-Height via CSS Grid) */
+    .metal-bento {{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+    }}
     .metal-box {{
         background: linear-gradient(180deg, #121826 0%, #0d121c 100%);
         border: 1px solid rgba(255, 255, 255, 0.08);
@@ -182,7 +229,7 @@ st.html(
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 255px;
+        min-height: 250px;
         height: 100%;
         position: relative;
         overflow: hidden;
@@ -216,12 +263,12 @@ st.html(
         line-height: 1.1;
     }}
     .metal-hero-num.gold {{
-        background: linear-gradient(135deg, #ffffff 40%, #d4af37 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        background: linear-gradient(135deg, #ffffff 40%, #d4af37 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
     }}
     .metal-hero-num.emerald {{
-        color: #34d399;
+        color: #34d399 !important;
     }}
 
     .metal-track {{
@@ -262,7 +309,7 @@ st.html(
         color: #f1f5f9;
     }}
 
-    /* Horizontal Balance Strip (Compact Notation) */
+    /* Horizontal Balance Strip */
     .metal-balance-strip {{
         background: rgba(255, 255, 255, 0.04);
         border: 1px solid rgba(255, 255, 255, 0.06);
@@ -291,20 +338,20 @@ st.html(
         margin-top: 2px;
     }}
 
-    /* Milestones Cards */
+    /* Concept A Milestones Row (Equal-Height via CSS Grid) */
+    .metal-milestones {{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }}
     .metal-ms-card {{
         background: #0f1523;
         border: 1px solid rgba(255, 255, 255, 0.06);
         border-radius: 12px;
         padding: 16px 18px;
         position: relative;
-        min-height: 195px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-        margin-bottom: 20px;
         box-sizing: border-box;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }}
     .metal-ms-badge {{
         position: absolute;
@@ -626,6 +673,14 @@ st.html(
             padding-top: 0.6rem !important;
         }}
 
+        div[class*="st-key-metal_wrap"] {{
+            padding: 16px !important;
+            border-radius: 14px !important;
+            margin-bottom: 16px !important;
+        }}
+        .metal-bento, .metal-milestones {{
+            grid-template-columns: 1fr !important;
+        }}
         .metal-box, .metal-ms-card, .metal-card {{
             min-height: 0 !important;
             padding: 16px !important;
@@ -691,325 +746,273 @@ def load_data(cache_bust_key: str = "v5_haute_metal_compact"):
 
 data = load_data()
 
-# ─── Top Header Bar ───────────────────────────────────────────────────────────
-col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
+# ─── Top Header Bar & Hero Frame (Obsidian & Champagne Gold) ───────────────────
+with st.container(key="metal_wrap"):
+    col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
-with col_head_left:
-    card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
-    with card_col:
-        card_options = ["HDFC Diners Club Black Metal", "HSBC Live+ Credit Card"]
-        current_card = st.session_state.get("selected_card", "HDFC Diners Club Black Metal")
-        if current_card not in card_options:
-            current_card = "HDFC Diners Club Black Metal"
+    with col_head_left:
+        card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
+        with card_col:
+            card_options = ["HDFC Diners Club Black Metal", "HSBC Live+ Credit Card"]
+            current_card = st.session_state.get("selected_card", "HDFC Diners Club Black Metal")
+            if current_card not in card_options:
+                current_card = "HDFC Diners Club Black Metal"
 
-        def on_hdfc_card_change():
-            st.session_state["selected_card"] = st.session_state["active_card_switcher"]
+            def on_hdfc_card_change():
+                st.session_state["selected_card"] = st.session_state["active_card_switcher"]
 
-        st.selectbox(
-            "Credit Card",
-            options=card_options,
-            index=card_options.index(current_card),
-            key="active_card_switcher",
-            on_change=on_hdfc_card_change,
-            label_visibility="collapsed",
-        )
-    with badge_col:
+            st.selectbox(
+                "Credit Card",
+                options=card_options,
+                index=card_options.index(current_card),
+                key="active_card_switcher",
+                on_change=on_hdfc_card_change,
+                label_visibility="collapsed",
+            )
+        with badge_col:
+            st.html(
+                f"""
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="width: 36px; height: 24px; background: linear-gradient(135deg, #2b303c 0%, #171b26 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #e2c068; letter-spacing: 0.05em;">DCBM</div>
+                    <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+                        •••• 2360
+                    </span>
+                    <span class="metal-pill-gold" style="font-size: 11px; font-weight: 700; padding: 2px 7px;">
+                        Metal Edition
+                    </span>
+                </div>
+                """
+            )
         st.html(
             f"""
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <div style="width: 36px; height: 24px; background: linear-gradient(135deg, #2b303c 0%, #171b26 100%); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: #e2c068; letter-spacing: 0.05em;">DCBM</div>
-                <span style="font-size: 12.5px; font-weight: 700; color: #cbd5e1; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
-                    •••• 2360
-                </span>
-                <span class="metal-pill-gold" style="font-size: 11px; font-weight: 700; padding: 2px 7px;">
-                    Metal Edition
-                </span>
+            <div class="mobile-header-sub" style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 3px;">
+                Card Ending <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">•••• 2360</span> • Real-Time Rewards & Spend Engine from Gmail InstaAlerts
             </div>
             """
         )
-    st.html(
-        f"""
-        <div class="mobile-header-sub" style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 3px;">
-            Card Ending <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">•••• 2360</span> • Real-Time Rewards & Spend Engine from Gmail InstaAlerts
-        </div>
-        """
-    )
 
-with col_head_right:
-    sync_time_str = data["sync_metadata"]["last_synced"]
+    with col_head_right:
+        sync_time_str = data["sync_metadata"]["last_synced"]
+        try:
+            dt = datetime.datetime.fromisoformat(sync_time_str)
+            friendly_time = dt.strftime("%d %b %H:%M")
+        except Exception:
+            friendly_time = "Live"
+
+        col_synced, col_sync_btn = st.columns([1.1, 0.9], vertical_alignment="center")
+        with col_synced:
+            st.html(
+                f"""
+                <div style="display: flex; justify-content: flex-end; align-items: center; height: 36px;">
+                    <div class="metal-pill-status" style="white-space: nowrap;">
+                        <span class="status-dot-green"></span>
+                        Synced {friendly_time}
+                    </div>
+                </div>
+                """
+            )
+        with col_sync_btn:
+            st.html("<div class='mobile-sync-btn' style='display:none;'></div>")
+            if st.button("Sync Alerts", use_container_width=True):
+                with st.spinner("Checking Gmail alerts..."):
+                    try:
+                        sync_res = dcbm_engine.trigger_live_sync(CARD_DIR)
+                        st.cache_data.clear()
+                        st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
+                        st.rerun()
+                    except Exception as exc:
+                        err_msg = str(exc)
+                        if "credentials are not configured" in err_msg:
+                            st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
+                        else:
+                            st.toast(f"⚠️ {err_msg[:100]}")
+
+    st.html("<div class='metal-divider-line'></div>")
+
+    # ─── SECTION 1: HERO CAP MONITOR & REWARD PORTFOLIO (EQUAL-HEIGHT BENTO) ───
+    active_cap = data["caps"]["calendar_month"]
+    cycle_title = f"{datetime.date.today().strftime('%B %Y')} Cycle"
     try:
-        dt = datetime.datetime.fromisoformat(sync_time_str)
-        friendly_time = dt.strftime("%d %b %H:%M")
+        reset_dt = datetime.date.fromisoformat(active_cap["reset_date"])
+        clean_reset_date = reset_dt.strftime("%d %b")
     except Exception:
-        friendly_time = "Live"
+        clean_reset_date = active_cap["reset_date"]
 
-    btn_sync, btn_time = st.columns([1.0, 1.0], vertical_alignment="center")
-    with btn_sync:
-        st.html("<div class='mobile-sync-btn' style='display:none;'></div>")
-        if st.button("Sync alerts", use_container_width=True):
-            with st.spinner("Checking Gmail alerts..."):
-                try:
-                    sync_res = dcbm_engine.trigger_live_sync(CARD_DIR)
-                    st.cache_data.clear()
-                    st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
-                    st.rerun()
-                except Exception as exc:
-                    err_msg = str(exc)
-                    if "credentials are not configured" in err_msg:
-                        st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
-                    else:
-                        st.toast(f"⚠️ {err_msg[:100]}")
-    with btn_time:
-        st.html(
-            f"""
-            <div style="text-align: right; display: flex; justify-content: flex-end;">
-                <span class="pill pill-green" style="font-size: 11.5px; white-space: nowrap; padding: 5px 12px; gap: 6px; font-weight: 600;">
-                    <span class="status-dot status-dot-green"></span> Synced {friendly_time}
-                </span>
-            </div>
-            """
-        )
-
-# ─── SECTION 1: HERO CAP MONITOR & REWARD PORTFOLIO (EQUAL-HEIGHT BENTO) ───────
-st.html("<div style='height: 12px;'></div>")
-
-active_cap = data["caps"]["calendar_month"]
-cycle_title = f"{datetime.date.today().strftime('%B %Y')} Limit"
-reset_badge_text = (
-    "Resets Today" if active_cap["days_remaining"] == 0
-    else ("Resets Tomorrow" if active_cap["days_remaining"] == 1
-    else f"Resets in {active_cap['days_remaining']}d")
-) + f" ({active_cap['reset_date']})"
-
-# Reward Points Metrics for Portfolio Tile
-pts_summary = data.get("points_summary", {})
-lifetime_earned = pts_summary.get("total_estimated", 90625)
-posted_liquid = pts_summary.get("posted_liquid_points", 41077)
-unbilled_accrual = pts_summary.get("unbilled_accrual_points", 12205)
-current_available = pts_summary.get("net_available", posted_liquid + unbilled_accrual)
-
-next_stmt_date = pts_summary.get("next_statement_date", "13 Dec 2026")
-total_spend_all = sum(t["amount"] for t in data["transactions"])
-lifetime_reward_rate = (lifetime_earned / total_spend_all * 100) if total_spend_all > 0 else 0.0
-
-# Compact notation figures for space-saving presentation
-compact_posted = format_compact_rp(posted_liquid)
-compact_unbilled = format_compact_rp(unbilled_accrual, show_sign=False)
-compact_projected = format_compact_rp(current_available)
-compact_lifetime = format_compact_rp(lifetime_earned)
-
-today_daily_cap = active_cap.get("daily_cap", 2500)
-
-hero_col_left, hero_col_right = st.columns([1.5, 1.5])
-
-with hero_col_left:
-    st.html(
-        f"""
-        <div class="metal-box">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div>
-                        <div class="metal-label-sm">SmartBuy Accelerated Points Limit</div>
-                        <div style="font-size: 18px; font-weight: 700; color: #ffffff;">{cycle_title}</div>
-                    </div>
-                    <span class="metal-pill-gold" style="font-size: 11px; padding: 3px 8px;">
-                        {reset_badge_text}
-                    </span>
-                </div>
-
-                <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px;">
-                    <span class="metal-hero-num tabular-num gold">{active_cap["remaining"]:,}</span>
-                    <span style="font-size: 14px; color: #94a3b8; font-weight: 600;">/ {active_cap["monthly_cap"]:,} RP remaining</span>
-                </div>
-
-                <div class="metal-track">
-                    <div class="metal-fill-gold" style="width: {min(100.0, active_cap['percent_used'])}%;"></div>
-                </div>
-
-                <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;">
-                    <span>Progress: <b class="tabular-num" style="color: #cbd5e1;">{active_cap["earned"]:,} / {active_cap["monthly_cap"]:,} RP ({active_cap['percent_used']}%)</b></span>
-                    <span>Daily Cap: <b class="tabular-num" style="color: #cbd5e1;">{today_daily_cap:,} RP</b></span>
-                </div>
-            </div>
-
-            <!-- Bottom Headroom Spend Subgrid -->
-            <div class="metal-subgrid">
-                <div class="metal-subchip">
-                    <div class="metal-subchip-title">
-                        <span>Flights · 5X</span>
-                        <span style="color: #e5c76b; font-weight: 700;">20 RP / ₹150</span>
-                    </div>
-                    <div class="metal-subchip-val tabular-num">₹{active_cap["flight_spend_capacity"]:,}</div>
-                    <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
-                </div>
-                <div class="metal-subchip">
-                    <div class="metal-subchip-title">
-                        <span>Hotels · 10X</span>
-                        <span style="color: #e5c76b; font-weight: 700;">45 RP / ₹150</span>
-                    </div>
-                    <div class="metal-subchip-val tabular-num">₹{active_cap["hotel_spend_capacity"]:,}</div>
-                    <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
-                </div>
-            </div>
-        </div>
-        """
+    reset_prefix = (
+        "Resets Today" if active_cap["days_remaining"] == 0
+        else ("Resets Tomorrow" if active_cap["days_remaining"] == 1
+        else f"Resets in {active_cap['days_remaining']}d")
     )
+    reset_badge_text = f"{reset_prefix} ({clean_reset_date})"
 
-with hero_col_right:
+    # Reward Points Metrics for Portfolio Tile
+    pts_summary = data.get("points_summary", {})
+    lifetime_earned = pts_summary.get("total_estimated", 90625)
+    posted_liquid = pts_summary.get("posted_liquid_points", 41077)
+    unbilled_accrual = pts_summary.get("unbilled_accrual_points", 12205)
+    current_available = pts_summary.get("net_available", posted_liquid + unbilled_accrual)
+
+    next_stmt_date = pts_summary.get("next_statement_date", "13 Dec 2026")
+    total_spend_all = sum(t["amount"] for t in data["transactions"])
+    lifetime_reward_rate = (lifetime_earned / total_spend_all * 100) if total_spend_all > 0 else 0.0
+
+    # Compact notation figures for space-saving presentation
+    compact_posted = format_compact_rp(posted_liquid)
+    compact_unbilled = format_compact_rp(unbilled_accrual, show_sign=False)
+    compact_projected = format_compact_rp(current_available)
+    compact_lifetime = format_compact_rp(lifetime_earned)
+
+    today_daily_cap = active_cap.get("daily_cap", 2500)
+
     st.html(
         f"""
-        <div class="metal-box">
-            <div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div>
-                        <div class="metal-label-sm">Liquid Reward Points Portfolio</div>
-                        <div style="font-size: 12px; color: #64748b;">1 RP = ₹1.00 SmartBuy Travel Value</div>
+        <div class="metal-bento">
+            <!-- Left Bento: SmartBuy Accelerated Points Limit -->
+            <div class="metal-box">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <div class="metal-label-sm">SmartBuy Accelerated Points Limit</div>
+                            <div style="font-size: 18px; font-weight: 700; color: #ffffff;">{cycle_title}</div>
+                        </div>
+                        <span style="background: rgba(255,255,255,0.06); color: #fef08a; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+                            {reset_badge_text}
+                        </span>
                     </div>
-                    <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.3);">
-                        1:1 Travel Redemption
-                    </span>
+
+                    <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px;">
+                        <span class="metal-hero-num tabular-num gold">{active_cap["remaining"]:,}</span>
+                        <span style="font-size: 14px; color: #94a3b8; font-weight: 600;">/ {active_cap["monthly_cap"]:,} RP remaining</span>
+                    </div>
+
+                    <div class="metal-track">
+                        <div class="metal-fill-gold" style="width: {min(100.0, active_cap['percent_used'])}%;"></div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 11.5px; color: #64748b;">
+                        <span>Progress: <b class="tabular-num" style="color: #cbd5e1;">{active_cap["earned"]:,} / {active_cap["monthly_cap"]:,} RP ({active_cap['percent_used']}%)</b></span>
+                        <span>Daily Cap: <b class="tabular-num" style="color: #cbd5e1;">{today_daily_cap:,} RP</b></span>
+                    </div>
                 </div>
 
-                <!-- Primary Liquid Focus -->
-                <div style="margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                    <div>
-                        <div class="metal-hero-num tabular-num emerald">₹{posted_liquid:,}</div>
-                        <div style="font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px;">
-                            Spendable In HDFC Account Today
+                <!-- Bottom Headroom Spend Subgrid -->
+                <div class="metal-subgrid">
+                    <div class="metal-subchip">
+                        <div class="metal-subchip-title">
+                            <span>Flights · 5X</span>
+                            <span style="color: #e5c76b; font-weight: 700;">20 RP / ₹150</span>
+                        </div>
+                        <div class="metal-subchip-val tabular-num">₹{active_cap["flight_spend_capacity"]:,}</div>
+                        <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
+                    </div>
+                    <div class="metal-subchip">
+                        <div class="metal-subchip-title">
+                            <span>Hotels · 10X</span>
+                            <span style="color: #e5c76b; font-weight: 700;">45 RP / ₹150</span>
+                        </div>
+                        <div class="metal-subchip-val tabular-num">₹{active_cap["hotel_spend_capacity"]:,}</div>
+                        <div style="font-size: 10px; color: #64748b; margin-top: 1px;">Max headroom spend</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Bento: Reward Wealth & Live Balance Portfolio -->
+            <div class="metal-box">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <div class="metal-label-sm">Liquid Reward Points Portfolio</div>
+                            <div style="font-size: 12px; color: #64748b;">1 RP = ₹1.00 SmartBuy Travel Value</div>
+                        </div>
+                        <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.3);">
+                            1:1 Travel Redemption
+                        </span>
+                    </div>
+
+                    <!-- Primary Liquid Focus -->
+                    <div style="margin-top: 12px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <div class="metal-hero-num tabular-num emerald">₹{posted_liquid:,}</div>
+                            <div style="font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px;">
+                                Spendable In HDFC Account Today
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 14px; font-weight: 700; color: #60a5fa;" class="tabular-num">+{compact_unbilled}</div>
+                            <div style="font-size: 10.5px; color: #64748b;">Unbilled (Credits {next_stmt_date})</div>
                         </div>
                     </div>
-                    <div style="text-align: right;">
-                        <div style="font-size: 14px; font-weight: 700; color: #60a5fa;" class="tabular-num">+{compact_unbilled}</div>
-                        <div style="font-size: 10.5px; color: #64748b;">Unbilled (Credits {next_stmt_date})</div>
-                    </div>
                 </div>
-            </div>
 
-            <!-- Compact Balance Strip (Saves Space & Aligns Bento) -->
-            <div>
-                <div class="metal-balance-strip">
-                    <div class="metal-stat-item">
-                        <span class="metal-stat-label">HDFC Posted</span>
-                        <span class="metal-stat-val tabular-num" style="color: #34d399;">{compact_posted}</span>
+                <!-- Compact Balance Strip (Saves Space & Aligns Bento) -->
+                <div>
+                    <div class="metal-balance-strip">
+                        <div class="metal-stat-item">
+                            <span class="metal-stat-label">HDFC Posted</span>
+                            <span class="metal-stat-val tabular-num" style="color: #34d399;">{compact_posted}</span>
+                        </div>
+                        <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                        <div class="metal-stat-item">
+                            <span class="metal-stat-label">Cycle Accrual</span>
+                            <span class="metal-stat-val tabular-num" style="color: #60a5fa;">+{compact_unbilled}</span>
+                        </div>
+                        <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                        <div class="metal-stat-item">
+                            <span class="metal-stat-label">Projected Total</span>
+                            <span class="metal-stat-val tabular-num" style="color: #f1f5f9;">{compact_projected}</span>
+                        </div>
+                        <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                        <div class="metal-stat-item">
+                            <span class="metal-stat-label">Net Return</span>
+                            <span class="metal-stat-val tabular-num" style="color: #d4af37;">{lifetime_reward_rate:.2f}%</span>
+                        </div>
                     </div>
-                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
-                    <div class="metal-stat-item">
-                        <span class="metal-stat-label">Cycle Accrual</span>
-                        <span class="metal-stat-val tabular-num" style="color: #60a5fa;">+{compact_unbilled}</span>
+                    <div style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 8px;">
+                        Lifetime Total: <b class="tabular-num" style="color: #cbd5e1;">{compact_lifetime}</b> on ₹{total_spend_all:,.0f} card spend
                     </div>
-                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
-                    <div class="metal-stat-item">
-                        <span class="metal-stat-label">Projected Total</span>
-                        <span class="metal-stat-val tabular-num" style="color: #f1f5f9;">{compact_projected}</span>
-                    </div>
-                    <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.08);"></div>
-                    <div class="metal-stat-item">
-                        <span class="metal-stat-label">Net Return</span>
-                        <span class="metal-stat-val tabular-num" style="color: #d4af37;">{lifetime_reward_rate:.2f}%</span>
-                    </div>
-                </div>
-                <div style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 8px;">
-                    Lifetime Total: <b class="tabular-num" style="color: #cbd5e1;">{compact_lifetime}</b> on ₹{total_spend_all:,.0f} card spend
                 </div>
             </div>
         </div>
         """
     )
 
-# ─── SECTION 2: MILESTONES ROW ────────────────────────────────────────────────
-st.html(
-    f"""
-    <div style="font-size: 15px; font-weight: 700; margin: 18px 0 12px 0; color: #f8fafc; text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px;">
-        <span>Spend Milestones & Fee Waiver</span>
-        <span style="font-size: 11px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); padding: 2px 8px; border-radius: 6px; font-weight: 600; text-transform: none;">All Perks Active</span>
-    </div>
-    """
-)
+    # ─── SECTION 2: MILESTONES ROW ─────────────────────────────────────────────
+    welcome = data["milestones"]["welcome"]
+    q4 = data["milestones"]["quarterly"]
+    annual = data["milestones"].get("annual_waiver", data["milestones"].get("annual", {}))
 
-m_col1, m_col2, m_col3 = st.columns(3)
+    welcome_badge = "Unlocked" if welcome.get("met", True) else "In Progress"
+    q4_badge = "Achieved" if q4.get("met", True) else "In Progress"
+    annual_badge = "Waived" if annual.get("met", True) else "In Progress"
 
-# 1. Welcome Milestone
-welcome = data["milestones"]["welcome"]
-with m_col1:
+    q4_spent_val = int(round(q4.get("spend", 0)))
+    q4_target_val = int(round(q4.get("target", 400000)))
+    q4_pct = int(round(q4_spent_val / q4_target_val * 100)) if q4_target_val > 0 else 100
+
+    ann_spent_val = int(round(annual.get("spend", 0)))
+    ann_target_val = int(round(annual.get("target", 800000)))
+    ann_pct = int(round(ann_spent_val / ann_target_val * 100)) if ann_target_val > 0 else 100
+
     st.html(
         f"""
-        <div class="metal-ms-card">
-            <span class="metal-ms-badge">Unlocked</span>
-            <div>
+        <div class="metal-milestones">
+            <div class="metal-ms-card">
+                <span class="metal-ms-badge">{welcome_badge}</span>
                 <div class="metal-ms-name">Welcome Privilege</div>
                 <div class="metal-ms-benefit">3 Luxury Memberships</div>
                 <div class="metal-ms-sub">Marriott Bonvoy • Amazon Prime • Swiggy One</div>
             </div>
-            <div>
-                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
-                    <span>Spend Met: <b class="tabular-num" style="color: #34d399;">₹{welcome["spend"]:,.0f} / ₹{welcome["target"]:,.0f}</b></span>
-                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">{welcome['progress']}%</span>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
-                    <div style="background: #34d399; width: 100%; height: 100%; border-radius: 999px;"></div>
-                </div>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Perks Status</span>
-                <span style="font-size: 11px; font-weight: 700; color: #34d399;">Eligible (Spend Met)</span>
-            </div>
-        </div>
-        """
-    )
-
-# 2. Quarterly Milestone
-q_bonus = data["milestones"]["quarterly"]
-with m_col2:
-    st.html(
-        f"""
-        <div class="metal-ms-card">
-            <span class="metal-ms-badge">Achieved</span>
-            <div>
-                <div class="metal-ms-name">Quarterly Milestone ({q_bonus['label']})</div>
+            <div class="metal-ms-card">
+                <span class="metal-ms-badge">{q4_badge}</span>
+                <div class="metal-ms-name">Q4 Milestone Bonus</div>
                 <div class="metal-ms-benefit">10,000 Bonus RP</div>
-                <div class="metal-ms-sub tabular-num">₹{q_bonus["spend"]:,.0f} / ₹{q_bonus["target"]:,.0f} spent ({q_bonus['progress']}%)</div>
+                <div class="metal-ms-sub tabular-num">₹{q4_spent_val:,} / ₹{q4_target_val:,} spent ({q4_pct}%)</div>
             </div>
-            <div>
-                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
-                    <span>Target: <b class="tabular-num" style="color: #e5c76b;">₹4.00 Lakhs Spend</b></span>
-                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">Achieved</span>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
-                    <div style="background: linear-gradient(90deg, #d4af37, #fef08a); width: 100%; height: 100%; border-radius: 999px;"></div>
-                </div>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Bonus Status</span>
-                <span style="font-size: 11px; font-weight: 700; color: #e5c76b;">10,000 Bonus RP Credited</span>
-            </div>
-        </div>
-        """
-    )
-
-# 3. Annual Fee Waiver
-annual = data["milestones"]["annual_waiver"]
-with m_col3:
-    st.html(
-        f"""
-        <div class="metal-ms-card">
-            <span class="metal-ms-badge">Waived</span>
-            <div>
+            <div class="metal-ms-card">
+                <span class="metal-ms-badge">{annual_badge}</span>
                 <div class="metal-ms-name">Annual Fee Waiver</div>
                 <div class="metal-ms-benefit">Save ₹10,000 + GST</div>
-                <div class="metal-ms-sub tabular-num">₹{annual["spend"]:,.0f} / ₹{annual["target"]:,.0f} spent ({annual['progress']}%)</div>
-            </div>
-            <div>
-                <div style="display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-bottom: 4px;">
-                    <span>Target: <b class="tabular-num" style="color: #34d399;">₹8.00 Lakhs Spend</b></span>
-                    <span class="tabular-num" style="color: #34d399; font-weight: 700;">100% Waived</span>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border-radius: 999px; height: 5px; overflow: hidden;">
-                    <div style="background: #34d399; width: 100%; height: 100%; border-radius: 999px;"></div>
-                </div>
-            </div>
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 10.5px; color: #64748b; font-weight: 600;">Cycle Deadline</span>
-                <span style="font-size: 11px; font-weight: 700; color: #cbd5e1;">{annual['period_end']} ({annual['days_left']}d left)</span>
+                <div class="metal-ms-sub tabular-num">₹{ann_spent_val:,} / ₹{ann_target_val:,} spent ({ann_pct}%)</div>
             </div>
         </div>
         """
