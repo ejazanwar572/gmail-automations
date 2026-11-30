@@ -1,6 +1,7 @@
 import datetime
 from pathlib import Path
 import sys
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import streamlit as st
@@ -841,17 +842,20 @@ with st.container(key="metal_wrap"):
 
     # ─── SECTION 1: HERO CAP MONITOR & REWARD PORTFOLIO (EQUAL-HEIGHT BENTO) ───
     active_cap = data["caps"]["calendar_month"]
-    cycle_title = f"{datetime.date.today().strftime('%B %Y')} Cycle"
+    today_ist = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    cycle_title = f"{today_ist.strftime('%B %Y')} Cycle"
     try:
         reset_dt = datetime.date.fromisoformat(active_cap["reset_date"])
         clean_reset_date = reset_dt.strftime("%d %b")
+        days_until_reset = (reset_dt - today_ist).days
     except Exception:
-        clean_reset_date = active_cap["reset_date"]
+        clean_reset_date = active_cap.get("reset_date", "")
+        days_until_reset = active_cap.get("days_remaining", 0)
 
     reset_prefix = (
-        "Resets Today" if active_cap["days_remaining"] == 0
-        else ("Resets Tomorrow" if active_cap["days_remaining"] == 1
-        else f"Resets in {active_cap['days_remaining']}d")
+        "Resets Today" if days_until_reset <= 0
+        else ("Resets Tomorrow" if days_until_reset == 1
+        else f"Resets in {days_until_reset}d")
     )
     reset_badge_text = f"{reset_prefix} ({clean_reset_date})"
 
@@ -999,6 +1003,12 @@ with st.container(key="metal_wrap"):
     q4_target_val = int(round(q4.get("target", 400000)))
     q4_pct = int(round(q4_spent_val / q4_target_val * 100)) if q4_target_val > 0 else 100
 
+    q4_label = q4.get("label", "Q4 2026")
+    q_prefix = q4_label.split()[0] if q4_label else "Q4"
+    quarter_months_map = {"Q1": "Jan–Mar", "Q2": "Apr–Jun", "Q3": "Jul–Sep", "Q4": "Oct–Dec"}
+    q_months = quarter_months_map.get(q_prefix, "Oct–Dec")
+    q4_card_title = f"{q_prefix} Milestone Bonus ({q_months})"
+
     ann_spent_val = int(round(annual.get("spend", 0)))
     ann_target_val = int(round(annual.get("target", 800000)))
     ann_pct = int(round(ann_spent_val / ann_target_val * 100)) if ann_target_val > 0 else 100
@@ -1014,7 +1024,7 @@ with st.container(key="metal_wrap"):
             </div>
             <div class="metal-ms-card">
                 <span class="metal-ms-badge">{q4_badge}</span>
-                <div class="metal-ms-name">Q4 Milestone Bonus</div>
+                <div class="metal-ms-name">{q4_card_title}</div>
                 <div class="metal-ms-benefit">10,000 Bonus RP</div>
                 <div class="metal-ms-sub tabular-num">₹{q4_spent_val:,} / ₹{q4_target_val:,} spent ({q4_pct}%)</div>
             </div>
