@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:40:01.392255+00:00",
+  "generated_at": "2026-11-30T19:11:17.178535+00:00",
   "statements_count": 6,
   "statements": [
     {
@@ -94,9 +94,11 @@
       "card_ending": "9006",
       "card_label": "AMEX ••9006",
       "merchant": "BBPS Payment received",
-      "amount": 28133.33,
+      "amount": 33760.0,
       "is_credit": true,
       "is_payment": true,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_339893_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -105,9 +107,11 @@
       "card_ending": "9006",
       "card_label": "AMEX ••9006",
       "merchant": "RELIANCE DIGITAL 6368 823001 IN",
-      "amount": 22707.5,
+      "amount": 27249.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -116,9 +120,11 @@
       "card_ending": "9006",
       "card_label": "AMEX ••9006",
       "merchant": "Razorpay*Blinkit Gurugram IN",
-      "amount": 1125.0,
+      "amount": 1350.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -127,9 +133,11 @@
       "card_ending": "9009",
       "card_label": "MC ••9009",
       "merchant": "PYUFlipkart Bengaluru IN",
-      "amount": 4300.83,
+      "amount": 5161.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_9477_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -141,6 +149,8 @@
       "amount": 6383.0,
       "is_credit": true,
       "is_payment": true,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_256748_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -152,6 +162,8 @@
       "amount": 2.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -163,6 +175,8 @@
       "amount": 2.0,
       "is_credit": true,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -174,6 +188,8 @@
       "amount": 2.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -185,6 +201,8 @@
       "amount": 2.0,
       "is_credit": true,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -196,6 +214,8 @@
       "amount": 17011.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_451826_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -207,6 +227,8 @@
       "amount": 10628.0,
       "is_credit": true,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_335636_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -218,6 +240,8 @@
       "amount": 10727.0,
       "is_credit": true,
       "is_payment": true,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_335636_Retail_Sapphiro_NORM.pdf"
     },
     {
@@ -229,6 +253,8 @@
       "amount": 10727.0,
       "is_credit": false,
       "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
       "source": "5241XXXXXXXX9009_314235_Retail_Sapphiro_NORM.pdf"
     }
   ]

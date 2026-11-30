@@ -298,6 +298,7 @@ def load_data():
 data = load_data()
 port = data["portfolio"]
 gates = data["gates"]
+ms = gates["milestone"]
 
 # ─── Top Header Bar & Hero Frame (Obsidian Executive) ──────────────────────────
 with st.container(key="metal_wrap"):
@@ -343,7 +344,7 @@ with st.container(key="metal_wrap"):
         st.html(
             f"""
             <div style="font-size: 12px; color: #64748b; font-weight: 500; margin-top: 3px;">
-                Shared Limit <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">₹{port['credit_limit']:,.0f}</span> • Cycle 16th–15th • {data['fy_label']} Portfolio & Perks Concierge
+                Shared Limit <span class="tabular-num" style="color: #94a3b8; font-weight: 600;">₹{port['credit_limit']:,.0f}</span> • Anniversary Year: <span style="color: #94a3b8; font-weight: 600;">{data['anniversary_label']}</span>
             </div>
             """
         )
@@ -381,7 +382,7 @@ with st.container(key="metal_wrap"):
 
     st.html("<div class='metal-divider-line'></div>")
 
-    # ─── SECTION 1: HERO BENTO (OBSIDIAN EXECUTIVE DUAL-CARD & ROI) ───────────
+    # ─── SECTION 1: HERO BENTO (OBSIDIAN EXECUTIVE DUAL-CARD & MILESTONE ELIGIBILITY) ──
     st.html(
         f"""
         <div class="metal-bento">
@@ -433,29 +434,29 @@ with st.container(key="metal_wrap"):
                 </div>
             </div>
 
-            <!-- Right Bento: Instant Discounts Captured & Reconciliation Funnel -->
+            <!-- Right Bento: Milestone Eligibility & EMI Exclusion Funnel -->
             <div class="metal-box">
                 <div>
                     <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                         <div>
-                            <div class="metal-label-sm">Instant Discounts & Unbilled Exposure</div>
-                            <div style="font-size: 12px; color: #64748b;">Alert vs Statement Reconciliation Alpha</div>
+                            <div class="metal-label-sm">Milestone & Gate Eligible · {data['anniversary_label']}</div>
+                            <div style="font-size: 12px; color: #64748b;">Excludes EMI, Fuel, Rent, Wallet & Govt Spends</div>
                         </div>
                         <span style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(16,185,129,0.3);">
-                            {port['discount_rate_pct']:.1f}% Instant Alpha
+                            {ms['unlocked_rp']:,} Bonus RP Unlocked
                         </span>
                     </div>
 
                     <div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                         <div>
-                            <div class="metal-hero-num tabular-num emerald">₹{port['discounts_fy']:,.2f}</div>
+                            <div class="metal-hero-num tabular-num emerald">₹{ms['eligible_spend']:,.2f}</div>
                             <div style="font-size: 12px; color: #94a3b8; font-weight: 600; margin-top: 2px;">
-                                Bank Instant Discounts Captured
+                                Eligible Anniversary Spend
                             </div>
                         </div>
                         <div style="text-align: right;">
-                            <div style="font-size: 18px; font-weight: 800; color: #fbbf24;" class="tabular-num">₹{port['unbilled_total']:,.2f}</div>
-                            <div style="font-size: 10.5px; color: #64748b;">Unbilled Cycle (Nov 16–Present)</div>
+                            <div style="font-size: 18px; font-weight: 800; color: #fbbf24;" class="tabular-num">₹{port['emi_fy']:,.2f}</div>
+                            <div style="font-size: 10.5px; color: #64748b;">EMI Excluded (No-Cost / SmartEMI)</div>
                         </div>
                     </div>
                 </div>
@@ -463,13 +464,8 @@ with st.container(key="metal_wrap"):
                 <div>
                     <div class="metal-balance-strip">
                         <div class="metal-stat-item">
-                            <span class="metal-stat-label">Gross Alerts</span>
+                            <span class="metal-stat-label">FY Gross</span>
                             <span class="metal-stat-val tabular-num" style="color: #f1f5f9;">₹{port['gross_fy']:,.0f}</span>
-                        </div>
-                        <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
-                        <div class="metal-stat-item">
-                            <span class="metal-stat-label">Discounts</span>
-                            <span class="metal-stat-val tabular-num" style="color: #34d399;">-₹{port['discounts_fy']:,.0f}</span>
                         </div>
                         <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
                         <div class="metal-stat-item">
@@ -478,12 +474,17 @@ with st.container(key="metal_wrap"):
                         </div>
                         <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
                         <div class="metal-stat-item">
-                            <span class="metal-stat-label">Net Settled</span>
-                            <span class="metal-stat-val tabular-num" style="color: #93c5fd;">₹{port['net_fy']:,.0f}</span>
+                            <span class="metal-stat-label">EMI Excl.</span>
+                            <span class="metal-stat-val tabular-num" style="color: #fbbf24;">-₹{port['emi_fy']:,.0f}</span>
+                        </div>
+                        <div style="width: 1px; min-width: 1px; height: 26px; background: rgba(255,255,255,0.12); margin: 0 4px;"></div>
+                        <div class="metal-stat-item">
+                            <span class="metal-stat-label">Unbilled</span>
+                            <span class="metal-stat-val tabular-num" style="color: #93c5fd;">₹{port['unbilled_total']:,.0f}</span>
                         </div>
                     </div>
                     <div style="font-size: 10.5px; color: #64748b; text-align: center; margin-top: 8px;">
-                        Billed on Statements: <b class="tabular-num" style="color: #cbd5e1;">₹{port['settled_fy'] - port['unbilled_total']:,.2f}</b> • Unbilled: <b class="tabular-num" style="color: #fbbf24;">₹{port['unbilled_total']:,.2f}</b>
+                        Next Milestone Tier: <b class="tabular-num" style="color: #cbd5e1;">₹{ms['next_target']:,}</b> ({ms['next_tier_rp']:,} RP) • <b class="tabular-num" style="color: #34d399;">₹{ms['remaining_to_next']:,.0f}</b> to go
                     </div>
                 </div>
             </div>
@@ -502,8 +503,8 @@ with st.container(key="metal_wrap"):
     lounge_badge_cls = "metal-ms-badge" if lounge["met"] else "metal-ms-badge amber"
     lounge_badge_txt = "Unlocked ✓" if lounge["met"] else f"{lounge['pct']}%"
 
-    waiver_badge_cls = "metal-ms-badge" if waiver["met"] else "metal-ms-badge amber"
-    waiver_badge_txt = "Waived ✓" if waiver["met"] else f"{waiver['pct']}%"
+    ms_badge_cls = "metal-ms-badge" if ms["unlocked_rp"] > 0 else "metal-ms-badge amber"
+    ms_badge_txt = f"{ms['unlocked_rp']:,} RP ✓" if ms["unlocked_rp"] > 0 else f"{ms['pct_to_first']}%"
 
     st.html(
         f"""
@@ -512,19 +513,19 @@ with st.container(key="metal_wrap"):
                 <span class="{bms_badge_cls}">{bms_badge_txt}</span>
                 <div class="metal-ms-name">{data['q_label']} · BookMyShow BOGO</div>
                 <div class="metal-ms-benefit">2× ₹500 Off / Month</div>
-                <div class="metal-ms-sub tabular-num">₹{bms['spend']:,.0f} / ₹{bms['target']:,.0f} spent ({data['q_days_left']}d left in qtr)</div>
+                <div class="metal-ms-sub tabular-num">₹{bms['spend']:,.0f} / ₹{bms['target']:,.0f} eligible ({data['q_days_left']}d left)</div>
             </div>
             <div class="metal-ms-card">
                 <span class="{lounge_badge_cls}">{lounge_badge_txt}</span>
                 <div class="metal-ms-name">{data['q_label']} · Domestic Lounge Gate</div>
                 <div class="metal-ms-benefit">4 Visits Next Quarter</div>
-                <div class="metal-ms-sub tabular-num">₹{lounge['spend']:,.0f} / ₹{lounge['target']:,.0f} • ₹{lounge['remaining']:,.0f} remaining</div>
+                <div class="metal-ms-sub tabular-num">₹{lounge['spend']:,.0f} / ₹{lounge['target']:,.0f} • ₹{lounge['remaining']:,.0f} left</div>
             </div>
             <div class="metal-ms-card">
-                <span class="{waiver_badge_cls}">{waiver_badge_txt}</span>
-                <div class="metal-ms-name">Annual Waiver & Milestone</div>
-                <div class="metal-ms-benefit">Save ₹3,500 + GST</div>
-                <div class="metal-ms-sub tabular-num">₹{waiver['spend']:,.0f} / ₹{waiver['target']:,.0f} • 4k RP at ₹4L</div>
+                <span class="{ms_badge_cls}">{ms_badge_txt}</span>
+                <div class="metal-ms-name">Anniversary Milestone Ladder</div>
+                <div class="metal-ms-benefit">4,000 → 20,000 Bonus RP</div>
+                <div class="metal-ms-sub tabular-num">₹{ms['eligible_spend']:,.0f} / ₹{ms['next_target']:,} • ₹{waiver['spend']:,.0f} / ₹6L waiver</div>
             </div>
         </div>
         """
@@ -534,15 +535,15 @@ with st.container(key="metal_wrap"):
 tab_ledger, tab_history, tab_perks = st.tabs([
     "Live reconciled ledger",
     "Monthly & dual-card history",
-    "Perks & gate tracker",
+    "Milestones & perks tracker",
 ])
 
 with tab_ledger:
-    c1, c2, c3, c4 = st.columns([1.0, 1.0, 1.4, 0.7], vertical_alignment="bottom")
+    c1, c2, c3, c4 = st.columns([1.0, 1.1, 1.3, 0.7], vertical_alignment="bottom")
     with c1:
         card_filter = st.selectbox("Network", ["All Cards", "AMEX ••9006", "MC ••9009"])
     with c2:
-        status_filter = st.selectbox("Status", ["All", "UNBILLED", "DISCOUNTED", "SETTLED", "REFUNDED"])
+        status_filter = st.selectbox("Status", ["All", "UNBILLED", "EMI (EXCLUDED)", "SETTLED", "REFUNDED", "DISCOUNTED"])
     with c3:
         search_q = st.text_input("Search merchant...", placeholder="e.g. Reliance, Amazon, Flipkart, Goibibo")
 
@@ -556,8 +557,8 @@ with tab_ledger:
 
     if txs:
         f_gross = sum(t["gross_amount"] for t in txs)
-        f_disc = sum(t["discount_saved"] for t in txs)
-        f_ref = sum(t["refund_amount"] for t in txs)
+        f_elig = sum(t["net_amount"] for t in txs if t["eligible"])
+        f_emi = sum(t["net_amount"] for t in txs if t["is_emi"])
         f_net = sum(t["net_amount"] for t in txs)
 
         st.html(
@@ -568,15 +569,15 @@ with tab_ledger:
                     <span style="font-size: 14px; font-weight: 700; color: #f8fafc; margin-left: 6px;" class="tabular-num">{len(txs)}</span>
                 </div>
                 <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Gross Authorized:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #cbd5e1; margin-left: 6px;" class="tabular-num">₹{f_gross:,.2f}</span>
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Milestone Eligible:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #34d399; margin-left: 6px;" class="tabular-num">₹{f_elig:,.2f}</span>
                 </div>
                 <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Discounts Saved:</span>
-                    <span style="font-size: 14px; font-weight: 700; color: #34d399; margin-left: 6px;" class="tabular-num">₹{f_disc:,.2f}</span>
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">EMI Excluded:</span>
+                    <span style="font-size: 14px; font-weight: 700; color: #fbbf24; margin-left: 6px;" class="tabular-num">₹{f_emi:,.2f}</span>
                 </div>
                 <div style="background: #0f1523; border: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 10px;">
-                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Net Spend:</span>
+                    <span style="font-size: 11px; color: #94a3b8; font-weight: 600;">Net Total:</span>
                     <span style="font-size: 14px; font-weight: 700; color: #93c5fd; margin-left: 6px;" class="tabular-num">₹{f_net:,.2f}</span>
                 </div>
             </div>
@@ -590,9 +591,9 @@ with tab_ledger:
                     "Card": t["card_label"],
                     "Merchant": t["merchant"],
                     "Gross Alert": t["gross_amount"],
-                    "Discount": t["discount_saved"],
                     "Refund": t["refund_amount"],
                     "Net Amount": t["net_amount"],
+                    "Eligible": t["eligible"],
                     "Status": t["status"],
                 }
                 for t in txs
@@ -613,9 +614,9 @@ with tab_ledger:
             hide_index=True,
             column_config={
                 "Gross Alert": st.column_config.NumberColumn("Gross Alert", format="₹%.2f"),
-                "Discount": st.column_config.NumberColumn("Instant Discount", format="₹%.2f"),
                 "Refund": st.column_config.NumberColumn("Refund", format="₹%.2f"),
                 "Net Amount": st.column_config.NumberColumn("Net Amount", format="₹%.2f"),
+                "Eligible": st.column_config.CheckboxColumn("Milestone Eligible"),
             },
         )
     else:
@@ -629,8 +630,8 @@ with tab_history:
             [
                 {
                     "Month": h["label"],
-                    "Gross Alerts": h["gross"],
-                    "Discounts": h["discounts"],
+                    "Eligible Spend": h["eligible_spend"],
+                    "EMI Excluded": h["emi_excluded"],
                     "Refunds": h["refunds"],
                     "Net Spend": h["net_spend"],
                     "Amex ••9006": h["amex_spend"],
@@ -645,8 +646,8 @@ with tab_history:
             use_container_width=True,
             hide_index=True,
             column_config={
-                "Gross Alerts": st.column_config.NumberColumn("Gross Alerts", format="₹%.2f"),
-                "Discounts": st.column_config.NumberColumn("Discounts", format="₹%.2f"),
+                "Eligible Spend": st.column_config.NumberColumn("Eligible Spend", format="₹%.2f"),
+                "EMI Excluded": st.column_config.NumberColumn("EMI Excluded", format="₹%.2f"),
                 "Refunds": st.column_config.NumberColumn("Refunds", format="₹%.2f"),
                 "Net Spend": st.column_config.NumberColumn("Net Spend", format="₹%.2f"),
                 "Amex ••9006": st.column_config.NumberColumn("Amex ••9006", format="₹%.2f"),
@@ -655,41 +656,64 @@ with tab_history:
         )
 
 with tab_perks:
-    st.markdown("##### ICICI Sapphiro Dual Privileges & Spend Thresholds")
+    golf = gates["golf"]
+    st.markdown(f"##### Anniversary Milestone Ladder ({data['anniversary_label']} · ₹0.25 / RP)")
+    ladder_rows = [
+        {
+            "Milestone Tier": t["label"],
+            "Spend Threshold": t["threshold"],
+            "Tier Bonus": f"+{t['tier_rp']:,} RP",
+            "Cumulative RP": f"{t['cumulative_rp']:,} RP",
+            "Reward Value": t["value_inr"],
+            "Status": "Achieved ✓" if t["achieved"] else f"Need ₹{max(0.0, t['threshold'] - ms['eligible_spend']):,.0f}",
+        }
+        for t in ms["tiers"]
+    ]
+    st.dataframe(
+        pd.DataFrame(ladder_rows),
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Spend Threshold": st.column_config.NumberColumn("Spend Threshold", format="₹%d"),
+            "Reward Value": st.column_config.NumberColumn("Cash/Voucher Value", format="₹%.0f"),
+        },
+    )
+
+    st.markdown("##### Lifestyle & Travel Perks Tracker")
     perks_rows = [
         {
             "Benefit": "BookMyShow BOGO (Movies & Events)",
             "Entitlement": "Buy 1 Get 1 up to ₹500 off, 2× per month",
-            "Spend Requirement": "₹25,000 in preceding calendar quarter",
-            "Current Qtr Progress": f"₹{bms['spend']:,.0f} / ₹25,000 ({bms['pct']}%)",
+            "Spend Requirement": "₹25,000 eligible in preceding quarter",
+            "Progress": f"₹{bms['spend']:,.0f} / ₹25,000 ({bms['pct']}%)",
             "Status": "Unlocked ✓" if bms["met"] else f"Need ₹{bms['remaining']:,.0f}",
         },
         {
             "Benefit": "Domestic Airport Lounge Access",
             "Entitlement": "4 complimentary visits per quarter",
-            "Spend Requirement": "₹75,000 in preceding calendar quarter",
-            "Current Qtr Progress": f"₹{lounge['spend']:,.0f} / ₹75,000 ({lounge['pct']}%)",
+            "Spend Requirement": "₹75,000 eligible in preceding quarter",
+            "Progress": f"₹{lounge['spend']:,.0f} / ₹75,000 ({lounge['pct']}%)",
             "Status": "Unlocked ✓" if lounge["met"] else f"Need ₹{lounge['remaining']:,.0f}",
+        },
+        {
+            "Benefit": "Golf Privileges",
+            "Entitlement": "1 round/lesson per ₹50k spent (max 4/mo)",
+            "Spend Requirement": f"₹50,000+ in {golf['prev_month']}",
+            "Progress": f"₹{golf['prev_month_spend']:,.0f} ({golf['rounds_unlocked']}/{golf['max_rounds']} rounds)",
+            "Status": f"{golf['rounds_unlocked']} Unlocked ✓" if golf["rounds_unlocked"] > 0 else "0 Rounds",
         },
         {
             "Benefit": "International Lounge (Priority Pass)",
             "Entitlement": "2 complimentary visits per calendar year",
             "Spend Requirement": "No quarterly spend threshold",
-            "Current Qtr Progress": "Active",
+            "Progress": "Active",
             "Status": "Active ✓",
         },
         {
-            "Benefit": "Milestone Bonus Reward Points",
-            "Entitlement": "4,000 RP at ₹4L + 2,000 RP per ₹1L (max 20k RP)",
-            "Spend Requirement": "₹4,00,000 in anniversary / FY year",
-            "Current Qtr Progress": f"₹{gates['milestone']['spend']:,.0f} / ₹4,00,000 ({gates['milestone']['pct']}%)",
-            "Status": "In Progress",
-        },
-        {
             "Benefit": "Annual Fee Waiver (₹3,500 + GST)",
-            "Entitlement": "100% renewal fee waiver",
-            "Spend Requirement": "₹6,00,000 in anniversary year",
-            "Current Qtr Progress": f"₹{waiver['spend']:,.0f} / ₹6,00,000 ({waiver['pct']}%)",
+            "Entitlement": "100% renewal fee waiver (if paid card)",
+            "Spend Requirement": "₹6,00,000 eligible in anniversary year",
+            "Progress": f"₹{waiver['spend']:,.0f} / ₹6,00,000 ({waiver['pct']}%)",
             "Status": "Waived ✓" if waiver["met"] else f"Need ₹{waiver['remaining']:,.0f}",
         },
     ]

@@ -1,10 +1,11 @@
 {
   "fy_label": "FY 2026-27",
+  "anniversary_label": "Aug 2026 – Jul 2027",
   "q_label": "Q4 2026",
-  "q_days_left": 31,
+  "q_days_left": 30,
   "sync_metadata": {
     "alert_count": 9,
-    "last_synced": "2026-11-30T20:10:00.577962+05:30",
+    "last_synced": "2026-12-01T00:41:16.183987+05:30",
     "status": "ok"
   },
   "portfolio": {
@@ -12,44 +13,128 @@
     "available_credit": 271358.77,
     "utilization_pct": 9.5,
     "gross_fy": 90143.23,
-    "discounts_fy": 5626.67,
-    "discount_rate_pct": 6.24,
+    "discounts_fy": 0.0,
     "refunds_fy": 10632.0,
-    "settled_fy": 84516.56,
-    "net_fy": 73884.56,
+    "settled_fy": 90143.23,
+    "net_fy": 79511.23,
+    "emi_fy": 16241.23,
+    "eligible_fy": 63270.0,
     "unbilled_total": 28641.23,
-    "amex_net": 53243.5,
-    "mc_net": 20641.06,
-    "amex_pct": 72.1,
-    "mc_pct": 27.9
+    "amex_net": 58010.0,
+    "mc_net": 21501.23,
+    "amex_pct": 73.0,
+    "mc_pct": 27.0
   },
   "gates": {
     "bms": {
-      "spend": 56774.56,
+      "spend": 46160.0,
       "target": 25000.0,
       "pct": 100.0,
       "remaining": 0.0,
       "met": true
     },
     "lounge": {
-      "spend": 56774.56,
+      "spend": 46160.0,
       "target": 75000.0,
-      "pct": 75.7,
-      "remaining": 18225.44,
+      "pct": 61.5,
+      "remaining": 28840.0,
       "met": false
+    },
+    "golf": {
+      "prev_month": "Nov 2026",
+      "prev_month_spend": 12400.0,
+      "rounds_unlocked": 0,
+      "max_rounds": 4
     },
     "milestone": {
-      "spend": 73884.56,
-      "target": 400000.0,
-      "pct": 18.5,
-      "remaining": 326115.44,
-      "met": false
+      "eligible_spend": 46160.0,
+      "unlocked_rp": 0,
+      "unlocked_value_inr": 0.0,
+      "max_rp": 20000,
+      "next_target": 400000,
+      "next_tier_rp": 4000,
+      "remaining_to_next": 353840.0,
+      "pct_to_first": 11.5,
+      "tiers": [
+        {
+          "threshold": 400000,
+          "label": "₹4L",
+          "tier_rp": 4000,
+          "cumulative_rp": 4000,
+          "value_inr": 1000.0,
+          "achieved": false
+        },
+        {
+          "threshold": 500000,
+          "label": "₹5L",
+          "tier_rp": 2000,
+          "cumulative_rp": 6000,
+          "value_inr": 1500.0,
+          "achieved": false
+        },
+        {
+          "threshold": 600000,
+          "label": "₹6L",
+          "tier_rp": 2000,
+          "cumulative_rp": 8000,
+          "value_inr": 2000.0,
+          "achieved": false
+        },
+        {
+          "threshold": 700000,
+          "label": "₹7L",
+          "tier_rp": 2000,
+          "cumulative_rp": 10000,
+          "value_inr": 2500.0,
+          "achieved": false
+        },
+        {
+          "threshold": 800000,
+          "label": "₹8L",
+          "tier_rp": 2000,
+          "cumulative_rp": 12000,
+          "value_inr": 3000.0,
+          "achieved": false
+        },
+        {
+          "threshold": 900000,
+          "label": "₹9L",
+          "tier_rp": 2000,
+          "cumulative_rp": 14000,
+          "value_inr": 3500.0,
+          "achieved": false
+        },
+        {
+          "threshold": 1000000,
+          "label": "₹10L",
+          "tier_rp": 2000,
+          "cumulative_rp": 16000,
+          "value_inr": 4000.0,
+          "achieved": false
+        },
+        {
+          "threshold": 1100000,
+          "label": "₹11L",
+          "tier_rp": 2000,
+          "cumulative_rp": 18000,
+          "value_inr": 4500.0,
+          "achieved": false
+        },
+        {
+          "threshold": 1200000,
+          "label": "₹12L",
+          "tier_rp": 2000,
+          "cumulative_rp": 20000,
+          "value_inr": 5000.0,
+          "achieved": false
+        }
+      ]
     },
     "waiver": {
-      "spend": 73884.56,
+      "spend": 46160.0,
       "target": 600000.0,
-      "pct": 12.3,
-      "remaining": 526115.44,
+      "pct": 7.7,
+      "remaining": 553840.0,
       "met": false
     }
   },
@@ -61,7 +146,9 @@
       "gross": 28641.23,
       "discounts": 0.0,
       "refunds": 0.0,
+      "emi_excluded": 16241.23,
       "net_spend": 28641.23,
+      "eligible_spend": 12400.0,
       "amex_spend": 12400.0,
       "mc_spend": 16241.23,
       "tx_count": 2,
@@ -70,13 +157,15 @@
           "date": "2026-11-29",
           "card_ending": "9009",
           "card_label": "MC ••9009",
-          "merchant": "AMAZON PAY INDIA PRIVA",
+          "merchant": "AMAZON PAY INDIA PRIVA (3m No-Cost EMI)",
           "gross_amount": 16241.23,
           "settled_amount": 16241.23,
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 16241.23,
-          "status": "UNBILLED",
+          "is_emi": true,
+          "eligible": false,
+          "status": "EMI (EXCLUDED)",
           "billed": false
         },
         {
@@ -89,6 +178,8 @@
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 12400.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "UNBILLED",
           "billed": false
         }
@@ -99,11 +190,13 @@
       "month": 10,
       "label": "October 2026",
       "gross": 33760.0,
-      "discounts": 5626.67,
+      "discounts": 0.0,
       "refunds": 0.0,
-      "net_spend": 28133.33,
-      "amex_spend": 23832.5,
-      "mc_spend": 4300.83,
+      "emi_excluded": 0.0,
+      "net_spend": 33760.0,
+      "eligible_spend": 33760.0,
+      "amex_spend": 28599.0,
+      "mc_spend": 5161.0,
       "tx_count": 3,
       "transactions": [
         {
@@ -112,11 +205,13 @@
           "card_label": "AMEX ••9006",
           "merchant": "RELIANCE DIGITAL 6368 823001 IN",
           "gross_amount": 27249.0,
-          "settled_amount": 22707.5,
-          "discount_saved": 4541.5,
+          "settled_amount": 27249.0,
+          "discount_saved": 0.0,
           "refund_amount": 0.0,
-          "net_amount": 22707.5,
-          "status": "DISCOUNTED",
+          "net_amount": 27249.0,
+          "is_emi": false,
+          "eligible": true,
+          "status": "SETTLED",
           "billed": true
         },
         {
@@ -125,11 +220,13 @@
           "card_label": "AMEX ••9006",
           "merchant": "Razorpay*Blinkit Gurugram IN",
           "gross_amount": 1350.0,
-          "settled_amount": 1125.0,
-          "discount_saved": 225.0,
+          "settled_amount": 1350.0,
+          "discount_saved": 0.0,
           "refund_amount": 0.0,
-          "net_amount": 1125.0,
-          "status": "DISCOUNTED",
+          "net_amount": 1350.0,
+          "is_emi": false,
+          "eligible": true,
+          "status": "SETTLED",
           "billed": true
         },
         {
@@ -138,11 +235,13 @@
           "card_label": "MC ••9009",
           "merchant": "PYUFlipkart Bengaluru IN",
           "gross_amount": 5161.0,
-          "settled_amount": 4300.83,
-          "discount_saved": 860.17,
+          "settled_amount": 5161.0,
+          "discount_saved": 0.0,
           "refund_amount": 0.0,
-          "net_amount": 4300.83,
-          "status": "DISCOUNTED",
+          "net_amount": 5161.0,
+          "is_emi": false,
+          "eligible": true,
+          "status": "SETTLED",
           "billed": true
         }
       ]
@@ -154,7 +253,9 @@
       "gross": 4.0,
       "discounts": 0.0,
       "refunds": 4.0,
+      "emi_excluded": 0.0,
       "net_spend": 0.0,
+      "eligible_spend": 0.0,
       "amex_spend": 0.0,
       "mc_spend": 0.0,
       "tx_count": 4,
@@ -169,6 +270,8 @@
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 2.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "SETTLED",
           "billed": true
         },
@@ -182,6 +285,8 @@
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 2.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "SETTLED",
           "billed": true
         },
@@ -195,6 +300,8 @@
           "discount_saved": 0.0,
           "refund_amount": 2.0,
           "net_amount": -2.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "REFUNDED",
           "billed": true
         },
@@ -208,6 +315,8 @@
           "discount_saved": 0.0,
           "refund_amount": 2.0,
           "net_amount": -2.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "REFUNDED",
           "billed": true
         }
@@ -220,7 +329,9 @@
       "gross": 17011.0,
       "discounts": 0.0,
       "refunds": 10628.0,
+      "emi_excluded": 0.0,
       "net_spend": 6383.0,
+      "eligible_spend": 6383.0,
       "amex_spend": 17011.0,
       "mc_spend": -10628.0,
       "tx_count": 2,
@@ -235,6 +346,8 @@
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 17011.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "SETTLED",
           "billed": true
         },
@@ -248,6 +361,8 @@
           "discount_saved": 0.0,
           "refund_amount": 10628.0,
           "net_amount": -10628.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "REFUNDED",
           "billed": true
         }
@@ -260,7 +375,9 @@
       "gross": 10727.0,
       "discounts": 0.0,
       "refunds": 0.0,
+      "emi_excluded": 0.0,
       "net_spend": 10727.0,
+      "eligible_spend": 10727.0,
       "amex_spend": 0.0,
       "mc_spend": 10727.0,
       "tx_count": 1,
@@ -275,6 +392,8 @@
           "discount_saved": 0.0,
           "refund_amount": 0.0,
           "net_amount": 10727.0,
+          "is_emi": false,
+          "eligible": true,
           "status": "SETTLED",
           "billed": true
         }
@@ -286,13 +405,15 @@
       "date": "2026-11-29",
       "card_ending": "9009",
       "card_label": "MC ••9009",
-      "merchant": "AMAZON PAY INDIA PRIVA",
+      "merchant": "AMAZON PAY INDIA PRIVA (3m No-Cost EMI)",
       "gross_amount": 16241.23,
       "settled_amount": 16241.23,
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 16241.23,
-      "status": "UNBILLED",
+      "is_emi": true,
+      "eligible": false,
+      "status": "EMI (EXCLUDED)",
       "billed": false
     },
     {
@@ -305,6 +426,8 @@
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 12400.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "UNBILLED",
       "billed": false
     },
@@ -314,11 +437,13 @@
       "card_label": "AMEX ••9006",
       "merchant": "RELIANCE DIGITAL 6368 823001 IN",
       "gross_amount": 27249.0,
-      "settled_amount": 22707.5,
-      "discount_saved": 4541.5,
+      "settled_amount": 27249.0,
+      "discount_saved": 0.0,
       "refund_amount": 0.0,
-      "net_amount": 22707.5,
-      "status": "DISCOUNTED",
+      "net_amount": 27249.0,
+      "is_emi": false,
+      "eligible": true,
+      "status": "SETTLED",
       "billed": true
     },
     {
@@ -327,11 +452,13 @@
       "card_label": "AMEX ••9006",
       "merchant": "Razorpay*Blinkit Gurugram IN",
       "gross_amount": 1350.0,
-      "settled_amount": 1125.0,
-      "discount_saved": 225.0,
+      "settled_amount": 1350.0,
+      "discount_saved": 0.0,
       "refund_amount": 0.0,
-      "net_amount": 1125.0,
-      "status": "DISCOUNTED",
+      "net_amount": 1350.0,
+      "is_emi": false,
+      "eligible": true,
+      "status": "SETTLED",
       "billed": true
     },
     {
@@ -340,11 +467,13 @@
       "card_label": "MC ••9009",
       "merchant": "PYUFlipkart Bengaluru IN",
       "gross_amount": 5161.0,
-      "settled_amount": 4300.83,
-      "discount_saved": 860.17,
+      "settled_amount": 5161.0,
+      "discount_saved": 0.0,
       "refund_amount": 0.0,
-      "net_amount": 4300.83,
-      "status": "DISCOUNTED",
+      "net_amount": 5161.0,
+      "is_emi": false,
+      "eligible": true,
+      "status": "SETTLED",
       "billed": true
     },
     {
@@ -357,6 +486,8 @@
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 2.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "SETTLED",
       "billed": true
     },
@@ -370,6 +501,8 @@
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 2.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "SETTLED",
       "billed": true
     },
@@ -383,6 +516,8 @@
       "discount_saved": 0.0,
       "refund_amount": 2.0,
       "net_amount": -2.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "REFUNDED",
       "billed": true
     },
@@ -396,6 +531,8 @@
       "discount_saved": 0.0,
       "refund_amount": 2.0,
       "net_amount": -2.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "REFUNDED",
       "billed": true
     },
@@ -409,6 +546,8 @@
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 17011.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "SETTLED",
       "billed": true
     },
@@ -422,6 +561,8 @@
       "discount_saved": 0.0,
       "refund_amount": 10628.0,
       "net_amount": -10628.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "REFUNDED",
       "billed": true
     },
@@ -435,6 +576,8 @@
       "discount_saved": 0.0,
       "refund_amount": 0.0,
       "net_amount": 10727.0,
+      "is_emi": false,
+      "eligible": true,
       "status": "SETTLED",
       "billed": true
     }

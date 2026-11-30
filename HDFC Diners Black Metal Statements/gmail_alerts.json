@@ -628,5 +628,23 @@
     "message_id": "1a221047c1c768d9",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 23369.0,
+    "date": "2026-11-30",
+    "email_date": "2026-11-30T22:59:34+05:30",
+    "merchant": "EMT FLIGHT VIA SMARTBU",
+    "message_id": "1a22d813f04baf16",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 43726.0,
+    "date": "2026-12-01",
+    "email_date": "2026-12-01T00:35:24+05:30",
+    "merchant": "CT FLIGHT VIA SMARTBUY",
+    "message_id": "1a22dd8fe78a50e9",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]

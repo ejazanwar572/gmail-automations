@@ -2,17 +2,18 @@
 """Deep engine for ICICI Bank Sapphiro Dual Credit Cards (Mastercard XX9009 & Amex XX9006).
 
 Handles:
-1. Decrypted ICICI statement PDF parsing (shared limit, dual-card transactions, refunds).
-2. Live Gmail transaction alert ingestion via shared ``alert_ingestion`` module.
-3. Alert-to-statement reconciliation (detecting merchant instant discounts & refunds).
-4. FY 2026-27 spend tracking, quarterly unlock gates (BMS BOGO ₹25k, Lounge ₹75k),
-   and annual fee waiver / milestone computation.
+1. Decrypted ICICI statement PDF parsing (shared limit, dual-card transactions, refunds,
+   and automatic correction of ICICI's 1/1.2 PDF glyph-scaling quirk).
+2. Live Gmail transaction alert ingestion & 2-layer EMI detection (cross-matching
+   Amazon Pay / Flipkart / ICICI No-Cost EMI & SmartEMI confirmations).
+3. Financial Year & Card Anniversary Year (Aug 1 - Jul 31) tracking.
+4. Quarterly unlock gates (BMS BOGO ₹25k, Lounge ₹75k), stepped Milestone Ladder
+   (₹4L -> 4,000 RP up to ₹12L -> 20,000 RP), and Monthly Golf tracker.
 """
 
 from __future__ import annotations
 
 import base64
-from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import json
@@ -36,11 +37,25 @@ BMS_QUARTERLY_TARGET = 25000.0
 LOUNGE_QUARTERLY_TARGET = 75000.0
 ANNUAL_MILESTONE_TARGET = 400000.0
 ANNUAL_WAIVER_TARGET = 600000.0
+RP_VALUE_INR = 0.25
+MAX_MILESTONE_RP = 20000
+GOLF_SPEND_PER_ROUND = 50000.0
+GOLF_MAX_ROUNDS = 4
+
+# Card activated Aug 1, 2025 (first statement Jul 16 - Aug 15, 2025)
+ANNIVERSARY_MONTH = 8
+ANNIVERSARY_DAY = 1
 
 CARD_LABELS = {
     "9009": "MC ••9009",
     "9006": "AMEX ••9006",
 }
+
+EMI_PATTERN = re.compile(r"\b(EMI|PRINCIPAL|INTEREST|PROCESSING\s*FEE|SMARTEMI|CONVERSION)\b", re.IGNORECASE)
+EXCLUDED_CAT_PATTERN = re.compile(
+    r"\b(HPCL|BPCL|IOCL|INDIAN\s*OIL|BHARAT\s*PETROL|FUEL|PETROL|RENT|NOBROKER|PAYTM\s*WALLET|MOBIKWIK|GOVT|CHALLAN|TAX)\b",
+    re.IGNORECASE,
+)
 
 
 def get_env_password(var_name: str = "ICICI_SAPPHIRO_PASSWORD", default: str = "mdej2812") -> str:
@@ -76,6 +91,20 @@ def _clean_merchant(desc: str) -> str:
     return re.sub(r"\s+", " ", cleaned)
 
 
+def _write_json(path: Path, payload: Any) -> None:
+    """Atomically write JSON payload to ``path``."""
+    tmp_path = path.with_suffix(f"{path.suffix}.tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp_path, path)
+
+
+def _is_emi_or_excluded(merchant: str, is_emi_flag: bool = False) -> Tuple[bool, bool]:
+    """Return (is_emi, is_excluded_category)."""
+    is_emi = is_emi_flag or bool(EMI_PATTERN.search(merchant))
+    is_excl = bool(EXCLUDED_CAT_PATTERN.search(merchant))
+    return is_emi, is_excl
+
+
 def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[str, Any]:
     """Parse one ICICI Sapphiro statement PDF into structured metadata and transactions."""
     pwd = password or get_env_password()
@@ -99,7 +128,6 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
             except ValueError:
                 continue
 
-    # Parse Summary Header values: Previous Balance, Purchases / Charges, Cash Advances, Payments / Credits
     summary_vals = {"previous_balance": 0.0, "purchases": 0.0, "cash_advances": 0.0, "payments": 0.0}
     lines = page1_text.splitlines()
     for i, line in enumerate(lines):
@@ -112,7 +140,6 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
                 summary_vals["payments"] = _parse_money(nums[3].replace("CR", ""))
             break
 
-    # Extract Credit Limit & Available Credit
     credit_limit = SHARED_CREDIT_LIMIT
     available_credit = SHARED_CREDIT_LIMIT
     for i, line in enumerate(lines):
@@ -123,7 +150,6 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
                 available_credit = _parse_money(nums[1])
             break
 
-    # Extract itemized transactions on Page 1 (ignoring obfuscated duplicate table rows)
     transactions: List[Dict[str, Any]] = []
     seen_keys = set()
     current_card = "9009"
@@ -143,6 +169,7 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
         is_credit = bool(cr_flag)
         desc = _clean_merchant(desc_raw)
         is_payment = "BBPS PAYMENT" in desc.upper() or "PAYMENT RECEIVED" in desc.upper()
+        is_emi, is_excl = _is_emi_or_excluded(desc)
 
         dedup_key = (iso_date, ser_no, current_card)
         if dedup_key in seen_keys:
@@ -159,9 +186,26 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
                 "amount": amount,
                 "is_credit": is_credit,
                 "is_payment": is_payment,
+                "is_emi": is_emi,
+                "is_excluded": is_excl,
                 "source": pdf_path.name,
             }
         )
+
+    # Fix ICICI Oct/Nov 2026 PDF 1/1.2 glyph-scaling artifact by checking against authoritative summary header
+    raw_debits = sum(t["amount"] for t in transactions if not t["is_credit"])
+    raw_payments = sum(t["amount"] for t in transactions if t["is_payment"])
+    scale_needed = False
+    if summary_vals["purchases"] > 0 and raw_debits > 0:
+        if abs((summary_vals["purchases"] / raw_debits) - 1.2) < 0.02:
+            scale_needed = True
+    elif summary_vals["payments"] > 0 and raw_payments > 0:
+        if abs((summary_vals["payments"] / raw_payments) - 1.2) < 0.02:
+            scale_needed = True
+
+    if scale_needed:
+        for t in transactions:
+            t["amount"] = round(t["amount"] * 1.2, 2)
 
     return {
         "filename": pdf_path.name,
@@ -173,13 +217,6 @@ def parse_statement_pdf(pdf_path: Path, password: Optional[str] = None) -> Dict[
         "summary": summary_vals,
         "transactions": transactions,
     }
-
-
-def _write_json(path: Path, payload: Any) -> None:
-    """Atomically write JSON payload to ``path``."""
-    tmp_path = path.with_suffix(f"{path.suffix}.tmp")
-    tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    os.replace(tmp_path, path)
 
 
 def parse_all_statements(card_dir: Path = CARD_DIR) -> Dict[str, Any]:
@@ -221,7 +258,6 @@ def _parse_alert_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     m_info = re.search(r"Info:\s*([^.\n]+)", text)
     merchant = m_info.group(1).strip() if m_info else "ICICI Card Spend"
 
-    # Prefer transaction date mentioned in body ("on Nov 29, 2026") over email Date header
     tx_date = None
     m_dt = re.search(r"on\s+([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4})", text)
     if m_dt:
@@ -243,14 +279,59 @@ def _parse_alert_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         "card_label": CARD_LABELS.get(card_ending, card_ending),
         "merchant": re.sub(r"\s+", " ", merchant),
         "amount": amount,
+        "is_emi": False,
+        "emi_note": "",
     }
 
 
+def _fetch_emi_signals(service: Any) -> List[Dict[str, Any]]:
+    """Fetch merchant No-Cost EMI & ICICI SmartEMI confirmation emails for Layer-1 EMI detection."""
+    emi_signals: List[Dict[str, Any]] = []
+    queries = [
+        'from:no-reply@amazonpay.in subject:"no cost EMI" after:2026/03/31',
+        'from:icici ("EMI conversion" OR "SmartEMI") after:2026/03/31',
+    ]
+    for q in queries:
+        res = service.users().messages().list(userId="me", q=q, maxResults=50).execute()
+        for m in res.get("messages", []):
+            msg = service.users().messages().get(userId="me", id=m["id"], format="full").execute()
+            headers = {h["name"].lower(): h["value"] for h in msg.get("payload", {}).get("headers", [])}
+            body = alert_ingestion.decode_message_body(msg.get("payload", {})) or msg.get("snippet", "")
+
+            m_amt = re.search(r"(?:Order Total|Amount|Principal)[^0-9]*([0-9,]+\.\d{2})", body, re.IGNORECASE)
+            if not m_amt:
+                m_amt = re.search(r"₹\s*([0-9,]+\.\d{2})", body)
+            if not m_amt:
+                continue
+            amount = _parse_money(m_amt.group(1))
+
+            m_card = re.search(r"(?:ending\s+in|XX)\s*(9009|9006)", body, re.IGNORECASE)
+            card_ending = m_card.group(1) if m_card else None
+
+            raw_dt = headers.get("date", "")
+            try:
+                sig_date = parsedate_to_datetime(raw_dt).astimezone(timezone(timedelta(hours=5, minutes=30))).strftime("%Y-%m-%d")
+            except Exception:
+                sig_date = ""
+
+            m_tenure = re.search(r"x\s*(\d+)\s*m", body, re.IGNORECASE)
+            tenure_str = f"{m_tenure.group(1)}m No-Cost EMI" if m_tenure else "EMI Order"
+
+            emi_signals.append(
+                {
+                    "date": sig_date,
+                    "card_ending": card_ending,
+                    "amount": amount,
+                    "note": tenure_str,
+                }
+            )
+    return emi_signals
+
+
 def sync_gmail_alerts(card_dir: Path = CARD_DIR) -> Dict[str, Any]:
-    """Fetch ICICI transaction alerts & new statement PDFs from Gmail."""
+    """Fetch ICICI transaction alerts, EMI confirmations, & new statement PDFs from Gmail."""
     service = alert_ingestion.build_service(ROOT_DIR)
 
-    # 1. Download any missing ICICI statement PDFs from 2026 onwards
     stmt_res = service.users().messages().list(
         userId="me",
         q='from:credit_cards@icici.bank.in subject:"Credit Card Statement" after:2026/03/01',
@@ -268,7 +349,6 @@ def sync_gmail_alerts(card_dir: Path = CARD_DIR) -> Dict[str, Any]:
                     ).execute()
                     target_pdf.write_bytes(base64.urlsafe_b64decode(att["data"]))
 
-    # 2. Fetch all transaction alerts from FY 2026-27 onwards
     alert_res = service.users().messages().list(
         userId="me",
         q='from:credit_cards@icici.bank.in subject:"Transaction alert" after:2026/03/31',
@@ -281,6 +361,19 @@ def sync_gmail_alerts(card_dir: Path = CARD_DIR) -> Dict[str, Any]:
         if parsed:
             alerts.append(parsed)
 
+    # Layer-1 EMI cross-matching
+    emi_signals = _fetch_emi_signals(service)
+    for a in alerts:
+        a_dt = date.fromisoformat(a["date"])
+        for sig in emi_signals:
+            if sig["card_ending"] and sig["card_ending"] != a["card_ending"]:
+                continue
+            if abs(sig["amount"] - a["amount"]) < 1.0:
+                if not sig["date"] or abs((a_dt - date.fromisoformat(sig["date"])).days) <= 2:
+                    a["is_emi"] = True
+                    a["emi_note"] = sig["note"]
+                    break
+
     alerts.sort(key=lambda a: (a["date"], a["message_id"]), reverse=True)
     sync_meta = {
         "last_synced": datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat(),
@@ -288,8 +381,6 @@ def sync_gmail_alerts(card_dir: Path = CARD_DIR) -> Dict[str, Any]:
         "status": "ok",
     }
     alert_ingestion.atomic_write_cache(card_dir, alerts, sync_meta)
-
-    # 3. Refresh statements_data.json
     parse_all_statements(card_dir)
     return sync_meta
 
@@ -305,22 +396,64 @@ def _current_fy_bounds(ref_date: date) -> Tuple[date, date, str]:
     return date(start_year, 4, 1), date(start_year + 1, 3, 31), f"FY {start_year}-{str(start_year + 1)[2:]}"
 
 
+def _anniversary_bounds(ref_date: date) -> Tuple[date, date, str]:
+    if (ref_date.month, ref_date.day) >= (ANNIVERSARY_MONTH, ANNIVERSARY_DAY):
+        start_yr = ref_date.year
+    else:
+        start_yr = ref_date.year - 1
+    start_dt = date(start_yr, ANNIVERSARY_MONTH, ANNIVERSARY_DAY)
+    end_dt = date(start_yr + 1, ANNIVERSARY_MONTH, ANNIVERSARY_DAY) - timedelta(days=1)
+    return start_dt, end_dt, f"{start_dt.strftime('%b %Y')} – {end_dt.strftime('%b %Y')}"
+
+
 def _calendar_quarter_bounds(ref_date: date) -> Tuple[date, date, str]:
     q = (ref_date.month - 1) // 3 + 1
     q_start_month = (q - 1) * 3 + 1
     q_end_month = q * 3
-    if q_end_month == 12:
-        q_end = date(ref_date.year, 12, 31)
-    else:
-        q_end = date(ref_date.year, q_end_month + 1, 1) - timedelta(days=1)
+    q_end = date(ref_date.year, 12, 31) if q_end_month == 12 else date(ref_date.year, q_end_month + 1, 1) - timedelta(days=1)
     return date(ref_date.year, q_start_month, 1), q_end, f"Q{q} {ref_date.year}"
+
+
+def compute_milestone_ladder(eligible_spend: float) -> Dict[str, Any]:
+    """Compute ICICI Sapphiro stepped annual milestone RP (₹4L -> 4k RP; +₹1L -> +2k RP, cap 20k RP)."""
+    tiers = []
+    unlocked_rp = 0
+    for idx, threshold in enumerate(range(400000, 1300000, 100000)):
+        tier_rp = 4000 if idx == 0 else 2000
+        cum_rp = min(MAX_MILESTONE_RP, 4000 + idx * 2000)
+        achieved = eligible_spend >= threshold
+        if achieved:
+            unlocked_rp = cum_rp
+        tiers.append(
+            {
+                "threshold": threshold,
+                "label": f"₹{threshold // 100000}L",
+                "tier_rp": tier_rp,
+                "cumulative_rp": cum_rp,
+                "value_inr": round(cum_rp * RP_VALUE_INR, 2),
+                "achieved": achieved,
+            }
+        )
+
+    next_tier = next((t for t in tiers if not t["achieved"]), None)
+    return {
+        "eligible_spend": round(eligible_spend, 2),
+        "unlocked_rp": unlocked_rp,
+        "unlocked_value_inr": round(unlocked_rp * RP_VALUE_INR, 2),
+        "max_rp": MAX_MILESTONE_RP,
+        "next_target": next_tier["threshold"] if next_tier else 1200000,
+        "next_tier_rp": next_tier["cumulative_rp"] if next_tier else MAX_MILESTONE_RP,
+        "remaining_to_next": round(max(0.0, (next_tier["threshold"] if next_tier else 1200000) - eligible_spend), 2),
+        "pct_to_first": round(min(100.0, eligible_spend / ANNUAL_MILESTONE_TARGET * 100), 1),
+        "tiers": tiers,
+    }
 
 
 def reconcile_transactions(
     statements_data: Dict[str, Any],
     alerts: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
-    """Reconcile settled statement rows with Gmail alerts to expose discounts, refunds, and unbilled spends."""
+    """Reconcile settled statement rows with Gmail alerts, flagging EMIs and exclusions."""
     stmt_txs = statements_data.get("transactions", [])
     statements = statements_data.get("statements", [])
     latest_stmt_end = max((s.get("period_end") or "" for s in statements), default="")
@@ -328,7 +461,6 @@ def reconcile_transactions(
     used_alert_ids = set()
     reconciled: List[Dict[str, Any]] = []
 
-    # 1. Process all non-payment statement rows
     for tx in stmt_txs:
         if tx.get("is_payment"):
             continue
@@ -345,13 +477,14 @@ def reconcile_transactions(
                     "discount_saved": 0.0,
                     "refund_amount": tx["amount"],
                     "net_amount": -tx["amount"],
+                    "is_emi": False,
+                    "eligible": True,
                     "status": "REFUNDED",
                     "billed": True,
                 }
             )
             continue
 
-        # Match to Gmail alert by card + date proximity (+/- 3 days)
         matched_alert = None
         for a in alerts:
             if a["message_id"] in used_alert_ids:
@@ -360,14 +493,25 @@ def reconcile_transactions(
                 continue
             a_dt = date.fromisoformat(a["date"])
             if abs((tx_dt - a_dt).days) <= 3:
-                if abs(a["amount"] - tx["amount"]) < 0.01 or a["amount"] > tx["amount"]:
+                if abs(a["amount"] - tx["amount"]) < 0.5 or a["amount"] > tx["amount"]:
                     matched_alert = a
                     used_alert_ids.add(a["message_id"])
                     break
 
         gross_amt = matched_alert["amount"] if matched_alert else tx["amount"]
         discount = max(0.0, round(gross_amt - tx["amount"], 2))
-        status = "DISCOUNTED" if discount > 0.5 else "SETTLED"
+        is_emi, is_excl = _is_emi_or_excluded(
+            tx["merchant"],
+            is_emi_flag=bool(tx.get("is_emi")) or bool(matched_alert and matched_alert.get("is_emi")),
+        )
+        eligible = not is_emi and not is_excl
+
+        if is_emi:
+            status = "EMI (EXCLUDED)"
+        elif discount > 0.5:
+            status = "DISCOUNTED"
+        else:
+            status = "SETTLED"
 
         reconciled.append(
             {
@@ -380,29 +524,37 @@ def reconcile_transactions(
                 "discount_saved": discount,
                 "refund_amount": 0.0,
                 "net_amount": tx["amount"],
+                "is_emi": is_emi,
+                "eligible": eligible,
                 "status": status,
                 "billed": True,
             }
         )
 
-    # 2. Collapse zero-net ₹2 auth reversals cleanly if desired, and append UNBILLED alerts
     for a in alerts:
         if a["message_id"] in used_alert_ids:
             continue
         if latest_stmt_end and a["date"] <= latest_stmt_end:
             continue
+        is_emi, is_excl = _is_emi_or_excluded(a["merchant"], is_emi_flag=bool(a.get("is_emi")))
+        eligible = not is_emi and not is_excl
+        status = "EMI (EXCLUDED)" if is_emi else "UNBILLED"
+        merchant_label = f"{a['merchant']} ({a['emi_note']})" if is_emi and a.get("emi_note") else a["merchant"]
+
         reconciled.append(
             {
                 "date": a["date"],
                 "card_ending": a["card_ending"],
                 "card_label": a["card_label"],
-                "merchant": a["merchant"],
+                "merchant": merchant_label,
                 "gross_amount": a["amount"],
                 "settled_amount": a["amount"],
                 "discount_saved": 0.0,
                 "refund_amount": 0.0,
                 "net_amount": a["amount"],
-                "status": "UNBILLED",
+                "is_emi": is_emi,
+                "eligible": eligible,
+                "status": status,
                 "billed": False,
             }
         )
@@ -420,9 +572,11 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
 
     reconciled = reconcile_transactions(statements_data, alerts)
     fy_start, fy_end, fy_label = _current_fy_bounds(today)
+    ann_start, ann_end, ann_label = _anniversary_bounds(today)
     q_start, q_end, q_label = _calendar_quarter_bounds(today)
 
     fy_txs = [t for t in reconciled if fy_start.isoformat() <= t["date"] <= fy_end.isoformat()]
+    ann_txs = [t for t in reconciled if ann_start.isoformat() <= t["date"] <= ann_end.isoformat()]
     q_txs = [t for t in reconciled if q_start.isoformat() <= t["date"] <= q_end.isoformat()]
 
     gross_fy = round(sum(t["gross_amount"] for t in fy_txs), 2)
@@ -430,6 +584,8 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
     refunds_fy = round(sum(t["refund_amount"] for t in fy_txs), 2)
     settled_fy = round(sum(t["settled_amount"] for t in fy_txs), 2)
     net_fy = round(settled_fy - refunds_fy, 2)
+    emi_fy = round(sum(t["net_amount"] for t in fy_txs if t["is_emi"]), 2)
+    eligible_fy = round(sum(t["net_amount"] for t in fy_txs if t["eligible"]), 2)
 
     unbilled_txs = [t for t in fy_txs if not t["billed"]]
     unbilled_total = round(sum(t["net_amount"] for t in unbilled_txs), 2)
@@ -437,9 +593,18 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
     amex_net = round(sum(t["net_amount"] for t in fy_txs if t["card_ending"] == "9006"), 2)
     mc_net = round(sum(t["net_amount"] for t in fy_txs if t["card_ending"] == "9009"), 2)
 
-    q_spend = round(max(0.0, sum(t["net_amount"] for t in q_txs)), 2)
+    # Quarterly & Anniversary eligible spend exclude EMI and excluded MCCs
+    q_eligible_spend = round(max(0.0, sum(t["net_amount"] for t in q_txs if t["eligible"])), 2)
+    ann_eligible_spend = round(max(0.0, sum(t["net_amount"] for t in ann_txs if t["eligible"])), 2)
 
-    # Monthly history breakdown
+    # Golf privilege based on previous calendar month eligible spend
+    prev_month_end = date(today.year, today.month, 1) - timedelta(days=1)
+    prev_ym = prev_month_end.strftime("%Y-%m")
+    prev_month_eligible = round(
+        max(0.0, sum(t["net_amount"] for t in reconciled if t["date"].startswith(prev_ym) and t["eligible"])), 2
+    )
+    golf_rounds = min(GOLF_MAX_ROUNDS, int(prev_month_eligible // GOLF_SPEND_PER_ROUND))
+
     monthly_map: Dict[str, Dict[str, Any]] = {}
     for t in fy_txs:
         ym = t["date"][:7]
@@ -452,7 +617,9 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
                 "gross": 0.0,
                 "discounts": 0.0,
                 "refunds": 0.0,
+                "emi_excluded": 0.0,
                 "net_spend": 0.0,
+                "eligible_spend": 0.0,
                 "amex_spend": 0.0,
                 "mc_spend": 0.0,
                 "tx_count": 0,
@@ -462,7 +629,11 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
         bucket["gross"] = round(bucket["gross"] + t["gross_amount"], 2)
         bucket["discounts"] = round(bucket["discounts"] + t["discount_saved"], 2)
         bucket["refunds"] = round(bucket["refunds"] + t["refund_amount"], 2)
+        if t["is_emi"]:
+            bucket["emi_excluded"] = round(bucket["emi_excluded"] + t["net_amount"], 2)
         bucket["net_spend"] = round(bucket["net_spend"] + t["net_amount"], 2)
+        if t["eligible"]:
+            bucket["eligible_spend"] = round(bucket["eligible_spend"] + t["net_amount"], 2)
         if t["card_ending"] == "9006":
             bucket["amex_spend"] = round(bucket["amex_spend"] + t["net_amount"], 2)
         else:
@@ -477,11 +648,11 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
     available_credit = round(max(0.0, credit_limit - unbilled_total), 2)
     utilization_pct = round((unbilled_total / credit_limit * 100), 1) if credit_limit > 0 else 0.0
 
-    # Estimated base reward points (2 RP/₹100 MC, 4 RP/₹100 Amex roughly)
-    discount_rate_pct = round((discounts_fy / gross_fy * 100), 2) if gross_fy > 0 else 0.0
+    milestone_ladder = compute_milestone_ladder(ann_eligible_spend)
 
     return {
         "fy_label": fy_label,
+        "anniversary_label": ann_label,
         "q_label": q_label,
         "q_days_left": max(0, (q_end - today).days),
         "sync_metadata": sync_meta,
@@ -491,10 +662,11 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
             "utilization_pct": utilization_pct,
             "gross_fy": gross_fy,
             "discounts_fy": discounts_fy,
-            "discount_rate_pct": discount_rate_pct,
             "refunds_fy": refunds_fy,
             "settled_fy": settled_fy,
             "net_fy": net_fy,
+            "emi_fy": emi_fy,
+            "eligible_fy": eligible_fy,
             "unbilled_total": unbilled_total,
             "amex_net": amex_net,
             "mc_net": mc_net,
@@ -503,32 +675,32 @@ def compute_all_dashboard_data(card_dir: Path = CARD_DIR, ref_date: Optional[dat
         },
         "gates": {
             "bms": {
-                "spend": q_spend,
+                "spend": q_eligible_spend,
                 "target": BMS_QUARTERLY_TARGET,
-                "pct": round(min(100.0, q_spend / BMS_QUARTERLY_TARGET * 100), 1),
-                "remaining": round(max(0.0, BMS_QUARTERLY_TARGET - q_spend), 2),
-                "met": q_spend >= BMS_QUARTERLY_TARGET,
+                "pct": round(min(100.0, q_eligible_spend / BMS_QUARTERLY_TARGET * 100), 1),
+                "remaining": round(max(0.0, BMS_QUARTERLY_TARGET - q_eligible_spend), 2),
+                "met": q_eligible_spend >= BMS_QUARTERLY_TARGET,
             },
             "lounge": {
-                "spend": q_spend,
+                "spend": q_eligible_spend,
                 "target": LOUNGE_QUARTERLY_TARGET,
-                "pct": round(min(100.0, q_spend / LOUNGE_QUARTERLY_TARGET * 100), 1),
-                "remaining": round(max(0.0, LOUNGE_QUARTERLY_TARGET - q_spend), 2),
-                "met": q_spend >= LOUNGE_QUARTERLY_TARGET,
+                "pct": round(min(100.0, q_eligible_spend / LOUNGE_QUARTERLY_TARGET * 100), 1),
+                "remaining": round(max(0.0, LOUNGE_QUARTERLY_TARGET - q_eligible_spend), 2),
+                "met": q_eligible_spend >= LOUNGE_QUARTERLY_TARGET,
             },
-            "milestone": {
-                "spend": net_fy,
-                "target": ANNUAL_MILESTONE_TARGET,
-                "pct": round(min(100.0, net_fy / ANNUAL_MILESTONE_TARGET * 100), 1),
-                "remaining": round(max(0.0, ANNUAL_MILESTONE_TARGET - net_fy), 2),
-                "met": net_fy >= ANNUAL_MILESTONE_TARGET,
+            "golf": {
+                "prev_month": prev_month_end.strftime("%b %Y"),
+                "prev_month_spend": prev_month_eligible,
+                "rounds_unlocked": golf_rounds,
+                "max_rounds": GOLF_MAX_ROUNDS,
             },
+            "milestone": milestone_ladder,
             "waiver": {
-                "spend": net_fy,
+                "spend": ann_eligible_spend,
                 "target": ANNUAL_WAIVER_TARGET,
-                "pct": round(min(100.0, net_fy / ANNUAL_WAIVER_TARGET * 100), 1),
-                "remaining": round(max(0.0, ANNUAL_WAIVER_TARGET - net_fy), 2),
-                "met": net_fy >= ANNUAL_WAIVER_TARGET,
+                "pct": round(min(100.0, ann_eligible_spend / ANNUAL_WAIVER_TARGET * 100), 1),
+                "remaining": round(max(0.0, ANNUAL_WAIVER_TARGET - ann_eligible_spend), 2),
+                "met": ann_eligible_spend >= ANNUAL_WAIVER_TARGET,
             },
         },
         "monthly_history": monthly_history,

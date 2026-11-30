@@ -4,6 +4,8 @@
     "card_ending": "9009",
     "card_label": "MC \u2022\u20229009",
     "date": "2026-11-29",
+    "emi_note": "3m No-Cost EMI",
+    "is_emi": true,
     "merchant": "AMAZON PAY INDIA PRIVA",
     "message_id": "1a22872532416f54"
   },
@@ -12,6 +14,8 @@
     "card_ending": "9006",
     "card_label": "AMEX \u2022\u20229006",
     "date": "2026-11-27",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "RELIANCE DIGITAL T9OE",
     "message_id": "1a21d387d171d17a"
   },
@@ -20,6 +24,8 @@
     "card_ending": "9006",
     "card_label": "AMEX \u2022\u20229006",
     "date": "2026-10-12",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "RELIANCE DIGITAL 6368",
     "message_id": "1a130c01b7940ad6"
   },
@@ -28,6 +34,8 @@
     "card_ending": "9006",
     "card_label": "AMEX \u2022\u20229006",
     "date": "2026-10-10",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "RAZORPAY RETAIL GROCERIES",
     "message_id": "1a126420b4590719"
   },
@@ -36,6 +44,8 @@
     "card_ending": "9009",
     "card_label": "MC \u2022\u20229009",
     "date": "2026-10-08",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "PYU*Flipkart",
     "message_id": "1a117ccecbe6e9d4"
   },
@@ -44,6 +54,8 @@
     "card_ending": "9009",
     "card_label": "MC \u2022\u20229009",
     "date": "2026-06-06",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "PAX INNOVATION ICT SER",
     "message_id": "19e9943c686d905e"
   },
@@ -52,6 +64,8 @@
     "card_ending": "9006",
     "card_label": "AMEX \u2022\u20229006",
     "date": "2026-06-06",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "PAYU LODGING PG",
     "message_id": "19e9941e4661d0d8"
   },
@@ -60,6 +74,8 @@
     "card_ending": "9006",
     "card_label": "AMEX \u2022\u20229006",
     "date": "2026-05-16",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "IBIBO GROUP PVT LTD PG 1",
     "message_id": "19e31fb11e6a983b"
   },
@@ -68,6 +84,8 @@
     "card_ending": "9009",
     "card_label": "MC \u2022\u20229009",
     "date": "2026-04-12",
+    "emi_note": "",
+    "is_emi": false,
     "merchant": "FLIPKART INTERNET PVT",
     "message_id": "19d818d637308883"
   }
