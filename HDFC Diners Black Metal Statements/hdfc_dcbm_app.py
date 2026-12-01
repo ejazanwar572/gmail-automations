@@ -391,6 +391,93 @@ st.html(
         color: #64748b;
     }}
 
+    /* Option A: Spend Telemetry Strip */
+    .metal-telemetry-strip {{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        background: #0f1523;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }}
+    .metal-tele-cell {{
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-right: 10px;
+        border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }}
+    .metal-tele-cell:last-child {{
+        border-right: none;
+        padding-right: 0;
+    }}
+    .metal-tele-lbl {{
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+    }}
+    .metal-tele-val {{
+        font-size: 17px;
+        font-weight: 800;
+        color: #f8fafc;
+    }}
+    .metal-tele-val.gold {{ color: #e6b34b; }}
+    .metal-tele-val.emerald {{ color: #34d399; }}
+    .metal-tele-sub {{
+        font-size: 10.5px;
+        color: #94a3b8;
+    }}
+
+    /* Option C: Spend Analytics Grid */
+    .metal-analytics-grid {{
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 14px;
+        margin-bottom: 16px;
+    }}
+    .metal-analytics-box {{
+        background: #0f1523;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+    }}
+    .metal-bar-row {{
+        display: grid;
+        grid-template-columns: 64px 1fr 72px;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }}
+    .metal-bar-row:last-child {{ margin-bottom: 0; }}
+    .metal-bar-track {{
+        height: 10px;
+        background: #1e293b;
+        border-radius: 99px;
+        overflow: hidden;
+        display: flex;
+    }}
+    .metal-bar-fill-sb {{ background: #e6b34b; height: 100%; }}
+    .metal-bar-fill-base {{ background: #3b82f6; height: 100%; opacity: 0.78; }}
+    .metal-merch-row {{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        font-size: 12px;
+    }}
+    .metal-merch-row:last-child {{ border-bottom: none; }}
+
     /* Badges & Pills */
     .pill {{
         display: inline-flex;
@@ -685,8 +772,16 @@ st.html(
             border-radius: 14px !important;
             margin-bottom: 16px !important;
         }}
-        .metal-bento, .metal-milestones {{
+        .metal-bento, .metal-milestones, .metal-analytics-grid {{
             grid-template-columns: 1fr !important;
+        }}
+        .metal-telemetry-strip {{
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 12px !important;
+        }}
+        .metal-tele-cell {{
+            border-right: none !important;
+            padding-right: 0 !important;
         }}
         .metal-box, .metal-ms-card, .metal-card {{
             min-height: 0 !important;
@@ -990,7 +1085,7 @@ with st.container(key="metal_wrap"):
         """
     )
 
-    # ─── SECTION 2: MILESTONES ROW ─────────────────────────────────────────────
+    # ─── SECTION 2: SPEND TELEMETRY STRIP + MILESTONES ROW ───────────────────
     welcome = data["milestones"]["welcome"]
     q4 = data["milestones"]["quarterly"]
     annual = data["milestones"].get("annual_waiver", data["milestones"].get("annual", {}))
@@ -1012,6 +1107,61 @@ with st.container(key="metal_wrap"):
     ann_spent_val = int(round(annual.get("spend", 0)))
     ann_target_val = int(round(annual.get("target", 800000)))
     ann_pct = int(round(ann_spent_val / ann_target_val * 100)) if ann_target_val > 0 else 100
+
+    # Option A: Spend Telemetry Strip calculations
+    bc_info = data.get("billing_cycle", {})
+    bc_spend = int(round(bc_info.get("spend", 0.0)))
+    bc_tx_count = int(bc_info.get("transaction_count", 0))
+    try:
+        bc_start_fmt = datetime.date.fromisoformat(bc_info["start"]).strftime("%d %b")
+        bc_end_fmt = datetime.date.fromisoformat(bc_info["end"]).strftime("%d %b")
+        bc_range_str = f"{bc_start_fmt}–{bc_end_fmt}"
+    except Exception:
+        bc_range_str = "Current Cycle"
+
+    history_list = data.get("monthly_history", [])
+    cur_month_entry = history_list[0] if history_list else {}
+    mtd_spend = int(round(cur_month_entry.get("total_spend", 0.0)))
+    mtd_tx_count = int(cur_month_entry.get("total_tx_count", 0))
+    mtd_sb_spend = sum(t["amount"] for t in cur_month_entry.get("transactions", []) if t.get("is_smartbuy"))
+    mtd_sb_pct = int(round(mtd_sb_spend / mtd_spend * 100)) if mtd_spend > 0 else 0
+    mtd_month_short = today_ist.strftime("%b")
+
+    def _fmt_lakhs(val: float) -> str:
+        if val >= 100000:
+            return f"₹{val / 100000:.2f}L"
+        return f"₹{int(round(val)):,}"
+
+    total_tx_count = len(data.get("transactions", []))
+    avg_ticket = (total_spend_all / total_tx_count) if total_tx_count > 0 else 0.0
+    avg_ticket_str = f"₹{avg_ticket / 1000:.1f}k" if avg_ticket >= 1000 else f"₹{int(round(avg_ticket)):,}"
+
+    st.html(
+        f"""
+        <div class="metal-telemetry-strip">
+            <div class="metal-tele-cell">
+                <span class="metal-tele-lbl">Billing Cycle</span>
+                <span class="metal-tele-val tabular-num gold">₹{bc_spend:,}</span>
+                <span class="metal-tele-sub">{bc_range_str} • {bc_tx_count} txs</span>
+            </div>
+            <div class="metal-tele-cell">
+                <span class="metal-tele-lbl">{mtd_month_short} MTD Spend</span>
+                <span class="metal-tele-val tabular-num">₹{mtd_spend:,}</span>
+                <span class="metal-tele-sub">{mtd_tx_count} tx{"s" if mtd_tx_count != 1 else ""} • {mtd_sb_pct}% SmartBuy</span>
+            </div>
+            <div class="metal-tele-cell">
+                <span class="metal-tele-lbl">{q_prefix} Spend ({q_months})</span>
+                <span class="metal-tele-val tabular-num emerald">{_fmt_lakhs(q4_spent_val)}</span>
+                <span class="metal-tele-sub">{q4_pct}% of ₹{int(round(q4_target_val / 100000))}L bonus</span>
+            </div>
+            <div class="metal-tele-cell">
+                <span class="metal-tele-lbl">Annual Tracked</span>
+                <span class="metal-tele-val tabular-num">{_fmt_lakhs(total_spend_all)}</span>
+                <span class="metal-tele-sub">{total_tx_count} txs • {avg_ticket_str} avg</span>
+            </div>
+        </div>
+        """
+    )
 
     st.html(
         f"""
@@ -1038,9 +1188,10 @@ with st.container(key="metal_wrap"):
         """
     )
 
-# ─── SECTION 3: INTERACTIVE TABS (HISTORY, LEDGER & REDEMPTIONS) ──────────────
-tab_history, tab_ledger, tab_redemptions = st.tabs([
+# ─── SECTION 3: INTERACTIVE TABS (HISTORY, SPEND, LEDGER & REDEMPTIONS) ─────
+tab_history, tab_spend, tab_ledger, tab_redemptions = st.tabs([
     "Monthly history & caps",
+    "Spend analytics",
     "Live transactions",
     "Points redemptions",
 ])
@@ -1114,6 +1265,104 @@ with tab_history:
                     "Total RP": st.column_config.NumberColumn("Total RP", format="%d RP"),
                 },
             )
+
+with tab_spend:
+    st.markdown("##### Spend Velocity & Top Merchants")
+    recent_months = history[:6]
+    max_month_spend = max((h["total_spend"] for h in recent_months), default=1.0) or 1.0
+
+    bar_rows_html = []
+    for h in recent_months:
+        sb_amt = sum(t["amount"] for t in h.get("transactions", []) if t.get("is_smartbuy"))
+        base_amt = max(0.0, h["total_spend"] - sb_amt)
+        sb_w = round((sb_amt / max_month_spend) * 100, 1)
+        base_w = round((base_amt / max_month_spend) * 100, 1)
+        short_lbl = f"{h['month_name'][:3]} '{str(h['year'])[-2:]}"
+        amt_lbl = f"₹{h['total_spend'] / 100000:.2f}L" if h["total_spend"] >= 100000 else f"₹{h['total_spend'] / 1000:.1f}k"
+        bar_rows_html.append(
+            f'<div class="metal-bar-row">'
+            f'<span style="color:#94a3b8;font-weight:600;">{short_lbl}</span>'
+            f'<div class="metal-bar-track">'
+            f'<div class="metal-bar-fill-sb" style="width:{sb_w}%;"></div>'
+            f'<div class="metal-bar-fill-base" style="width:{base_w}%;"></div>'
+            f'</div>'
+            f'<span class="tabular-num" style="text-align:right;font-weight:700;color:#f8fafc;">{amt_lbl}</span>'
+            f'</div>'
+        )
+
+    # Top Merchants aggregation
+    merchant_totals: dict[str, dict[str, object]] = {}
+    category_totals: dict[str, dict[str, object]] = {}
+    for t in data.get("transactions", []):
+        m_name = t["merchant"]
+        if m_name not in merchant_totals:
+            merchant_totals[m_name] = {"amount": 0.0, "count": 0, "is_smartbuy": False}
+        merchant_totals[m_name]["amount"] = float(merchant_totals[m_name]["amount"]) + t["amount"]
+        merchant_totals[m_name]["count"] = int(merchant_totals[m_name]["count"]) + 1
+        if t.get("is_smartbuy"):
+            merchant_totals[m_name]["is_smartbuy"] = True
+
+        c_name = f"{t['icon']} {t['category']}"
+        if c_name not in category_totals:
+            category_totals[c_name] = {"amount": 0.0, "count": 0}
+        category_totals[c_name]["amount"] = float(category_totals[c_name]["amount"]) + t["amount"]
+        category_totals[c_name]["count"] = int(category_totals[c_name]["count"]) + 1
+
+    top_merchants = sorted(merchant_totals.items(), key=lambda x: float(x[1]["amount"]), reverse=True)[:5]
+    merch_rows_html = []
+    for m_name, m_info in top_merchants:
+        m_color = "#e6b34b" if m_info["is_smartbuy"] else "#f8fafc"
+        merch_rows_html.append(
+            f'<div class="metal-merch-row">'
+            f'<div><span style="color:#e2e8f0;font-weight:600;">{m_name}</span> '
+            f'<span style="color:#64748b;font-size:10.5px;">({m_info["count"]}x)</span></div>'
+            f'<span class="tabular-num" style="font-weight:700;color:{m_color};">₹{float(m_info["amount"]):,.0f}</span>'
+            f'</div>'
+        )
+
+    st.html(
+        f"""
+        <div class="metal-analytics-grid">
+            <div class="metal-analytics-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="metal-label-sm">Monthly Spend Trend (Last 6 Months)</div>
+                    <div style="font-size:10.5px;color:#94a3b8;">
+                        <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#e6b34b;margin-right:4px;"></span>SmartBuy
+                        <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3b82f6;margin-left:10px;margin-right:4px;"></span>Base
+                    </div>
+                </div>
+                <div>{"".join(bar_rows_html)}</div>
+            </div>
+            <div class="metal-analytics-box">
+                <div class="metal-label-sm">Top Merchants (Tracked)</div>
+                <div>{"".join(merch_rows_html)}</div>
+            </div>
+        </div>
+        """
+    )
+
+    if category_totals:
+        st.markdown("##### Spend Breakdown by Category")
+        cat_rows = [
+            {
+                "Category": c_name,
+                "Transactions": int(c_info["count"]),
+                "Total Spend": float(c_info["amount"]),
+                "Share": round((float(c_info["amount"]) / total_spend_all) * 100, 1) if total_spend_all > 0 else 0.0,
+                "Avg Ticket": float(c_info["amount"]) / int(c_info["count"]) if int(c_info["count"]) > 0 else 0.0,
+            }
+            for c_name, c_info in sorted(category_totals.items(), key=lambda x: float(x[1]["amount"]), reverse=True)
+        ]
+        st.dataframe(
+            pd.DataFrame(cat_rows),
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "Total Spend": st.column_config.NumberColumn("Total Spend", format="₹%,.0f"),
+                "Share": st.column_config.ProgressColumn("Spend Share", min_value=0, max_value=100, format="%.1f%%"),
+                "Avg Ticket": st.column_config.NumberColumn("Avg Ticket", format="₹%,.0f"),
+            },
+        )
 
 with tab_ledger:
     # Build dynamic filter choices
