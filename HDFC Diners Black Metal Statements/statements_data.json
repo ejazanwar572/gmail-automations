@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:02:38.229777",
+  "generated_at": "2026-12-02T01:07:41.073862",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
@@ -2662,6 +2662,15 @@
       "date": "2026-12-01",
       "merchant": "CT FLIGHT VIA SMARTBUY",
       "amount": 43726.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
+    },
+    {
+      "date": "2026-12-02",
+      "merchant": "YATRA FLIGHT VIA SMART",
+      "amount": 31634.0,
       "type": "debit",
       "source": "gmail-api-unbilled",
       "card_ending": "2360",
