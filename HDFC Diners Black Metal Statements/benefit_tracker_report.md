@@ -21,8 +21,8 @@
 - Status: Met
 
 ## 5. Points Summary
-- Total estimated points: 95,355
-- Net available points: 17,025
+- Total estimated points: 98,175
+- Net available points: 19,845
 - HDFC posted liquid points: 0
-- Unbilled cycle accrual: 16,935
+- Unbilled cycle accrual: 19,755
 - Redemptions count: 5

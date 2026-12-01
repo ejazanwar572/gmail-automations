@@ -42,7 +42,7 @@ def format_compact_rp(val: float | int, show_sign: bool = False) -> str:
 
 # Regular expressions for auto-classifying merchants
 SMARTBUY_FLIGHT_PATTERN = re.compile(
-    r"(?:via\s+smartbu|via\s+smart|smartbuy).*?(?:flight|emt|easemytrip|yatra|goibibo|cleartrip)|(?:emt|yatra|goibibo|cleartrip).*?(?:flight).*?(?:via\s+smartbu|via\s+smart|smartbuy)",
+    r"(?:via\s+smartbu|via\s+smart|smartbuy).*?(?:flight|emt|easemytrip|yatra|goibibo|cleartrip|\bct\b)|(?:flight).*?(?:via\s+smar|via\s+smartbu|via\s+smart|smartbuy)",
     re.IGNORECASE,
 )
 SMARTBUY_HOTEL_PATTERN = re.compile(
@@ -140,7 +140,7 @@ def classify_merchant(merchant: str, message_id: str = "", custom_classification
                 )
 
     m = merchant.strip()
-    if SMARTBUY_FLIGHT_PATTERN.search(m) or "EMT FLIGHT" in m.upper() or "YATRA FLIGHT" in m.upper() or "GOIBIBO FLIGHT" in m.upper():
+    if SMARTBUY_FLIGHT_PATTERN.search(m) or "EMT FLIGHT" in m.upper() or "YATRA FLIGHT" in m.upper() or "GOIBIBO FLIGHT" in m.upper() or "CT FLIGHT" in m.upper():
         return CATEGORIES["smartbuy_flight"]
     if SMARTBUY_HOTEL_PATTERN.search(m):
         return CATEGORIES["smartbuy_hotel"]

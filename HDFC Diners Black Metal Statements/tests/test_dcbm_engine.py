@@ -16,6 +16,7 @@ class DcbmEngineTests(unittest.TestCase):
         self.assertEqual("SmartBuy Flights", dcbm_engine.classify_merchant("EMT FLIGHT VIA SMARTBU").name)
         self.assertEqual("SmartBuy Flights", dcbm_engine.classify_merchant("YATRA FLIGHT VIA SMART").name)
         self.assertEqual("SmartBuy Flights", dcbm_engine.classify_merchant("GOIBIBO FLIGHT VIA SMA").name)
+        self.assertEqual("SmartBuy Flights", dcbm_engine.classify_merchant("CT FLIGHT VIA SMARTBUY").name)
         self.assertEqual("SmartBuy Hotels", dcbm_engine.classify_merchant("TAJ HOTEL VIA SMARTBUY").name)
         self.assertEqual("SmartBuy Instant Vouchers", dcbm_engine.classify_merchant("GYFTR VOUCHER PURCHASE").name)
         self.assertEqual("Jewellery", dcbm_engine.classify_merchant("SRI GANESH DIAMONDS AN").name)
