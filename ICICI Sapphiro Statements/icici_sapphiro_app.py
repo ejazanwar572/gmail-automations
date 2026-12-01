@@ -1,4 +1,5 @@
 import datetime
+import importlib
 from pathlib import Path
 import sys
 
@@ -291,11 +292,12 @@ st.html(
 
 
 @st.cache_data(ttl=120, show_spinner=False)
-def load_data():
+def load_icici_data(cache_bust_key: str = "v2_anniversary_milestones"):
+    importlib.reload(icici_engine)
     return icici_engine.compute_all_dashboard_data(CARD_DIR)
 
 
-data = load_data()
+data = load_icici_data()
 port = data["portfolio"]
 gates = data["gates"]
 ms = gates["milestone"]
