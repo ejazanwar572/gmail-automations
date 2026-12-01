@@ -777,6 +777,24 @@
       "message_id": "1a2215361905505d",
       "source": "gmail-api",
       "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 157.0,
+      "date": "2026-12-01",
+      "email_date": "2026-12-01T13:50:43+00:00",
+      "merchant": "M S ABHAY SAI HOSPITAL",
+      "message_id": "1a231df44aeba7b7",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 600.0,
+      "date": "2026-12-01",
+      "email_date": "2026-12-01T13:51:28+00:00",
+      "merchant": "M S ABHAY SAI HOSPITAL",
+      "message_id": "1a231dff589a1065",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
     }
   ]
 }
