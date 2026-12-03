@@ -7,7 +7,7 @@
     "period_end": "2027-06-24",
     "progress": 100.0,
     "remaining": 0.0,
-    "spend": 1262516.2,
+    "spend": 1117683.61,
     "target": 800000.0
   },
   "caps": {
@@ -75,14 +75,14 @@
   },
   "cycle": {
     "accelerated_points": 10000,
-    "base_points": 9365,
+    "base_points": 5300,
     "end": "2026-12-13",
     "spend": 281731.3,
     "start": "2026-11-14",
-    "total_cycle_points": 19365,
+    "total_cycle_points": 15300,
     "transaction_count": 10
   },
-  "generated_at": "2026-12-03T16:55:36.105065+05:30",
+  "generated_at": "2026-12-03T17:56:58.297325+05:30",
   "quarterly_bonus": {
     "bonus_points": 10000,
     "daily_runrate_needed": 0.0,
@@ -91,24 +91,24 @@
     "met": true,
     "progress": 100.0,
     "remaining": 0.0,
-    "spend": 851905.7,
+    "spend": 718097.7,
     "target": 400000.0
   },
   "rewards": {
     "confirmed_closing": 55202,
     "confirmed_statement": 78420,
     "mode": "Confirmed Statement Baseline + Live Gmail Tracking",
-    "net_available": 23395,
+    "net_available": 19330,
     "next_statement_date": "13 Dec 2026",
     "post_statement_accelerated": 13940,
-    "post_statement_base": 9365,
+    "post_statement_base": 5300,
     "post_statement_redeemed": 55202,
     "posted_liquid_points": 0,
-    "total_estimated": 101725,
+    "total_estimated": 97660,
     "total_redeemed": 78330,
-    "unbilled_accrual_points": 23305
+    "unbilled_accrual_points": 19240
   },
-  "run_id": "ee02c8f1-b6f5-4643-a00b-1a2430a10ffb",
+  "run_id": "fa8ab5e6-4ebf-4fff-a03a-b392eebf63db",
   "schema_version": 1,
   "welcome": {
     "days_left": 0,
@@ -121,7 +121,7 @@
     "met": true,
     "progress": 100.0,
     "remaining": 0.0,
-    "spend": 396395.5,
+    "spend": 385370.91,
     "target": 150000.0
   }
 }

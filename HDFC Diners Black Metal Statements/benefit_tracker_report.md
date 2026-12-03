@@ -7,22 +7,22 @@
 - Data freshness: 73 alerts; cached total INR 1,262,516.20.
 
 ## 2. Fee and Waiver Tracker
-- Progress: INR 1,262,516.20 of INR 800,000.00 (100.0%)
+- Progress: INR 1,117,683.61 of INR 800,000.00 (100.0%)
 - Days left: 203
 - Status: Met
 
 ## 3. Welcome Benefit Tracker
-- Progress: INR 396,395.50 of INR 150,000.00 (100.0%)
+- Progress: INR 385,370.91 of INR 150,000.00 (100.0%)
 - Status: Met
 
 ## 4. Quarterly Bonus Tracker
-- Progress: INR 851,905.70 of INR 400,000.00 (100.0%)
+- Progress: INR 718,097.70 of INR 400,000.00 (100.0%)
 - Remaining: INR 0.00
 - Status: Met
 
 ## 5. Points Summary
-- Total estimated points: 101,725
-- Net available points: 23,395
+- Total estimated points: 97,660
+- Net available points: 19,330
 - HDFC posted liquid points: 0
-- Unbilled cycle accrual: 23,305
+- Unbilled cycle accrual: 19,240
 - Redemptions count: 5
