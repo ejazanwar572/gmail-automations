@@ -1,7 +1,7 @@
 {
   "alert_count": 73,
   "annual_fee": {
-    "days_left": 204,
+    "days_left": 203,
     "fee_amount": 10000.0,
     "met": true,
     "period_end": "2027-06-24",
@@ -13,7 +13,7 @@
   "caps": {
     "billing_cycle": {
       "daily_cap": 2500,
-      "days_remaining": 11,
+      "days_remaining": 10,
       "earned": 10000,
       "end_date": "2026-12-13",
       "flight_spend_capacity": 0,
@@ -27,12 +27,12 @@
       "start_date": "2026-11-14",
       "status_color": "red",
       "status_label": "CAP EXHAUSTED",
-      "today_earned": 2500,
-      "today_remaining": 0
+      "today_earned": 0,
+      "today_remaining": 2500
     },
     "calendar_month": {
       "daily_cap": 2500,
-      "days_remaining": 29,
+      "days_remaining": 28,
       "earned": 5000,
       "end_date": "2026-12-31",
       "flight_spend_capacity": 37500,
@@ -46,8 +46,8 @@
       "start_date": "2026-12-01",
       "status_color": "green",
       "status_label": "ACTIVE HEADROOM",
-      "today_earned": 2500,
-      "today_remaining": 0
+      "today_earned": 0,
+      "today_remaining": 2500
     },
     "previous_month": {
       "daily_cap": 2500,
@@ -82,11 +82,11 @@
     "total_cycle_points": 19365,
     "transaction_count": 10
   },
-  "generated_at": "2026-12-02T01:07:41.078190+05:30",
+  "generated_at": "2026-12-03T12:50:01.182235+05:30",
   "quarterly_bonus": {
     "bonus_points": 10000,
     "daily_runrate_needed": 0.0,
-    "days_left": 29,
+    "days_left": 28,
     "label": "Q4 2026",
     "met": true,
     "progress": 100.0,
@@ -108,7 +108,7 @@
     "total_redeemed": 78330,
     "unbilled_accrual_points": 23305
   },
-  "run_id": "e08cd088-d239-4569-ac08-a01b90d16084",
+  "run_id": "3c129714-401d-4e19-8bfb-ec6ef603aa98",
   "schema_version": 1,
   "welcome": {
     "days_left": 0,
