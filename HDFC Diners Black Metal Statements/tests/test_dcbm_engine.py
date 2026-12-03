@@ -127,11 +127,11 @@ class DcbmEngineTests(unittest.TestCase):
         history = data["monthly_history"]
         self.assertGreaterEqual(len(history), 3)
 
-        # August 2026 verification
+        # August 2026 verification (excludes 365 RP from Aug 7 MER EMI Amazon txn)
         aug = next(h for h in history if h["year"] == 2026 and h["month"] == 8)
-        self.assertEqual(3060, aug["base_points"])
+        self.assertEqual(2695, aug["base_points"])
         self.assertEqual(3740, aug["accelerated_points"])
-        self.assertEqual(6800, aug["total_points"])
+        self.assertEqual(6435, aug["total_points"])
         self.assertEqual(37.4, aug["accelerated_percent_used"])
         self.assertEqual(6260, aug["accelerated_remaining"])
         self.assertEqual(92206.59, aug["total_spend"])
@@ -165,6 +165,23 @@ class DcbmEngineTests(unittest.TestCase):
         self.assertEqual("90.62k RP", dcbm_engine.format_compact_rp(90625))
         self.assertEqual("500 RP", dcbm_engine.format_compact_rp(500))
         self.assertEqual("2.5k RP", dcbm_engine.format_compact_rp(2500))
+
+    def test_emi_excluded_transactions_zero_points_and_milestones(self):
+        cat = dcbm_engine.classify_merchant(
+            "RELIANCE DIGITAL",
+            message_id="1a21d365245118e8",
+            emi_excluded_ids={"1a21d365245118e8"},
+        )
+        self.assertEqual("EMI Excluded", cat.name)
+        blocks, base_rp, acc_rp = dcbm_engine.calculate_points_for_amount(121990.0, cat)
+        self.assertEqual((0, 0, 0), (blocks, base_rp, acc_rp))
+
+        data = dcbm_engine.compute_all_dashboard_data(CARD_DIR, as_of=date(2026, 12, 3))
+        rel = next((t for t in data["transactions"] if t["message_id"] == "1a21d365245118e8"), None)
+        self.assertIsNotNone(rel)
+        self.assertTrue(rel["is_emi_excluded"])
+        self.assertEqual(0, rel["base_points"])
+        self.assertEqual(0, rel["raw_accelerated_points"])
 
 
 if __name__ == "__main__":

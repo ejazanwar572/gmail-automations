@@ -1,0 +1,26 @@
+[
+  {
+    "message_id": "19fda82f94a73bb5",
+    "date": "2026-08-07",
+    "amount": 11024.59,
+    "merchant": "AMAZON",
+    "loan_id": "00000144083502",
+    "reason": "Merchant EMI (MER EMI) confirmed in HDFC statements"
+  },
+  {
+    "message_id": "1a0fc08c3d8f175c",
+    "date": "2026-10-02",
+    "amount": 11818.0,
+    "merchant": "AMAZON",
+    "loan_id": "00000000001461",
+    "reason": "Merchant EMI (MER EMI) confirmed in HDFC statements"
+  },
+  {
+    "message_id": "1a21d365245118e8",
+    "date": "2026-11-27",
+    "amount": 121990.0,
+    "merchant": "RELIANCE DIGITAL",
+    "loan_id": "0000000000149014834",
+    "reason": "SmartEMI loan approved (TermLoans.CreditCard@hdfcbank.bank.in on 2026-12-03)"
+  }
+]

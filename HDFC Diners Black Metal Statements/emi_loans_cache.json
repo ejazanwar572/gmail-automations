@@ -1,0 +1,23 @@
+[
+  {
+    "email_date": "2026-08-11T04:11:15-07:00",
+    "loan_id": "0000000000144083502",
+    "message_id": "19ff084fc8380fa0",
+    "source": "gmail-smartemi",
+    "subject": "EASYEMI AMORTIZATION SCHEDULE 360886XXXX2360 0000000000144083502"
+  },
+  {
+    "email_date": "2026-10-05T03:49:44-07:00",
+    "loan_id": "0000000000146159388",
+    "message_id": "1a10baf0f7707267",
+    "source": "gmail-smartemi",
+    "subject": "EASYEMI AMORTIZATION SCHEDULE 360886XXXX2360 0000000000146159388"
+  },
+  {
+    "email_date": "2026-12-03T03:03:00-08:00",
+    "loan_id": "0000000000149014834",
+    "message_id": "1a23b926881deacd",
+    "source": "gmail-smartemi",
+    "subject": "SMARTEMI LOAN AMORTIZATION SCHEDULE 360886XXXX2360 0000000000149014834"
+  }
+]

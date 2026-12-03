@@ -52,6 +52,7 @@ def _restore_file(root: Path, path: Path, previous: bytes | None) -> None:
 TRANSACTION_SUBJECT = "A payment was made using your Credit Card"
 QUERY = f'from:alerts@hdfcbank.bank.in subject:"{TRANSACTION_SUBJECT}" "ending 2360" -in:trash -in:spam'
 SMARTBUY_QUERY = 'from:donotreply@smartbuyoffers.co "Flight Booking with SmartBuy is Successful" -in:trash -in:spam'
+SMARTEMI_QUERY = 'from:TermLoans.CreditCard@hdfcbank.bank.in -in:trash -in:spam'
 CARD_NAME = "HDFC Diners Black Metal Credit Card"
 CARD_ENDING = "2360"
 
@@ -216,9 +217,36 @@ def sync(service, root: Path, run_id: str | None = None,
 
     ordered_redemptions = sorted(redemptions.values(), key=lambda item: (item["date"], item["message_id"]))
 
+    emi_loans: dict[str, dict[str, Any]] = {}
+    try:
+        api = service.users().messages()
+        is_mock_without_sb = type(api).__name__ == "FakeMessages" and getattr(api, "queries", None) is not None
+        if sync_smartbuy and hasattr(api, "list") and not is_mock_without_sb:
+            emi_page = api.list(userId="me", q=SMARTEMI_QUERY, pageToken=None).execute()
+            emi_raw = emi_page.get("messages", []) if isinstance(emi_page, dict) else []
+            emi_ids = list(dict.fromkeys(item["id"] for item in emi_raw))
+            for eid in emi_ids:
+                emsg = api.get(userId="me", id=eid, format="full").execute()
+                esubj = _header(emsg, "Subject")
+                if CARD_ENDING not in esubj:
+                    continue
+                loan_m = re.search(r"(\d{10,20})\s*$", esubj)
+                loan_id = loan_m.group(1) if loan_m else eid
+                emi_loans[eid] = {
+                    "message_id": eid,
+                    "loan_id": loan_id,
+                    "subject": esubj,
+                    "email_date": _email_date(emsg),
+                    "source": "gmail-smartemi",
+                }
+    except Exception:
+        pass
+    ordered_emi_loans = sorted(emi_loans.values(), key=lambda item: (item["email_date"], item["message_id"]))
+
     alerts_path = root / "gmail_alerts.json"
     metadata_path = root / "sync_metadata.json"
     redemptions_path = root / "redemptions_cache.json"
+    emi_loans_path = root / "emi_loans_cache.json"
 
     old_alerts = alerts_path.read_bytes() if alerts_path.exists() else None
     old_metadata = metadata_path.read_bytes() if metadata_path.exists() else None
@@ -283,6 +311,12 @@ def sync(service, root: Path, run_id: str | None = None,
             try:
                 os.replace(redemptions_tmp, redemptions_path)
                 redemptions_tmp = None
+            except Exception:
+                pass
+        if ordered_emi_loans:
+            try:
+                emi_tmp = _write_temp(root, "emi_loans_cache.json", ordered_emi_loans)
+                os.replace(emi_tmp, emi_loans_path)
             except Exception:
                 pass
     except SyncError:

@@ -116,11 +116,26 @@ CATEGORIES = {
         total_multiplier=1,
         description="Standard Base Points (5 RP per Rs. 150)",
     ),
+    "emi_excluded": TransactionCategory(
+        name="EMI Excluded",
+        icon="💳",
+        is_smartbuy=False,
+        accelerated_multiplier=0,
+        total_multiplier=0,
+        description="Excluded from Reward Points & Milestones (SmartEMI / Merchant EMI)",
+    ),
 }
 
 
-def classify_merchant(merchant: str, message_id: str = "", custom_classifications: Optional[Dict[str, Any]] = None) -> TransactionCategory:
-    """Classify a merchant using configured overrides or pattern detection."""
+def classify_merchant(
+    merchant: str,
+    message_id: str = "",
+    custom_classifications: Optional[Dict[str, Any]] = None,
+    emi_excluded_ids: Optional[set] = None,
+) -> TransactionCategory:
+    """Classify a merchant using EMI exclusions, configured overrides, or pattern detection."""
+    if emi_excluded_ids and message_id and message_id in emi_excluded_ids:
+        return CATEGORIES["emi_excluded"]
     if custom_classifications and message_id:
         custom = custom_classifications.get(message_id)
         if custom and isinstance(custom, dict):
@@ -156,6 +171,8 @@ def classify_merchant(merchant: str, message_id: str = "", custom_classification
 
 def calculate_points_for_amount(amount: float, category: TransactionCategory) -> Tuple[int, int, int]:
     """Calculate (blocks, base_points, raw_accelerated_points)."""
+    if category.total_multiplier <= 0:
+        return 0, 0, 0
     blocks = math.floor(max(0.0, amount) / 150.0)
     base_points = blocks * BASE_POINTS_PER_150
     raw_accelerated = base_points * category.accelerated_multiplier
@@ -212,6 +229,7 @@ def get_calendar_quarter(as_of: date) -> Tuple[int, str, date, date]:
 def process_transactions(
     alerts: List[Dict[str, Any]],
     custom_classifications: Optional[Dict[str, Any]] = None,
+    emi_excluded_ids: Optional[set] = None,
 ) -> List[Dict[str, Any]]:
     """Enrich raw transaction alerts with categorization and point calculations."""
     processed = []
@@ -232,7 +250,12 @@ def process_transactions(
         except Exception:
             tx_date = None
 
-        cat = classify_merchant(merchant, message_id=mid, custom_classifications=custom_classifications)
+        cat = classify_merchant(
+            merchant,
+            message_id=mid,
+            custom_classifications=custom_classifications,
+            emi_excluded_ids=emi_excluded_ids,
+        )
         blocks, base_rp, raw_acc_rp = calculate_points_for_amount(amt, cat)
 
         processed.append({
@@ -244,6 +267,7 @@ def process_transactions(
             "category": cat.name,
             "icon": cat.icon,
             "is_smartbuy": cat.is_smartbuy,
+            "is_emi_excluded": cat.name == "EMI Excluded",
             "accelerated_multiplier": cat.accelerated_multiplier,
             "total_multiplier": cat.total_multiplier,
             "description": cat.description,
@@ -406,7 +430,25 @@ def compute_all_dashboard_data(
             pass
 
     custom_classifications = config.get("reward_model", {}).get("smartbuy_classifications", {})
-    transactions = process_transactions(raw_alerts, custom_classifications)
+
+    # Collect EMI-excluded message_ids from explicit exclusions & synced SmartEMI loans
+    emi_excluded_ids: set[str] = set()
+    emi_exclusions = load_json_file(card_dir / "emi_exclusions.json") or []
+    for item in emi_exclusions:
+        if isinstance(item, dict) and item.get("message_id"):
+            emi_excluded_ids.add(str(item["message_id"]))
+    emi_loans_cache = load_json_file(card_dir / "emi_loans_cache.json") or []
+    for loan in emi_loans_cache:
+        if isinstance(loan, dict):
+            if loan.get("matched_message_id"):
+                emi_excluded_ids.add(str(loan["matched_message_id"]))
+            elif loan.get("principal_amount"):
+                target_amt = float(loan["principal_amount"])
+                for alert in raw_alerts:
+                    if abs(float(alert.get("amount", 0.0)) - target_amt) < 1.0 and alert.get("message_id"):
+                        emi_excluded_ids.add(str(alert["message_id"]))
+
+    transactions = process_transactions(raw_alerts, custom_classifications, emi_excluded_ids=emi_excluded_ids)
 
     # Cycle dates
     cycle_end_day = cycle_ev.get("cycle", {}).get("end_day", 13)
@@ -470,14 +512,16 @@ def compute_all_dashboard_data(
         total_estimated_points = unbilled_base_points + calendar_month_cap["earned"]
         points_evidence_mode = "Live Gmail Alert Tracking"
 
-    # Milestones
+    # Milestones (exclude EMI-converted transactions per HDFC DCBM T&Cs)
+    milestone_eligible_txs = [t for t in transactions if not t.get("is_emi_excluded")]
+
     # 1. Welcome Benefit (INR 1.5L in 90 days)
     welcome_cfg = config.get("welcome", {})
     welcome_target = float(welcome_cfg.get("spend_target", 150000.0))
     welcome_start_str = welcome_cfg.get("activation_proxy_date", "2026-06-30")
     welcome_start = date.fromisoformat(welcome_start_str) if welcome_start_str else date(2026, 6, 30)
     welcome_deadline = welcome_start + timedelta(days=welcome_cfg.get("window_days", 90))
-    welcome_txs = [t for t in transactions if t["tx_date"] and welcome_start <= t["tx_date"] <= welcome_deadline]
+    welcome_txs = [t for t in milestone_eligible_txs if t["tx_date"] and welcome_start <= t["tx_date"] <= welcome_deadline]
     welcome_spend = sum(t["amount"] for t in welcome_txs)
     welcome_met = welcome_spend >= welcome_target
     welcome_progress = min(100.0, round((welcome_spend / welcome_target) * 100, 1)) if welcome_target > 0 else 100.0
@@ -487,7 +531,7 @@ def compute_all_dashboard_data(
     q_num, q_label, q_start, q_end = get_calendar_quarter(as_of)
     q_target = float(config.get("quarterly_bonus", {}).get("spend_target", 400000.0))
     q_bonus_pts = int(config.get("quarterly_bonus", {}).get("bonus_points", 10000))
-    q_txs = [t for t in transactions if t["tx_date"] and q_start <= t["tx_date"] <= q_end]
+    q_txs = [t for t in milestone_eligible_txs if t["tx_date"] and q_start <= t["tx_date"] <= q_end]
     q_spend = sum(t["amount"] for t in q_txs)
     q_remaining = max(0.0, q_target - q_spend)
     q_progress = min(100.0, round((q_spend / q_target) * 100, 1)) if q_target > 0 else 100.0
@@ -503,7 +547,7 @@ def compute_all_dashboard_data(
     annual_end_str = annual_cfg.get("period_end", "2027-06-24")
     annual_start = date.fromisoformat(annual_start_str) if annual_start_str else date(2026, 6, 25)
     annual_end = date.fromisoformat(annual_end_str) if annual_end_str else date(2027, 6, 24)
-    annual_txs = [t for t in transactions if t["tx_date"] and annual_start <= t["tx_date"] <= annual_end]
+    annual_txs = [t for t in milestone_eligible_txs if t["tx_date"] and annual_start <= t["tx_date"] <= annual_end]
     annual_spend = sum(t["amount"] for t in annual_txs)
     annual_remaining = max(0.0, annual_target - annual_spend)
     annual_progress = min(100.0, round((annual_spend / annual_target) * 100, 1)) if annual_target > 0 else 100.0
