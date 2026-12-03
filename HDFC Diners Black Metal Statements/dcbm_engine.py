@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 CARD_DIR = Path(__file__).resolve().parent
 BASE_POINTS_PER_150 = 5  # Standard 3.33% reward rate (5 RP per Rs. 150)
 MONTHLY_ACCELERATED_CAP = 10000
-DAILY_ACCELERATED_CAP = 2500
+DAILY_ACCELERATED_CAP = 10000
 
 def format_compact_rp(val: float | int, show_sign: bool = False) -> str:
     """Format points into compact representation like 41.08k RP, 12.2k RP."""

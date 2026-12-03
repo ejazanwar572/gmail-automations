@@ -93,16 +93,16 @@ class DcbmEngineTests(unittest.TestCase):
         self.assertEqual("HDFC Diners Black Metal Credit Card", data["card_name"])
         self.assertEqual("2360", data["card_ending"])
 
-        # Current calendar month (September 2026) SmartBuy earnings
+        # Current calendar month (September 2026) SmartBuy earnings (10,000/day Metal cap)
         sept_cap = data["caps"]["calendar_month"]
-        self.assertEqual(6420, sept_cap["earned"])
-        self.assertEqual(3580, sept_cap["remaining"])
+        self.assertEqual(6600, sept_cap["earned"])
+        self.assertEqual(3400, sept_cap["remaining"])
         self.assertEqual("ACTIVE HEADROOM", sept_cap["status_label"])
 
         # Current billing cycle (14 Aug - 13 Sep) contains the 2 August + 1 September SmartBuy flights
         cycle_cap = data["caps"]["billing_cycle"]
-        self.assertEqual(4880, cycle_cap["earned"])
-        self.assertEqual(5120, cycle_cap["remaining"])
+        self.assertEqual(4960, cycle_cap["earned"])
+        self.assertEqual(5040, cycle_cap["remaining"])
 
         # Welcome milestone is 100% met
         welcome = data["milestones"]["welcome"]
@@ -127,13 +127,13 @@ class DcbmEngineTests(unittest.TestCase):
         history = data["monthly_history"]
         self.assertGreaterEqual(len(history), 3)
 
-        # August 2026 verification (excludes 365 RP from Aug 7 MER EMI Amazon txn)
+        # August 2026 verification (excludes 365 RP from Aug 7 MER EMI Amazon txn; 10k/day Metal cap)
         aug = next(h for h in history if h["year"] == 2026 and h["month"] == 8)
         self.assertEqual(2695, aug["base_points"])
-        self.assertEqual(3740, aug["accelerated_points"])
-        self.assertEqual(6435, aug["total_points"])
-        self.assertEqual(37.4, aug["accelerated_percent_used"])
-        self.assertEqual(6260, aug["accelerated_remaining"])
+        self.assertEqual(3820, aug["accelerated_points"])
+        self.assertEqual(6515, aug["total_points"])
+        self.assertEqual(38.2, aug["accelerated_percent_used"])
+        self.assertEqual(6180, aug["accelerated_remaining"])
         self.assertEqual(92206.59, aug["total_spend"])
 
 

@@ -971,7 +971,7 @@ with st.container(key="metal_wrap"):
     compact_projected = format_compact_rp(current_available)
     compact_lifetime = format_compact_rp(lifetime_earned)
 
-    today_daily_cap = active_cap.get("daily_cap", 2500)
+    today_daily_cap = active_cap.get("daily_cap", 10000)
 
     st.html(
         f"""
