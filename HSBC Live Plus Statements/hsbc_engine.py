@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -173,6 +174,9 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
     config = json.loads(config_file.read_text()) if config_file.exists() else {}
     alerts = json.loads(alerts_file.read_text()) if alerts_file.exists() else []
     registry = json.loads(registry_file.read_text()) if registry_file.exists() else {"merchants": {}}
+    emi_excl_file = card_dir / "emi_exclusions.json"
+    emi_exclusions = json.loads(emi_excl_file.read_text()) if emi_excl_file.exists() else []
+    emi_excluded_ids = {str(x["message_id"]) for x in emi_exclusions if isinstance(x, dict) and x.get("message_id")}
     sync_meta = json.loads(sync_meta_file.read_text()) if sync_meta_file.exists() else {}
 
     policy = config.get("cashback_policy", {})
@@ -203,8 +207,10 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
         tx_d = parse_date(item.get("date"))
         merchant = item.get("merchant", "Unknown")
 
-        # Ignore authorization test tokens (e.g. ₹2 lounge auth)
+        # Ignore authorization test tokens (e.g. ₹2 lounge auth) and EMI-converted purchases
         is_token = (amt <= 2.0 and "LOUNGE" in merchant.upper()) or (amt <= 2.0 and "BLR DOM" in merchant.upper())
+        mid = str(item.get("message_id", ""))
+        is_emi = bool(item.get("is_emi")) or (mid in emi_excluded_ids) or bool(re.search(r"\b(EMI|SMARTEMI|INSTANT\s*EMI|CASH\s*ON\s*EMI|EQUATED)\b", merchant, re.IGNORECASE))
 
         mcc_res = match_mcc_and_category(merchant, registry, policy, tx_d)
 
@@ -212,6 +218,10 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
         if is_token:
             earned_cb = 0.0
             category_tag = "Lounge Auth (Token)"
+            rate_disp = "0%"
+        elif is_emi:
+            earned_cb = 0.0
+            category_tag = "EMI Excluded"
             rate_disp = "0%"
         elif mcc_res["is_accelerated"]:
             earned_cb = round(amt * accelerated_rate, 2)
@@ -222,6 +232,8 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
             category_tag = mcc_res["category"]
             rate_disp = mcc_res["rate_pct"]
 
+        is_accel = bool(mcc_res.get("is_accelerated", False)) and not is_token and not is_emi
+
         classified_entry = {
             "date": item.get("date"),
             "merchant": merchant,
@@ -229,7 +241,8 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
             "category": category_tag,
             "mcc": mcc_res.get("mcc", "-"),
             "rate": rate_disp,
-            "is_accelerated": mcc_res.get("is_accelerated", False),
+            "is_accelerated": is_accel,
+            "is_emi": is_emi,
             "cashback_earned": earned_cb,
             "evidence": mcc_res.get("evidence", "standard"),
             "source": mcc_res.get("source", ""),
@@ -237,14 +250,14 @@ def compute_hsbc_dashboard_data(card_dir: Path, today: Optional[date] = None) ->
         }
         classified_txns.append(classified_entry)
 
-        if not is_token:
+        if not is_token and not is_emi:
             lifetime_spend += amt
             lifetime_cb += earned_cb
 
         # Check if in current billing cycle
-        if tx_d and cycle_start <= tx_d <= cycle_end and not is_token:
+        if tx_d and cycle_start <= tx_d <= cycle_end and not is_token and not is_emi:
             cycle_txns.append(classified_entry)
-            if mcc_res["is_accelerated"]:
+            if is_accel:
                 cycle_accelerated_spend += amt
                 cycle_accelerated_cb += earned_cb
                 if classified_entry["evidence"] == "confirmed":

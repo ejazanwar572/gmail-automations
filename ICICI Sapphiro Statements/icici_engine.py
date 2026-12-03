@@ -289,7 +289,7 @@ def _fetch_emi_signals(service: Any) -> List[Dict[str, Any]]:
     emi_signals: List[Dict[str, Any]] = []
     queries = [
         'from:no-reply@amazonpay.in subject:"no cost EMI" after:2026/03/31',
-        'from:icici ("EMI conversion" OR "SmartEMI") after:2026/03/31',
+        'from:icici ("EMI conversion" OR "SmartEMI" OR "EMI on Card" OR "Equated Monthly") after:2026/03/31',
     ]
     for q in queries:
         res = service.users().messages().list(userId="me", q=q, maxResults=50).execute()
@@ -300,12 +300,12 @@ def _fetch_emi_signals(service: Any) -> List[Dict[str, Any]]:
 
             m_amt = re.search(r"(?:Order Total|Amount|Principal)[^0-9]*([0-9,]+\.\d{2})", body, re.IGNORECASE)
             if not m_amt:
-                m_amt = re.search(r"₹\s*([0-9,]+\.\d{2})", body)
+                m_amt = re.search(r"(?:₹|Rs\.?)\s*([0-9,]+\.\d{2})", body, re.IGNORECASE)
             if not m_amt:
                 continue
             amount = _parse_money(m_amt.group(1))
 
-            m_card = re.search(r"(?:ending\s+in|XX)\s*(9009|9006)", body, re.IGNORECASE)
+            m_card = re.search(r"(?:ending\s+in|X+)\s*(9009|9006)", body, re.IGNORECASE)
             card_ending = m_card.group(1) if m_card else None
 
             raw_dt = headers.get("date", "")
