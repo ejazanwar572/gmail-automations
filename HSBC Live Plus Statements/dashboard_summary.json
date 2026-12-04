@@ -1,10 +1,10 @@
 {
-  "alert_count": 89,
+  "alert_count": 90,
   "annual_fee": {
     "amount": 999,
     "days_left": 206,
-    "progress": 89038.66,
-    "remaining": 110961.34,
+    "progress": 89765.66,
+    "remaining": 110234.34,
     "waiver_spend": 200000.0
   },
   "card": {
@@ -14,26 +14,26 @@
   "cycle": {
     "days_remaining": 9,
     "end": "2026-12-13",
-    "spend": 8006.37,
+    "spend": 8733.369999999999,
     "start": "2026-11-14"
   },
-  "generated_at": "2026-12-04T21:22:48.679330+05:30",
+  "generated_at": "2026-12-04T22:24:07.143820+05:30",
   "period_totals": {
     "cashback": {
-      "current_cycle": 263.52,
-      "lifetime": 5108.45
+      "current_cycle": 336.22,
+      "lifetime": 5181.150000000001
     },
     "spend": {
-      "current_cycle": 8006.37,
-      "lifetime": 89038.66
+      "current_cycle": 8733.369999999999,
+      "lifetime": 89765.66
     }
   },
-  "run_id": "5a9c0bd0-23ba-41b7-88eb-f11e56d43162",
+  "run_id": "35c0abf1-7c0f-4867-ad51-3128ef553831",
   "schema_version": 2,
   "shared_cap": {
     "cap": 1200.0,
-    "earned": 168.75,
-    "remaining": 1031.25
+    "earned": 241.45,
+    "remaining": 958.55
   },
   "welcome": {
     "met": true,

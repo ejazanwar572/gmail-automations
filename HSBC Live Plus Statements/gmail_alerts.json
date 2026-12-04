@@ -799,5 +799,14 @@
     "message_id": "1a237a2d9a26796e",
     "source": "gmail-api",
     "subject": "Credit Card Transaction Alert"
+  },
+  {
+    "amount": 727.0,
+    "date": "2026-12-04",
+    "email_date": "2026-12-04T16:21:27+00:00",
+    "merchant": "CRE*DTPL DINING",
+    "message_id": "1a241dc599e30e66",
+    "source": "gmail-api",
+    "subject": "Credit Card Transaction Alert"
   }
 ]
