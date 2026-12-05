@@ -1,10 +1,10 @@
 {
-  "alert_count": 91,
-  "cached_total": 90109.66,
+  "alert_count": 92,
+  "cached_total": 90518.66,
   "card_ending": "8690",
   "card_name": "HSBC Live+ Credit Card",
   "latest_alert_date": "2026-12-05",
-  "matched_count": 91,
+  "matched_count": 92,
   "message_ids_seen": [
     "19f16c090c94783b",
     "19f2384d42459ec4",
@@ -96,17 +96,18 @@
     "1a231dff589a1065",
     "1a237a2d9a26796e",
     "1a241dc599e30e66",
-    "1a2456cbcd0ea68f"
+    "1a2456cbcd0ea68f",
+    "1a2475561a681ce9"
   ],
-  "new_count": 0,
-  "parsed_count": 91,
+  "new_count": 1,
+  "parsed_count": 92,
   "previous_count": 91,
   "query": "(subject:\"Credit Card Transaction Alert\" OR subject:\"You have used your HSBC Credit Card ending with 8690 for a purchase transaction\") -in:spam -in:trash",
   "rejected_count": 0,
-  "run_id": "2eb13885-cc77-4f96-a46d-f642b54eaa45",
+  "run_id": "3e3530ab-ddd2-4daa-a258-13f897ac4db1",
   "skipped_duplicate_count": 0,
   "source": "gmail-api",
-  "synced_at": "2026-12-05T17:35:32.446792+00:00",
-  "unique_alert_count": 91,
+  "synced_at": "2026-12-05T18:36:57.013742+00:00",
+  "unique_alert_count": 92,
   "warnings": []
 }
