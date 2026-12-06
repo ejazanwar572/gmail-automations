@@ -21,6 +21,7 @@ sys.path.insert(0, str(CARD_DIR))
 sys.path.insert(0, str(ROOT_DIR))
 
 import importlib
+import gripen_theme
 import hsbc_engine
 importlib.reload(hsbc_engine)
 
@@ -37,7 +38,7 @@ def render_app():
             page_title="HSBC Live+ | Control Center",
             page_icon="💳",
             layout="wide",
-            initial_sidebar_state="collapsed",
+            initial_sidebar_state="expanded",
         )
     except Exception:
         pass
@@ -598,6 +599,8 @@ def render_app():
 
     # ─── Top Header Bar & Hero Frame (Obsidian & Signature Crimson) ─────────────────
     with st.container(key="metal_wrap"):
+        gripen_theme.inject_gripen_theme()
+        gripen_theme.render_gripen_sidebar("HSBC Live+ Credit Card")
         col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
         with col_head_left:
