@@ -49,6 +49,12 @@ def render_app():
             import runpy
             runpy.run_path(str(hdfc_app_path), run_name="__main__")
             st.stop()
+    elif "selected_card" in st.session_state and "All Cards" in str(st.session_state["selected_card"]):
+        port_app_path = ROOT_DIR / "portfolio_overview_app.py"
+        if port_app_path.exists():
+            import runpy
+            runpy.run_path(str(port_app_path), run_name="__main__")
+            st.stop()
     elif "selected_card" in st.session_state and "ICICI" in str(st.session_state["selected_card"]):
         icici_app_path = ROOT_DIR / "ICICI Sapphiro Statements" / "icici_sapphiro_app.py"
         if icici_app_path.exists():
@@ -598,6 +604,7 @@ def render_app():
             card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
             with card_col:
                 card_options = [
+                    "All Cards · Portfolio Matrix",
                     "HDFC Diners Club Black Metal",
                     "ICICI Sapphiro Dual (MC + Amex)",
                     "HSBC Live+ Credit Card",

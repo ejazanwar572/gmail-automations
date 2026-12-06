@@ -1,0 +1,3620 @@
+{
+  "synced_at": "2026-12-06T19:57:39.390482+05:30",
+  "cards": {
+    "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-06",
+        "amount": 30.0,
+        "merchant": "MSTARUN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a247c4dd3c15839"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-05",
+        "amount": 1178.82,
+        "merchant": "MYJIO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a246937cb826434"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-05",
+        "amount": 15.0,
+        "merchant": "AshokKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2455f99f1caec7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-04",
+        "amount": 60.0,
+        "merchant": "NIKHILSINGHJADAUN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a241f5440ec709d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-04",
+        "amount": 914.6,
+        "merchant": "AirtelRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a241bb4141f0c32"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-04",
+        "amount": 30.0,
+        "merchant": "GopalanInnovationMall",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a23fab1f3a13581"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-03",
+        "amount": 497.0,
+        "merchant": "NANDHANAPALACE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a23ce8146b15940"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-03",
+        "amount": 18.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a23c10d22d88826"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-02",
+        "amount": 40.0,
+        "merchant": "MoonMUG",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a237ffb6bda65e7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-01",
+        "amount": 140.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a231fba0b6ff8dc"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-30",
+        "amount": 40.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a22cac3437a0fea"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-30",
+        "amount": 143.0,
+        "merchant": "MSABHAYSAIHOSPITAL",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a22ca56cde74a25"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-30",
+        "amount": 250.0,
+        "merchant": "MSABHAYSAIHOSPITAL",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a22ca4bdf6b1a20"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-30",
+        "amount": 105.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a22c359421df488"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-29",
+        "amount": 80.0,
+        "merchant": "TANDOORICHAIkinagri",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2236db760182c6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-28",
+        "amount": 140.0,
+        "merchant": "Sunfreshchiken",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a222c829049e307"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-28",
+        "amount": 106.0,
+        "merchant": "THEKOKOFRESH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a222c3e0a8a5e2a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-28",
+        "amount": 60.0,
+        "merchant": "GopalakrishnanRamachan",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a221618e320cb6d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-28",
+        "amount": 22.0,
+        "merchant": "SparHypermarkets",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a221541fe7c2c25"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-28",
+        "amount": 230.0,
+        "merchant": "SRIKRISHNASAGAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2205dc7f928615"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-27",
+        "amount": 149.5,
+        "merchant": "BBNOW",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a21df5f755fb413"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-27",
+        "amount": 18.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a21ce9c02702ccd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-26",
+        "amount": 100.0,
+        "merchant": "RollsManiaM5EcityMa",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2183b51dc2f937"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-26",
+        "amount": 180.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2173820b31c36d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-25",
+        "amount": 15.0,
+        "merchant": "MuruganM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2131bb71ccde94"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-25",
+        "amount": 220.0,
+        "merchant": "LITTICHOKHACORNER",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a212e7e3b5c646e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-24",
+        "amount": 40.0,
+        "merchant": "BABU",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a20e1ce589b9841"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-24",
+        "amount": 40.0,
+        "merchant": "CafeLevistaGTP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a20c923cdedbd1f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-22",
+        "amount": 160.0,
+        "merchant": "INDIASWEETHOUSE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a204049db2cdd4e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-22",
+        "amount": 46.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a203801b3269dc1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-22",
+        "amount": 377.35,
+        "merchant": "VodafoneIdeaBihar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a20219e72ad2240"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-22",
+        "amount": 110.0,
+        "merchant": "HOTELSAMRUDHI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a201b0c63ab1bc3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-21",
+        "amount": 110.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1fe61d8fd78326"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-21",
+        "amount": 240.0,
+        "merchant": "RabiyaS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1fe094fb88eeb6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-21",
+        "amount": 300.0,
+        "merchant": "MOHAMMEDSHABAZ",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1fd55b41fb5dd2"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-21",
+        "amount": 150.0,
+        "merchant": "Lakshmidevamma",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1fd4ff1292939f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-21",
+        "amount": 60.0,
+        "merchant": "DHANAMMA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1fc748c7d01f26"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-20",
+        "amount": 269.0,
+        "merchant": "KUNAFANIGHTS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f9f85cd581505"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-20",
+        "amount": 305.52,
+        "merchant": "VodafoneIdeaDelhi",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f9210bb7d925c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-20",
+        "amount": 50.0,
+        "merchant": "AIZAENTERPRISES",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f818095ceda43"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-20",
+        "amount": 220.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f743761473e19"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-19",
+        "amount": 30.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f335c2f218211"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-19",
+        "amount": 150.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1f334e77cc4a92"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-18",
+        "amount": 20.0,
+        "merchant": "Prakruthicondiments",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1ef17b91b4f274"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-18",
+        "amount": 150.0,
+        "merchant": "VPSTUDIO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1eed3d02c7597a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-17",
+        "amount": 25.0,
+        "merchant": "JUMBOKING",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1ea75598008787"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-17",
+        "amount": 120.0,
+        "merchant": "Shankarpanshop",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1ea5a8a478fa01"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-17",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1e93409864cbe4"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-17",
+        "amount": 65.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1e93207e0bb70d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-17",
+        "amount": 86.0,
+        "merchant": "SRILAKSHMIVENKATESHWA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1e791c1a8d2d19"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-14",
+        "amount": 10.0,
+        "merchant": "BALAJIBAKERSANDSWEET",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1da754b3fe4d89"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-14",
+        "amount": 130.0,
+        "merchant": "Nandichatsbhandar1",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1da73dbcb09f13"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-14",
+        "amount": 56.0,
+        "merchant": "SLVFARMFRESHDRYFRUI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1d7f0c41c8221d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-13",
+        "amount": 160.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1d56a9af41c35e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-13",
+        "amount": 6.0,
+        "merchant": "NiyasNallakandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1d56794e824158"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-13",
+        "amount": 22.0,
+        "merchant": "Sameullha",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1d3f526bb801db"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-12",
+        "amount": 30.0,
+        "merchant": "ANDHRARAHASYA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1cf577540aacc3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-12",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1cf57325ae8428"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-11",
+        "amount": 160.0,
+        "merchant": "RabiyaS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1cb1968169287b"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-11",
+        "amount": 14.0,
+        "merchant": "Decathlon",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1cacf660764ce6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-11",
+        "amount": 140.0,
+        "merchant": "TheerthaRameshwara",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1c987c1ba86071"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-10",
+        "amount": 33.0,
+        "merchant": "NiyasNallakandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1c63cf5e535a7d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-10",
+        "amount": 150.0,
+        "merchant": "Sunfreshchiken",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1c5588b79aa92f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-10",
+        "amount": 35.0,
+        "merchant": "Freshpointjuiceandc",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1c55431a26cf09"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-09",
+        "amount": 5.0,
+        "merchant": "ANITHAG",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1bfcbbcd0a5568"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-09",
+        "amount": 1060.0,
+        "merchant": "SIRICOFFEE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1bede33cda242a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-09",
+        "amount": 137.0,
+        "merchant": "SHREEKALYAVILLAS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1becbadd6fc750"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-08",
+        "amount": 15.0,
+        "merchant": "SushilStore",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1bbd6daeabd643"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-08",
+        "amount": 35.0,
+        "merchant": "ISAK",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1bbd6264a5434a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 10.0,
+        "merchant": "ChamundeswariStore",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b615fd6aebcfd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 300.0,
+        "merchant": "KA18RIDERSPOINT",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b5e7ea4ce3b1a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 80.0,
+        "merchant": "SIRICOFFEE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b5ca2ef8cc1e5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 50.0,
+        "merchant": "REKHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b5acf53fe96d6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 120.0,
+        "merchant": "ShreeGandaCenten",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b5a672d91bb74"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 120.0,
+        "merchant": "AKMALPASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b49675531d6b1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-07",
+        "amount": 70.0,
+        "merchant": "AshokaK",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b40f9b37cebf0"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-06",
+        "amount": 10.0,
+        "merchant": "MUBARAKKHAN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b1e013f44113d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-06",
+        "amount": 40.0,
+        "merchant": "Naveenv",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b1de7b65de658"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-06",
+        "amount": 160.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1b133ae4aa90e8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-06",
+        "amount": 160.0,
+        "merchant": "ANUPKUMARJAIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1af9619b724bc8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-06",
+        "amount": 50000.0,
+        "merchant": "WELESTEELANDALUMI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1af65731d6d390"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-05",
+        "amount": 24.0,
+        "merchant": "TeaDayCafe",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1ab964563358a8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-03",
+        "amount": 15.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1a19e56a63da32"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-03",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1a0e28cffe5b47"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-02",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a19b9cdee63faa8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-02",
+        "amount": 10.0,
+        "merchant": "PARIMIVENKATARAO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a19a44bffd40633"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-01",
+        "amount": 28.0,
+        "merchant": "NiyasNallakandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a197ff1ac55f1e7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-01",
+        "amount": 2.0,
+        "merchant": "RAJARATANSTATIONARY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a19721bfcfcd3ec"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-11-01",
+        "amount": 2.0,
+        "merchant": "RAJARATANSTATIONARY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1970616e3468ec"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-31",
+        "amount": 95.0,
+        "merchant": "MathaniHSR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1925f62dc30491"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-31",
+        "amount": 119.2,
+        "merchant": "UBERINDIASYSTEMSPRIV",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a18e270eaf914bf"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-29",
+        "amount": 180.0,
+        "merchant": "RskaveriSweetsNamkeen",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1886abf39f5ee4"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-28",
+        "amount": 200.0,
+        "merchant": "ABHIRAJEGGSHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a182d32aeeb452d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-27",
+        "amount": 647.25,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a17cab9529155d2"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-26",
+        "amount": 20.0,
+        "merchant": "SANNUBARTANDUKAN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1786a7065f63ff"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-26",
+        "amount": 700.0,
+        "merchant": "SriRamTilkutBhandar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a176e28641c6308"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-26",
+        "amount": 96.0,
+        "merchant": "PRAMODLADDUBHANDAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a176a7955c904ca"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-26",
+        "amount": 1642.0,
+        "merchant": "PRAMODLADDUBHANDAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a176900c11dff0c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-24",
+        "amount": 320.0,
+        "merchant": "GANESHSINGH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a16e2dd14235fd5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-24",
+        "amount": 1500.0,
+        "merchant": "BEAUTIFYBLUSHSALONAC",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a16dc691867b2b6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-24",
+        "amount": 440.0,
+        "merchant": "MSITECHSOFTWARESOLU",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a16bada06d5b8de"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-23",
+        "amount": 501.0,
+        "merchant": "jamamasjidseergotiya",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a167bbadbdbb359"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-23",
+        "amount": 10000.0,
+        "merchant": "GulabSweets",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a167a38eb2dec59"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-23",
+        "amount": 108.23,
+        "merchant": "BSNLRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1677a03c5bce73"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-22",
+        "amount": 355.09,
+        "merchant": "BSNLRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a16322c62bc8145"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-22",
+        "amount": 1632.64,
+        "merchant": "IRCTCRailAPP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a162bac2656c09a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-20",
+        "amount": 324.0,
+        "merchant": "SUDHADaIRY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a158c9d977f4c98"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-19",
+        "amount": 160.0,
+        "merchant": "AGRAWALANDSONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a15442a329793d6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-19",
+        "amount": 2900.0,
+        "merchant": "AMITDISPOJALSHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a153c8afe0a7d39"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-19",
+        "amount": 10.0,
+        "merchant": "RAVISHANKARPRASAD",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a15390ee57a6b4a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-19",
+        "amount": 300.0,
+        "merchant": "SHARMAHARDWARE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a152a5fc2f170e3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-19",
+        "amount": 204.34,
+        "merchant": "VodafoneIdeaBihar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1527e9654cb205"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-18",
+        "amount": 10.0,
+        "merchant": "SEVENELEVENBIRYANICO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14f15ca37b0b09"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-18",
+        "amount": 650.0,
+        "merchant": "SKYWIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14e1f1f2e940e3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-18",
+        "amount": 30.0,
+        "merchant": "MOHAMMADEHTESHAMALAM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14d0b6094af4ec"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-18",
+        "amount": 40.0,
+        "merchant": "DHANANJAYVEGETABLESSH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14d083e672aafb"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-18",
+        "amount": 25.0,
+        "merchant": "DHANANJAYVEGETABLESSH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14d069b4a5938c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-17",
+        "amount": 7000.0,
+        "merchant": "MSMODERNINTERIORS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a149e57c2a7ebcc"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-17",
+        "amount": 20.0,
+        "merchant": "GAUTAMNURSARY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a149c14bbfde474"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-17",
+        "amount": 300.0,
+        "merchant": "GAUTAMNURSARY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a149c06afec66f0"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-17",
+        "amount": 40.0,
+        "merchant": "JitendraKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a147c4b95e5a9e1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-17",
+        "amount": 10.0,
+        "merchant": "RAJESHTEASHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a147b78a42bbe32"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-16",
+        "amount": 10.0,
+        "merchant": "SEVENELEVENBIRYANICO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a145dc40bd14683"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-16",
+        "amount": 30.0,
+        "merchant": "SHUBHRASOIRESTAURANT",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1447e970a76299"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-16",
+        "amount": 144.0,
+        "merchant": "RskaveriSweetsNamkeen",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a144705c45887e7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-16",
+        "amount": 10.0,
+        "merchant": "PICNICICECREAMPARLOR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a14424d45ebd15e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-15",
+        "amount": 35.0,
+        "merchant": "VIKASHKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a13ec976d322f22"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-15",
+        "amount": 12.0,
+        "merchant": "VIKASHKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a13ec509ac76f2d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-14",
+        "amount": 1280.0,
+        "merchant": "PINTUKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a13aff7f0a767e5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-14",
+        "amount": 90.0,
+        "merchant": "SHARMAHARDWARE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a139432e398e42d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-14",
+        "amount": 50.0,
+        "merchant": "SHARMAHARDWARE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a13902f486c6ddd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-14",
+        "amount": 885.0,
+        "merchant": "PEPTECHNOLOGIESPRIVAT",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a138d670292103a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-13",
+        "amount": 75.0,
+        "merchant": "JITENDRAKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a13571a3f8b2278"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-13",
+        "amount": 31000.0,
+        "merchant": "HOTELPALMGARDEN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1354ee474803ff"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-11",
+        "amount": 40.0,
+        "merchant": "KUNDANKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a12b5bc130b267f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-11",
+        "amount": 140.0,
+        "merchant": "ArunKumarAgrawal",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a12b5a0ca1bd98e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-11",
+        "amount": 52.0,
+        "merchant": "PrahaladFastFoodAnd",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a12b50276293808"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-11",
+        "amount": 10.0,
+        "merchant": "SahilKumarVerma",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a12b4aa9e5bd71d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-11",
+        "amount": 5100.0,
+        "merchant": "DEEPAKKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1294d0abf5060c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-10",
+        "amount": 1064.9,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1241fe10e843b3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-09",
+        "amount": 2021.0,
+        "merchant": "GAYAHONDASERVICECENT",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1204ac6b57d756"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-09",
+        "amount": 320.0,
+        "merchant": "PRAKASHHARDWARE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a11f090bbb0c92a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-07",
+        "amount": 45.0,
+        "merchant": "SHARMAHARDWARE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a116edd7a85f6a0"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-05",
+        "amount": 30.0,
+        "merchant": "Rekhahotel",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a10c1949c72877d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-05",
+        "amount": 70.0,
+        "merchant": "UrmilaDevi",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a10c0d920ef207f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-05",
+        "amount": 1313.0,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a10a5ed47565dea"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-04",
+        "amount": 160.0,
+        "merchant": "Rajakumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a106327d9a840a0"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-04",
+        "amount": 40.0,
+        "merchant": "SHUBHRASOIRESTAURANT",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a10619bcb645667"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-03",
+        "amount": 813.42,
+        "merchant": "JioRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a1010d671db9a1c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-01",
+        "amount": 291.0,
+        "merchant": "SWIGGY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0f653416ecc65b"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-01",
+        "amount": 40.0,
+        "merchant": "CafeGokulam",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0f5d1db2a16b2a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-10-01",
+        "amount": 140.0,
+        "merchant": "CafeGokulam",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0f5c8062f7c334"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-30",
+        "amount": 154.0,
+        "merchant": "RFAHyperMarketACES",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0f2f4345771891"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-30",
+        "amount": 100.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0f15903a56ebf5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-29",
+        "amount": 35.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0ed61b734c93ed"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-29",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0ecd11e1a752cf"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-29",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0ecd00199a4a4e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-29",
+        "amount": 100.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0ec279e0e268a9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-28",
+        "amount": 220.92,
+        "merchant": "APOLLOPHARMACY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0e8211b80b0a33"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-27",
+        "amount": 12.0,
+        "merchant": "UDAYABILLAVA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0e376ed8073e62"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-27",
+        "amount": 20.0,
+        "merchant": "Nagamani",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0e35a057a4ebad"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-27",
+        "amount": 168.0,
+        "merchant": "RabiyaS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0e3556416bc9a9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-27",
+        "amount": 180.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0e34e0849c515e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-26",
+        "amount": 50.0,
+        "merchant": "TAJSAMADHBASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0dc1a6d57e4666"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-26",
+        "amount": 50.0,
+        "merchant": "LASSICENTRE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0dc11b3b8b4c31"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-26",
+        "amount": 20.0,
+        "merchant": "JITHESHKUMAR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0dc0e15fd2f433"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-26",
+        "amount": 75.0,
+        "merchant": "SunilKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d9ebad57d82d1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-25",
+        "amount": 68.26,
+        "merchant": "Pronto",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d86973a5e2eb9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-25",
+        "amount": 300.0,
+        "merchant": "KINGMOBILECENTRE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d858d95f3b6ee"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-25",
+        "amount": 5.0,
+        "merchant": "MOOKAMBIKAJUICEANDCO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d79b65866f54a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-25",
+        "amount": 13.0,
+        "merchant": "MOOKAMBIKAJUICEANDCO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d79ae1d664247"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-24",
+        "amount": 230.0,
+        "merchant": "CHASKABUN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0d3918eb2d54ba"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-21",
+        "amount": 30.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0c4373293d539c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-21",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0c35ebe7380ceb"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-21",
+        "amount": 50.0,
+        "merchant": "RajeshaKM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0c26fe06b4e5d3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-20",
+        "amount": 130.0,
+        "merchant": "CHASKABUN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0bf8c04090b273"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-19",
+        "amount": 140.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0ba4e8bfa35acd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-19",
+        "amount": 437.94,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0b8175ac6a3fd7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-18",
+        "amount": 180.0,
+        "merchant": "LITTICHOKHACORNER",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0b58229f983b16"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-18",
+        "amount": 15.0,
+        "merchant": "NAMMADESICAFE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0b4cbc4dcf8ccd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-18",
+        "amount": 178.5,
+        "merchant": "FourthCoffeePrivateL",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0b4a450c483f01"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-18",
+        "amount": 169.0,
+        "merchant": "MAESTROSOLUTIONSPRIVA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0b2948cdb8f8e1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-17",
+        "amount": 145.0,
+        "merchant": "Sunfreshchiken",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0afbbc0f937b2f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-16",
+        "amount": 30.0,
+        "merchant": "ANDHRARAHASYA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0a9ef520ace2ff"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-16",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0a9ef19b4f962e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-16",
+        "amount": 40.0,
+        "merchant": "ANUPKUMARJAIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0a9ee7617bbb1b"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-16",
+        "amount": 40.0,
+        "merchant": "ANUPKUMARJAIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0a9e8c6fb2482c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-15",
+        "amount": 30.0,
+        "merchant": "KeerthanaNS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0a52cd3cd96a59"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-14",
+        "amount": 157.8,
+        "merchant": "BSNLRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a09e7d2d329ea4c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-13",
+        "amount": 65.0,
+        "merchant": "Shubhsweetssavouri1",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a09a82884f0f90a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-13",
+        "amount": 220.0,
+        "merchant": "Shubhsweetssavouri1",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a09a818351e34da"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-12",
+        "amount": 60.0,
+        "merchant": "UPAHARADARSHINI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a094e99f34c9001"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-12",
+        "amount": 42.0,
+        "merchant": "Shop1",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a093fc3075f9c2a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-12",
+        "amount": 120.0,
+        "merchant": "AJAY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a093f8dea5dd867"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-11",
+        "amount": 25.0,
+        "merchant": "HSRHIGHSTREET",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a09174acfd6de47"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-11",
+        "amount": 244.82,
+        "merchant": "JioRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a08fb9ea1f45c9b"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-11",
+        "amount": 205.36,
+        "merchant": "JioRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a08fb2ae70325bd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-08",
+        "amount": 21.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a080eb5f4330dde"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-08",
+        "amount": 30.0,
+        "merchant": "ANDHRARAHASYA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a080e4116160f00"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-08",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a080e3de0afae73"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-06",
+        "amount": 28.0,
+        "merchant": "NiyasNallakandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a077b5fe8dd2904"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-03",
+        "amount": 50.0,
+        "merchant": "SunilKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a06883a0539d7a9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-03",
+        "amount": 148.0,
+        "merchant": "NiyasNallakandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0681bbdba3b638"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-03",
+        "amount": 46.4,
+        "merchant": "APOLLOPHARMACY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a067d5ed2cb4423"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-03",
+        "amount": 120.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a066449740b1f98"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-03",
+        "amount": 557.4,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a065a6038a02b23"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-02",
+        "amount": 20.0,
+        "merchant": "AMSTORE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a062a296a376d79"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-02",
+        "amount": 35.0,
+        "merchant": "CoolCandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a061349ff6f79a9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-01",
+        "amount": 612.0,
+        "merchant": "ALDAAZ",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a05dcf15ff663ee"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-01",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a05cb92b78e898f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-09-01",
+        "amount": 20.0,
+        "merchant": "7SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a05cb7c9b0513e7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-31",
+        "amount": 40.0,
+        "merchant": "CafeLevistaGTP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a056f22947ed959"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-30",
+        "amount": 350.0,
+        "merchant": "Shubhsweetssavouri",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a052dc0ea6fa8c4"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-30",
+        "amount": 20.0,
+        "merchant": "JuiceJunctionHSRLyt",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a052520f7cc49d8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-30",
+        "amount": 50.0,
+        "merchant": "RAJARATANSTATIONARY",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0512a5179cf959"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-30",
+        "amount": 1064.9,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a050ea01ce0dd67"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-29",
+        "amount": 160.0,
+        "merchant": "TEAHOUSE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a04dbed909cf1c6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-29",
+        "amount": 125.58,
+        "merchant": "BharatConnectUtiliti",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a04b9697148047a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-28",
+        "amount": 50.0,
+        "merchant": "AIZAENTERPRISES",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a047838c862ad1c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-27",
+        "amount": 50.0,
+        "merchant": "SunilKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0446d021750324"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-27",
+        "amount": 180.0,
+        "merchant": "AYUSHKUMARDIWEDI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a043ddd75aacf32"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-26",
+        "amount": 120.0,
+        "merchant": "Nandichatsbhandar1",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a03e5d27ae7269e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-26",
+        "amount": 35.0,
+        "merchant": "CoolCandy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a03d0cda9a1bd7e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-25",
+        "amount": 195.0,
+        "merchant": "Bismillahchickencentr",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0398d962be35cc"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-25",
+        "amount": 60.0,
+        "merchant": "MalgudiAmruthachaha",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0392a9307d898d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-25",
+        "amount": 60.0,
+        "merchant": "SachinVan",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0391cfacd4dd70"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-25",
+        "amount": 55.0,
+        "merchant": "PUNERIAMRUTTULYA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a038db9bd542a19"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-25",
+        "amount": 125.0,
+        "merchant": "CafeLevistaGTP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a037f4ac526fe09"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-24",
+        "amount": 100.0,
+        "merchant": "AHMEDPASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0345a0b0cda92c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-24",
+        "amount": 370.0,
+        "merchant": "ALIGARHHOUSE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0344dc7f4d7557"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-23",
+        "amount": 522.0,
+        "merchant": "EmpireRestaurantHSR",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02fd352dc3aaea"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-23",
+        "amount": 5.0,
+        "merchant": "Bunteacafe",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02dfed5b808431"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-23",
+        "amount": 26.26,
+        "merchant": "Pronto",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02de9606134e14"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-23",
+        "amount": 5.0,
+        "merchant": "HIRIYURVENKATASWAMYBH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02db93caba47b4"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-23",
+        "amount": 275.0,
+        "merchant": "HSRHIGHSTREET",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02cd0a781ccfd0"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-21",
+        "amount": 17.7,
+        "merchant": "PRONTO",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0253ca1764a2be"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-21",
+        "amount": 20.0,
+        "merchant": "DESIRECAFEANDSNAC",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a023f6383354480"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-21",
+        "amount": 105.0,
+        "merchant": "DESIRECAFEANDSNAC",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a023ee290b9c4eb"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-20",
+        "amount": 70.0,
+        "merchant": "MDSHAHBUDDIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a02017ae167d53e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-20",
+        "amount": 260.0,
+        "merchant": "ANUPKUMARJAIN",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a01eb9cac69c484"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-19",
+        "amount": 180.0,
+        "merchant": "LITTICHOKHACORNER",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a01af99bfe1d9e6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-19",
+        "amount": 125.78,
+        "merchant": "KPNFARMFRESH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a019f7b9cd66a5e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-18",
+        "amount": 100.0,
+        "merchant": "AHMEDPASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a015da62ec0519c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-18",
+        "amount": 70.0,
+        "merchant": "NEWCKRICECORNER",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0134cd6bfa097c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-17",
+        "amount": 317.0,
+        "merchant": "Srishyambhojanalaya",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a010bdd48a89680"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-17",
+        "amount": 221.0,
+        "merchant": "SULTANRESTAURANTHAMM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a00ebb80eaa5068"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-17",
+        "amount": 30.0,
+        "merchant": "Shankarpanshop",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a00bfcc3a26777e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-16",
+        "amount": 100.0,
+        "merchant": "SAYRABEGOM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a00b105152d0bb7"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-15",
+        "amount": 40.0,
+        "merchant": "AMSTORE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a004a5574a04434"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-15",
+        "amount": 500.0,
+        "merchant": "SriLakshmiRanganatha",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0048a29fff26b9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-15",
+        "amount": 5.0,
+        "merchant": "Zaibatajstore",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a001ceee4747df5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-14",
+        "amount": 216.0,
+        "merchant": "Flipkart12474444",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a0011e7c517b3d5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-14",
+        "amount": 185.86,
+        "merchant": "Pronto",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ffe93dcc48c066"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-13",
+        "amount": 90.0,
+        "merchant": "LITTICHOKHACORNER",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ffc3e4a1a7fae2"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-13",
+        "amount": 50.0,
+        "merchant": "AHMEDPASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ffc3006ba880db"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-13",
+        "amount": 275.0,
+        "merchant": "HSRHIGHSTREET",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ff9a4c5b93c927"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-13",
+        "amount": 30.0,
+        "merchant": "Shankarpanshop",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ff76131315b35a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-12",
+        "amount": 10.0,
+        "merchant": "Mahiboobvegetableshop",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ff6a9cd5114388"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-12",
+        "amount": 100.0,
+        "merchant": "AHMEDPASHA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19ff6a8680152d08"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-09",
+        "amount": 30.0,
+        "merchant": "BRAMHALINGESWARAJUICE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fe5067fd409e50"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-09",
+        "amount": 40.0,
+        "merchant": "Dravidfruits",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fe48c49d2853bd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-09",
+        "amount": 60.0,
+        "merchant": "Shankarpanshop",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fe2cbfe6519588"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-08",
+        "amount": 205.0,
+        "merchant": "GOODFLIPPINBURGERS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fe286aa5cba2c8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-08",
+        "amount": 150.0,
+        "merchant": "SAMIRBHASH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fdfecad55df0ed"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-08",
+        "amount": 20.0,
+        "merchant": "SRILAKSHMIVENKATESHWA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fdfda4f6d0cfa6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-07",
+        "amount": 470.0,
+        "merchant": "Srishyambhojanalaya",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fdd28523f5d710"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-07",
+        "amount": 40.0,
+        "merchant": "NEWUDUPIGRANDVEG",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fdc1357c23bf42"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-07",
+        "amount": 270.0,
+        "merchant": "BLITTIWALA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd86ff0e39eeaf"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-07",
+        "amount": 110.0,
+        "merchant": "MAYAMOMOSSHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd85fa317b45c3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-06",
+        "amount": 85.0,
+        "merchant": "NIRBHAYKRISHNAVARSHNE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd66fea2778e11"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-06",
+        "amount": 50.0,
+        "merchant": "Nadeemi",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd66e3aa46414a"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-05",
+        "amount": 56.0,
+        "merchant": "PRADEEPRAVI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd21d3a3aee4f3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-05",
+        "amount": 109.0,
+        "merchant": "SULTANRESTAURANTHAMM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fd18ecaf068686"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-04",
+        "amount": 30.0,
+        "merchant": "VASUDEVELOPERS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fcd133d1db2a14"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-04",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fcca2b1c6f890c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-04",
+        "amount": 40.0,
+        "merchant": "SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fcca1c23828802"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-04",
+        "amount": 40.0,
+        "merchant": "CafeLevistaGTP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fcbcea15e90c04"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-03",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc72f8091585fd"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-03",
+        "amount": 60.0,
+        "merchant": "SEASONS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc72e0e7ec0b25"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-03",
+        "amount": 45.0,
+        "merchant": "CafeLevistaGTP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc720e3594a814"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-03",
+        "amount": 109.0,
+        "merchant": "SULTANRESTAURANTHAMM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc6c861d9b811f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-03",
+        "amount": 170.0,
+        "merchant": "SULTANRESTAURANTHAMM",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc6c72fb5281e9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-02",
+        "amount": 42.0,
+        "merchant": "RBSPANSHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc391425e806c5"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-08-02",
+        "amount": 60.0,
+        "merchant": "NIRBHAYKRISHNAVARSHNE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fc2d7191a9f9b3"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-31",
+        "amount": 269.0,
+        "merchant": "ORGANICCREAMERYBANGAL",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fb808c8265ebb9"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-31",
+        "amount": 185.0,
+        "merchant": "RAVIGOBI",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fb7db7f8c43460"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-31",
+        "amount": 100.0,
+        "merchant": "GHOUSEPEERNAZEERSAB",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fb7614a03465bf"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-30",
+        "amount": 40.0,
+        "merchant": "MalgudiAmruthachaha",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fb301aa5b0d6f8"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-29",
+        "amount": 50.0,
+        "merchant": "RabiyaS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fae51c1862034e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-29",
+        "amount": 20.0,
+        "merchant": "SLVFlowers",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fae320e799acea"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-29",
+        "amount": 50.0,
+        "merchant": "Sudhaflowers",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fae3122126a718"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-29",
+        "amount": 14.0,
+        "merchant": "SagamRavindraReddy",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fad1f46b6664ee"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-27",
+        "amount": 75.0,
+        "merchant": "SunilKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fa4c171845fc91"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-27",
+        "amount": 55.0,
+        "merchant": "HIMALAYAWELLNESS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fa3aa658fd5600"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-27",
+        "amount": 15.0,
+        "merchant": "PUNERIAMRUTTULYA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fa39fd7dc80c22"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-27",
+        "amount": 90.0,
+        "merchant": "DESIRECAFEANDSNAC",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19fa33e77f6fc15d"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-26",
+        "amount": 35.0,
+        "merchant": "Freshpointjuiceandc",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19f9ee91f5ef536e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-26",
+        "amount": 80.0,
+        "merchant": "JOHANPALSON",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19f9cdd0a3913d20"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-26",
+        "amount": 105.0,
+        "merchant": "Neeladrifruitesandve",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19f9cda7e0b84ee6"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-07-26",
+        "amount": 277.0,
+        "merchant": "NIRBHAYKRISHNAVARSHNE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "19f9cd432b0a3e86"
+      }
+    ],
+    "axis_airtel": [
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-06",
+        "amount": 1372.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 1372 spent on credit card no. XX6969",
+        "message_id": "1a247e522a572c9b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-05",
+        "amount": 1291.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 1291 spent on credit card no. XX6969",
+        "message_id": "1a2445fd510ede97"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-03",
+        "amount": 272.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 272 spent on credit card no. XX6969",
+        "message_id": "1a23cee2e7741f66"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-03",
+        "amount": 262.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 262 spent on credit card no. XX6969",
+        "message_id": "1a23cea808015df9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-01",
+        "amount": 666.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 666 spent on credit card no. XX6969",
+        "message_id": "1a231c9de1327ec3"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-28",
+        "amount": 204.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 204 spent on credit card no. XX6969",
+        "message_id": "1a221081dccc4336"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-21",
+        "amount": 776.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 776 spent on credit card no. XX6969",
+        "message_id": "1a1fad3bf3c9f3c2"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-10",
+        "amount": 311.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 311 spent on credit card no. XX6969",
+        "message_id": "1a1c40a467281c74"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-10",
+        "amount": 199.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 199 spent on credit card no. XX6969",
+        "message_id": "1a1c34d6e0bf87f1"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-02",
+        "amount": 2250.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 2250 spent on credit card no. XX6969",
+        "message_id": "1a19c7c111599f3b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-11-01",
+        "amount": 225.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 225 spent on credit card no. XX6969",
+        "message_id": "1a1937f1621ee4ea"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-27",
+        "amount": 217.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 217 spent on credit card no. XX6969",
+        "message_id": "1a17cc7979b67666"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-22",
+        "amount": 324.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 324 spent on credit card no. XX6969",
+        "message_id": "1a1613b69ab03679"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-21",
+        "amount": 974.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 974 spent on credit card no. XX6969",
+        "message_id": "1a15e7b56ec1d07b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-21",
+        "amount": 214.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 214 spent on credit card no. XX6969",
+        "message_id": "1a15d40b00a25295"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-20",
+        "amount": 393.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 393 spent on credit card no. XX6969",
+        "message_id": "1a15799ef3a4190d"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-20",
+        "amount": 179.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 179 spent on credit card no. XX6969",
+        "message_id": "1a156fbbb498bc6a"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-19",
+        "amount": 417.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 417 spent on credit card no. XX6969",
+        "message_id": "1a154bcd192a09c2"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-17",
+        "amount": 323.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 323 spent on credit card no. XX6969",
+        "message_id": "1a14892cfcf66ac2"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-15",
+        "amount": 347.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 347 spent on credit card no. XX6969",
+        "message_id": "1a13cd929bac7417"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-12",
+        "amount": 22825.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 22825 spent on credit card no. XX6969",
+        "message_id": "1a130f87b4cd5db5"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-08",
+        "amount": 635.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 635 spent on credit card no. XX6969",
+        "message_id": "1a11a3b09783a99c"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-08",
+        "amount": 2064.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 2064 spent on credit card no. XX6969",
+        "message_id": "1a11a23f3c135344"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-08",
+        "amount": 622.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 622 spent on credit card no. XX6969",
+        "message_id": "1a119e60035a435c"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-08",
+        "amount": 75347.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 75347 spent on credit card no. XX6969",
+        "message_id": "1a117ab78d784988"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-07",
+        "amount": 496.05,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 496.05 spent on credit card no. XX6969",
+        "message_id": "1a116a630e63a2e4"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-02",
+        "amount": 2137.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 2137 spent on credit card no. XX6969",
+        "message_id": "1a0fd74fbe2c8253"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-10-02",
+        "amount": 2313.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 2313 spent on credit card no. XX6969",
+        "message_id": "1a0fc25ba0492cd0"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-30",
+        "amount": 217.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 217 spent on credit card no. XX6969",
+        "message_id": "1a0f2fef679720f6"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-29",
+        "amount": 455.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 455 spent on credit card no. XX6969",
+        "message_id": "1a0ed84189a9ea02"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-26",
+        "amount": 231.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 231 spent on credit card no. XX6969",
+        "message_id": "1a0dec1ad09c4395"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-26",
+        "amount": 299.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 299 spent on credit card no. XX6969",
+        "message_id": "1a0deb1b94073f8d"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-24",
+        "amount": 986.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 986 spent on credit card no. XX6969",
+        "message_id": "1a0d1bc2a66541dd"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-24",
+        "amount": 1875.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 1875 spent on credit card no. XX6969",
+        "message_id": "1a0cfcdfccb78388"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-20",
+        "amount": 359.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 359 spent on credit card no. XX6969",
+        "message_id": "1a0bf0f419b212a9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-19",
+        "amount": 186.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 186 spent on credit card no. XX6969",
+        "message_id": "1a0b9232ec1ed0f2"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-18",
+        "amount": 386.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 386 spent on credit card no. XX6969",
+        "message_id": "1a0b2ab375b15a17"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-18",
+        "amount": 386.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 386 spent on credit card no. XX6969",
+        "message_id": "1a0b2a8f4b6c44b9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-16",
+        "amount": 116.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 116 spent on credit card no. XX6969",
+        "message_id": "1a0aa8b467ae2d88"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-16",
+        "amount": 1905.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 1905 spent on credit card no. XX6969",
+        "message_id": "1a0aa6e770cac0c1"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-13",
+        "amount": 158.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 158 spent on credit card no. XX6969",
+        "message_id": "1a09b326b5cd4b17"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-12",
+        "amount": 375.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 375 spent on credit card no. XX6969",
+        "message_id": "1a09462d6c61a177"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-11",
+        "amount": 4637.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 4637 spent on credit card no. XX6969",
+        "message_id": "1a08e75737e75c56"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-09-05",
+        "amount": 1124.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 1124 spent on credit card no. XX6969",
+        "message_id": "1a071fe52369dbc0"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-08-27",
+        "amount": 385.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 385 spent on credit card no. XX6969",
+        "message_id": "1a041760851efd32"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-08-25",
+        "amount": 163.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 163 spent on credit card no. XX6969",
+        "message_id": "1a039cec7e5bac4e"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-08-25",
+        "amount": 218.0,
+        "merchant": "PYU*Flipkar",
+        "subject": "INR 218 spent on credit card no. XX6969",
+        "message_id": "1a039c9cbbcea093"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-08-05",
+        "amount": 886.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 886 spent on credit card no. XX6969",
+        "message_id": "19fd1320ed9e99e1"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-08-01",
+        "amount": 198.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 198 spent on credit card no. XX6969",
+        "message_id": "19fbd55a9f91e20e"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-28",
+        "amount": 2121.0,
+        "merchant": "PYU*MYNTRA",
+        "subject": "INR 2121 spent on credit card no. XX6969",
+        "message_id": "19fa9cd2d10c2214"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-21",
+        "amount": 192.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 192 spent on credit card no. XX6969",
+        "message_id": "19f84b63f6dfe024"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-16",
+        "amount": 334.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 334 spent on credit card no. XX6969",
+        "message_id": "19f69bcc7de60c4d"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-08",
+        "amount": 334.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 334 spent on credit card no. XX6969",
+        "message_id": "19f41802919fbe21"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-05",
+        "amount": 226.0,
+        "merchant": "FLIPKART GR",
+        "subject": "INR 226 spent on credit card no. XX6969",
+        "message_id": "19f3103ca947502e"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-04",
+        "amount": 172.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 172 spent on credit card no. XX6969",
+        "message_id": "19f2df74575d4cb5"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-07-04",
+        "amount": 140.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 140 spent on credit card no. XX6969",
+        "message_id": "19f2b3d0152b961f"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-29",
+        "amount": 3502.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 3502 spent on credit card no. XX6969",
+        "message_id": "19f1469c6a58b546"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-28",
+        "amount": 113.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 113 spent on credit card no. XX6969",
+        "message_id": "19f0ed15e8feb68c"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-28",
+        "amount": 1705.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 1705 spent on credit card no. XX6969",
+        "message_id": "19f0e8a917ffea9a"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-28",
+        "amount": 3739.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 3739 spent on credit card no. XX6969",
+        "message_id": "19f0a73037887c87"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-26",
+        "amount": 1.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 1 spent on credit card no. XX6969",
+        "message_id": "19f02a0d150192c9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-18",
+        "amount": 18992.0,
+        "merchant": "CLEARTRIP P",
+        "subject": "INR 18992 spent on credit card no. XX6969",
+        "message_id": "19ed9e24431768ce"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-17",
+        "amount": 15405.0,
+        "merchant": "PAY*WWW MYN",
+        "subject": "INR 15405 spent on credit card no. XX6969",
+        "message_id": "19ed5a42090b714f"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-15",
+        "amount": 83.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 83 spent on credit card no. XX6969",
+        "message_id": "19ecb216a201c2f3"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-15",
+        "amount": 255.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 255 spent on credit card no. XX6969",
+        "message_id": "19ecac33f46a4acb"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-15",
+        "amount": 778.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 778 spent on credit card no. XX6969",
+        "message_id": "19eca4c09a2c8ea7"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-13",
+        "amount": 565.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 565 spent on credit card no. XX6969",
+        "message_id": "19ebd8c1701cb992"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-12",
+        "amount": 166.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 166 spent on credit card no. XX6969",
+        "message_id": "19ebc363006ab8ed"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-11",
+        "amount": 418.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 418 spent on credit card no. XX6969",
+        "message_id": "19eb73ea457fc33b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-08",
+        "amount": 640.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 640 spent on credit card no. XX6969",
+        "message_id": "19ea8366bebb5e33"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-03",
+        "amount": 985.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 985 spent on credit card no. XX6969",
+        "message_id": "19e8e516c322d4c9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-03",
+        "amount": 162.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 162 spent on credit card no. XX6969",
+        "message_id": "19e8e04d68a0d5e8"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-06-03",
+        "amount": 162.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 162 spent on credit card no. XX6969",
+        "message_id": "19e8dee789165fd1"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-31",
+        "amount": 186.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 186 spent on credit card no. XX6969",
+        "message_id": "19e7cdf0befd33de"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-29",
+        "amount": 195.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 195 spent on credit card no. XX6969",
+        "message_id": "19e741500294c637"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-28",
+        "amount": 782.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 782 spent on credit card no. XX6969",
+        "message_id": "19e6d5ab865a703c"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-28",
+        "amount": 1064.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 1064 spent on credit card no. XX6969",
+        "message_id": "19e6d38938f71b76"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-28",
+        "amount": 1159.0,
+        "merchant": "FLIPKART IN",
+        "subject": "INR 1159 spent on credit card no. XX6969",
+        "message_id": "19e6d373f17edd65"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-28",
+        "amount": 2858.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 2858 spent on credit card no. XX6969",
+        "message_id": "19e6d18f1e078ae3"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-27",
+        "amount": 708.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 708 spent on credit card no. XX6969",
+        "message_id": "19e680e892b523d1"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-19",
+        "amount": 422.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 422 spent on credit card no. XX6969",
+        "message_id": "19e3c678f0e64785"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-17",
+        "amount": 672.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 672 spent on credit card no. XX6969",
+        "message_id": "19e362dd7b5f6db4"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-17",
+        "amount": 853.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 853 spent on credit card no. XX6969",
+        "message_id": "19e34cda1e0b5c28"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-17",
+        "amount": 137.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 137 spent on credit card no. XX6969",
+        "message_id": "19e348b0e2431913"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-17",
+        "amount": 641.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 641 spent on credit card no. XX6969",
+        "message_id": "19e3483b0e4c36f8"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-17",
+        "amount": 9.0,
+        "merchant": "Myntra Desi",
+        "subject": "INR 9 spent on credit card no. XX6969",
+        "message_id": "19e345faa9e02325"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-11",
+        "amount": 159.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 159 spent on credit card no. XX6969",
+        "message_id": "19e1340b4b07f572"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-10",
+        "amount": 412.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 412 spent on credit card no. XX6969",
+        "message_id": "19e1269bf4dfa532"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-10",
+        "amount": 360.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 360 spent on credit card no. XX6969",
+        "message_id": "19e1228c04de8124"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-09",
+        "amount": 757.0,
+        "merchant": "PTM*FLIPKAR",
+        "subject": "INR 757 spent on credit card no. XX6969",
+        "message_id": "19e0c510305f8c81"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-08",
+        "amount": 25935.0,
+        "merchant": "Cleartrip P",
+        "subject": "INR 25935 spent on credit card no. XX6969",
+        "message_id": "19e063affb721954"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-07",
+        "amount": 152.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 152 spent on credit card no. XX6969",
+        "message_id": "19dfe922a56c88f0"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-06",
+        "amount": 39790.0,
+        "merchant": "Cleartrip P",
+        "subject": "INR 39790 spent on credit card no. XX6969",
+        "message_id": "19dfbd9715827191"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-04",
+        "amount": 266.0,
+        "merchant": "Cashfree*FL",
+        "subject": "INR 266 spent on credit card no. XX6969",
+        "message_id": "19def298660a335e"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-05-03",
+        "amount": 156.0,
+        "merchant": "Cashfree*FL",
+        "subject": "INR 156 spent on credit card no. XX6969",
+        "message_id": "19dec796b7c1569b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-25",
+        "amount": 1404.0,
+        "merchant": "Cashfree*FL",
+        "subject": "INR 1404 spent on credit card no. XX6969",
+        "message_id": "19dc3b24c63b764b"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-22",
+        "amount": 288.0,
+        "merchant": "FLIPKART PA",
+        "subject": "INR 288 spent on credit card no. XX6969",
+        "message_id": "19db61c224fc3c3e"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-22",
+        "amount": 7473.0,
+        "merchant": "Flipkart In",
+        "subject": "INR 7473 spent on credit card no. XX6969",
+        "message_id": "19db4562c385837d"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-22",
+        "amount": 4013.0,
+        "merchant": "FLIPKART",
+        "subject": "INR 4013 spent on credit card no. XX6969",
+        "message_id": "19db19f55a5bc1f5"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-08",
+        "amount": 786.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 786 spent on credit card no. XX6969",
+        "message_id": "19d6e10fb10602f9"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-06",
+        "amount": 1430.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 1430 spent on credit card no. XX6969",
+        "message_id": "19d611ead82aa382"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-04-02",
+        "amount": 169.0,
+        "merchant": "Flipkart In",
+        "subject": "INR 169 spent on credit card no. XX6969",
+        "message_id": "19d4e243447dcf71"
+      }
+    ],
+    "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-04",
+        "amount": 884.72,
+        "merchant": "Sudarshan Fuel Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a241ff7a0a1ed69"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-27",
+        "amount": 1095.0,
+        "merchant": "Devaraj Enterprise",
+        "subject": "Your transaction was successful",
+        "message_id": "1a21b8f1c8556278"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-22",
+        "amount": 899.0,
+        "merchant": "Em Steele Filling Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2014d0ac8b0bdb"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-15",
+        "amount": 1301.98,
+        "merchant": "Sowbhagya And Co",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1e03221c022bfa"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-12",
+        "amount": 500.0,
+        "merchant": "Rkr Fuel Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1cf771c96e57ac"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-09",
+        "amount": 500.0,
+        "merchant": "Sri Muneshwaraswamy Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1c06fa1f39e5b3"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-08",
+        "amount": 735.0,
+        "merchant": "Geetha Fuel Park",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1baddf5b3de2ba"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-07",
+        "amount": 688.0,
+        "merchant": "Sri Manjunathaswamy Fuel Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1b4ac19b1e5b33"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-07",
+        "amount": 841.0,
+        "merchant": "Swamy Service Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1b38bedd58b1e8"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-11-03",
+        "amount": 442.45,
+        "merchant": "Vrishabhadri Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1a18379287cdaf"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-10-22",
+        "amount": 172.0,
+        "merchant": "Blinkit",
+        "subject": "Your transaction was successful",
+        "message_id": "1a1619b41ee719a7"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-10-13",
+        "amount": 1066.18,
+        "merchant": "Bharat Petroleum",
+        "subject": "Your transaction was successful",
+        "message_id": "1a135637cf0c4282"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-10-06",
+        "amount": 200.0,
+        "merchant": "Bpcl Ufill 2",
+        "subject": "Your transaction was successful",
+        "message_id": "1a111440b294c735"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-30",
+        "amount": 548.93,
+        "merchant": "L N B Filling Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a0f1083e715f873"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-21",
+        "amount": 347.21,
+        "merchant": "L N B Filling Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a0c273436461a69"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-16",
+        "amount": 385.0,
+        "merchant": "Vrishabhadri Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "1a0aa5a81982b5d2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-10",
+        "amount": 100.0,
+        "merchant": "Vrishabhadri Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "1a08b6902a2f41ea"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-07",
+        "amount": 361.63,
+        "merchant": "L N B Filling Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a07ba7969a04d89"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-09-01",
+        "amount": 399.34,
+        "merchant": "Sowbhagya And Co",
+        "subject": "Your transaction was successful",
+        "message_id": "1a05cf444136bd4b"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-08-26",
+        "amount": 423.75,
+        "merchant": "L N B Filling Station",
+        "subject": "Your transaction was successful",
+        "message_id": "1a03de84b3a8c10d"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-08-21",
+        "amount": 300.0,
+        "merchant": "Vrishabhadri Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "1a022f1a11b6fd7d"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-08-15",
+        "amount": 100.0,
+        "merchant": "M P Fuels",
+        "subject": "Your transaction was successful",
+        "message_id": "1a0048eabff04ab0"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-08-12",
+        "amount": 618.76,
+        "merchant": "Vrishabhadri Enterprises",
+        "subject": "Your transaction was successful",
+        "message_id": "19ff48895919eabc"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-08-09",
+        "amount": 200.0,
+        "merchant": "Hi Tech Auto Service",
+        "subject": "Your transaction was successful",
+        "message_id": "19fe44bbf7f9b7a2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-07-24",
+        "amount": 496.0,
+        "merchant": "Indian Oil Petrol Pump Shree Shirdi Sai Fuels",
+        "subject": "Your transaction was successful",
+        "message_id": "19f9522585286d9b"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-07-17",
+        "amount": 540.0,
+        "merchant": "Indian Oil Petrol Pump Shree Shirdi Sai Fuels",
+        "subject": "Your transaction was successful",
+        "message_id": "19f7022688e7f07b"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-07-11",
+        "amount": 3000.0,
+        "merchant": "Maa Gaytri Petrol Pump Want to convert this spend into EMI? ",
+        "subject": "Your transaction was successful",
+        "message_id": "19f4f26449c44697"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-07-04",
+        "amount": 1094.0,
+        "merchant": "Shree Gopal Automobiles",
+        "subject": "Your transaction was successful",
+        "message_id": "19f2d8c1bbd9ee7f"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-30",
+        "amount": 618.98,
+        "merchant": "Sowbhagya And Co",
+        "subject": "Your transaction was successful",
+        "message_id": "19f18740c85e8b23"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-21",
+        "amount": 461.0,
+        "merchant": "Amazon",
+        "subject": "Your transaction was successful",
+        "message_id": "19ee9248eefaecc4"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-20",
+        "amount": 70.0,
+        "merchant": "Dhiraj Singh",
+        "subject": "Your transaction was successful",
+        "message_id": "19ee3b96790db3ed"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-18",
+        "amount": 610.0,
+        "merchant": "Emmar Fuel Park",
+        "subject": "Your transaction was successful",
+        "message_id": "19ed9f871ed077dc"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-17",
+        "amount": 141.45,
+        "merchant": "Himalaya Wellness",
+        "subject": "Your transaction was successful",
+        "message_id": "19ed5c353b88fa4f"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-12",
+        "amount": 480.0,
+        "merchant": "Nandhana Palace",
+        "subject": "Your transaction was successful",
+        "message_id": "19ebc86c99eefe42"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-10",
+        "amount": 16.0,
+        "merchant": "Himalaya Wellness",
+        "subject": "Your transaction was successful",
+        "message_id": "19eb1aa563603300"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-10",
+        "amount": 49.0,
+        "merchant": "Himalaya Wellness",
+        "subject": "Your transaction was successful",
+        "message_id": "19eb1a76ca48d555"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-06-10",
+        "amount": 529.14,
+        "merchant": "M P Fuels",
+        "subject": "Your transaction was successful",
+        "message_id": "19eb00d894b878f4"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-25",
+        "amount": 40.0,
+        "merchant": "Sujit Kumar",
+        "subject": "Your transaction was successful",
+        "message_id": "19e5fc13191876a2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-23",
+        "amount": 200.0,
+        "merchant": "Bp Petrol Pump J S N Petrol Pump",
+        "subject": "Your transaction was successful",
+        "message_id": "19e54dc779afd6f6"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-23",
+        "amount": 214.5,
+        "merchant": "Kpn Farm Fresh",
+        "subject": "Your transaction was successful",
+        "message_id": "19e53acf64234495"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-23",
+        "amount": 107.0,
+        "merchant": "Jio Mart",
+        "subject": "Your transaction was successful",
+        "message_id": "19e534d366ee886e"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-22",
+        "amount": 179.0,
+        "merchant": "DMart",
+        "subject": "Your transaction was successful",
+        "message_id": "19e4fce5990e35f9"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-22",
+        "amount": 35.0,
+        "merchant": "H V Priya",
+        "subject": "Your transaction was successful",
+        "message_id": "19e4e329974ae507"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-21",
+        "amount": 1769.13,
+        "merchant": "DMart What\u2019s more? You can convert this spend into an EMI in",
+        "subject": "Your transaction was successful",
+        "message_id": "19e4b37298a8a7e4"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-20",
+        "amount": 10.0,
+        "merchant": "News Hospitality",
+        "subject": "Your transaction was successful",
+        "message_id": "19e469014c5dc384"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-20",
+        "amount": 247.0,
+        "merchant": "News Hospitality",
+        "subject": "Your transaction was successful",
+        "message_id": "19e467c7f5c3ac71"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-20",
+        "amount": 60.0,
+        "merchant": "Mr Harish Babu S",
+        "subject": "Your transaction was successful",
+        "message_id": "19e448e5c9dd3e59"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-20",
+        "amount": 175.0,
+        "merchant": "The Chidambaram Cafe",
+        "subject": "Your transaction was successful",
+        "message_id": "19e447b5f8d4f202"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-05-20",
+        "amount": 260.0,
+        "merchant": "Seasons",
+        "subject": "Your transaction was successful",
+        "message_id": "19e447ab1c9020c9"
+      }
+    ],
+    "idfc_millennia": []
+  }
+}

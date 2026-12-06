@@ -66,7 +66,7 @@ def push_changes_if_any() -> bool:
     try:
         remove_stale_index_lock()
         status_proc = subprocess.run(
-            ["git", "status", "--porcelain", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements"],
+            ["git", "status", "--porcelain", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements", "portfolio_alerts_cache.json"],
             cwd=str(PROJECT_DIR),
             capture_output=True,
             text=True,
@@ -79,7 +79,7 @@ def push_changes_if_any() -> bool:
 
         log(f"📦 Detected {len(changed_files)} changed files. Committing and pushing to origin...")
         subprocess.run(
-            ["git", "add", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements"],
+            ["git", "add", "HSBC Live Plus Statements", "HDFC Diners Black Metal Statements", "ICICI Sapphiro Statements", "portfolio_alerts_cache.json"],
             cwd=str(PROJECT_DIR),
             check=True,
             timeout=15,
@@ -116,13 +116,28 @@ def push_changes_if_any() -> bool:
         return False
 
 
+def run_portfolio_sync() -> bool:
+    try:
+        import portfolio_sync
+        res = portfolio_sync.sync_portfolio_cards(PROJECT_DIR)
+        if res.get("ok"):
+            log(f"✅ Portfolio Matrix (SBI/Axis/Scapia/IDFC): synced {res.get('counts', {})}")
+            return True
+        log(f"⚠️ Portfolio Matrix sync warning: {res}")
+        return False
+    except Exception as exc:
+        log(f"❌ Portfolio Matrix sync error: {exc}")
+        return False
+
+
 def main():
     log("=" * 60)
     log("Starting Credit Card Alert Sync Cycle...")
     hsbc_ok = run_card_workflow("HSBC Live+", HSBC_DIR)
     hdfc_ok = run_card_workflow("HDFC Diners Black Metal", HDFC_DIR)
     icici_ok = run_card_workflow("ICICI Sapphiro Dual", ICICI_DIR)
-    if hsbc_ok or hdfc_ok or icici_ok:
+    port_ok = run_portfolio_sync()
+    if hsbc_ok or hdfc_ok or icici_ok or port_ok:
         push_changes_if_any()
     log("Sync cycle completed.")
     log("=" * 60)

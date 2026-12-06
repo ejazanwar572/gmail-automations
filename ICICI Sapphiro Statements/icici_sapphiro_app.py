@@ -39,6 +39,12 @@ elif "HSBC" in selected_card:
         import runpy
         runpy.run_path(str(hsbc_app_path), run_name="__main__")
         st.stop()
+elif "All Cards" in selected_card:
+    port_app_path = ROOT_DIR / "portfolio_overview_app.py"
+    if port_app_path.exists():
+        import runpy
+        runpy.run_path(str(port_app_path), run_name="__main__")
+        st.stop()
 
 # ─── Haute Metal Luxury Design System (Obsidian Executive) ────────────────────
 st.html(
@@ -310,6 +316,7 @@ with st.container(key="metal_wrap"):
         card_col, badge_col = st.columns([1.5, 1.1], vertical_alignment="center")
         with card_col:
             card_options = [
+                "All Cards · Portfolio Matrix",
                 "HDFC Diners Club Black Metal",
                 "ICICI Sapphiro Dual (MC + Amex)",
                 "HSBC Live+ Credit Card",
