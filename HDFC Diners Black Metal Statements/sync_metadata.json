@@ -157,10 +157,10 @@
   ],
   "query": "from:alerts@hdfcbank.bank.in subject:\"A payment was made using your Credit Card\" \"ending 2360\" -in:trash -in:spam",
   "redemption_count": 5,
-  "run_id": "1bc73f2d-6c06-4191-b860-4444c2b3027f",
+  "run_id": "947f7949-d01f-4b6a-900f-05ec5ec7527b",
   "skipped_duplicate_count": 0,
   "source": "gmail-api",
-  "synced_at": "2026-12-06T14:53:04.747688+00:00",
+  "synced_at": "2026-12-06T15:57:16.049514+00:00",
   "total_points_redeemed": 78330,
   "unique_alert_count": 73
 }
