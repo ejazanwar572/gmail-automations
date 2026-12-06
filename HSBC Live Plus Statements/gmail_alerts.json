@@ -826,5 +826,14 @@
     "message_id": "1a2475561a681ce9",
     "source": "gmail-api",
     "subject": "Credit Card Transaction Alert"
+  },
+  {
+    "amount": 64.0,
+    "date": "2026-12-06",
+    "email_date": "2026-12-06T06:34:01+00:00",
+    "merchant": "ROYAL MART",
+    "message_id": "1a24a0f43d5d6e96",
+    "source": "gmail-api",
+    "subject": "Credit Card Transaction Alert"
   }
 ]
