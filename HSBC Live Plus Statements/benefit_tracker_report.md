@@ -3,12 +3,12 @@
 ## 1. Executive Summary
 - Card ending: 8690
 - Current cycle: 2026-11-14 to 2026-12-13
-- Current cycle tracked spend: INR 9,544.37
-- Current cycle cashback earned: INR 417.32
-- Data freshness: 93 alerts; cached total INR 90,582.66.
+- Current cycle tracked spend: INR 10,036.37
+- Current cycle cashback earned: INR 424.70
+- Data freshness: 94 alerts; cached total INR 91,074.66.
 
 ## 2. Fee and Waiver Tracker
-- Progress: INR 90,576.66 of INR 200,000.00 (45.3%)
+- Progress: INR 91,068.66 of INR 200,000.00 (45.5%)
 - Days left: 204
 - Status: In progress
 
