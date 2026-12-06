@@ -25,6 +25,9 @@ except Exception:
     pass
 
 # ─── Multi-Card Router Gate ───────────────────────────────────────────────────
+if "selected_card" not in st.session_state:
+    st.session_state["selected_card"] = "All Cards · Portfolio Matrix"
+
 if "selected_card" in st.session_state and "HSBC" in str(st.session_state["selected_card"]):
     hsbc_app_path = ROOT_DIR / "HSBC Live Plus Statements" / "hsbc_live_plus_app.py"
     if hsbc_app_path.exists():
