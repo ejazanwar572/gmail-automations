@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-07T00:43:24.354362+05:30",
+  "synced_at": "2026-12-07T01:47:49.739057+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -2404,6 +2404,14 @@
       }
     ],
     "axis_airtel": [
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-07",
+        "amount": 652.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 652 spent on credit card no. XX6969",
+        "message_id": "1a24cf2edeb5e6d8"
+      },
       {
         "card_id": "axis_airtel",
         "date": "2026-12-06",
