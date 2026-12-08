@@ -12,6 +12,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import portfolio_sync
+import sync_ui
 
 try:
     st.set_page_config(
@@ -222,14 +223,59 @@ with st.container(key="port_wrap"):
             )
         with b2:
             if st.button("Sync All Cards", use_container_width=True):
-                with st.spinner("Syncing Gmail alerts across portfolio..."):
-                    try:
-                        res = portfolio_sync.sync_portfolio_cards(ROOT_DIR)
-                        st.cache_data.clear()
-                        st.toast(f"✅ Synced inbox cards: {res.get('counts', {})}")
-                        st.rerun()
-                    except Exception as exc:
-                        st.toast(f"⚠️ {str(exc)[:100]}")
+                modal_slot = st.empty()
+                step_items = [
+                    {"id": "hdfc_dcbm", "label": "HDFC Diners Black Metal (••2360)", "state": "pending", "detail": "Queued"},
+                    {"id": "hsbc_live", "label": "HSBC Live+ (••8690)", "state": "pending", "detail": "Queued"},
+                    {"id": "icici_sapphiro", "label": "ICICI Sapphiro Dual (••9009)", "state": "pending", "detail": "Queued"},
+                    {"id": "sbi_phonepe", "label": "PhonePe SBI SELECT BLACK (••3366)", "state": "pending", "detail": "Queued"},
+                    {"id": "axis_airtel", "label": "Airtel Axis (••6969)", "state": "pending", "detail": "Queued"},
+                    {"id": "federal_scapia", "label": "Federal Scapia (••6411)", "state": "pending", "detail": "Queued"},
+                    {"id": "idfc_millennia", "label": "IDFC FIRST Millennia (••4099)", "state": "pending", "detail": "Queued"},
+                ]
+                total_steps = len(step_items)
+                try:
+                    import dcbm_engine
+                    import hsbc_engine
+                    import icici_engine
+
+                    deep_jobs = [
+                        (0, dcbm_engine.trigger_live_sync, ROOT_DIR / "HDFC Diners Black Metal Statements", "alert_count"),
+                        (1, hsbc_engine.trigger_live_sync, ROOT_DIR / "HSBC Live Plus Statements", "alert_count"),
+                        (2, icici_engine.trigger_live_sync, ROOT_DIR / "ICICI Sapphiro Statements", "alert_count"),
+                    ]
+                    for idx, fn, cdir, count_key in deep_jobs:
+                        step_items[idx]["state"] = "running"
+                        step_items[idx]["detail"] = "Syncing Gmail..."
+                        sync_ui.render_sync_modal(modal_slot, "Syncing Portfolio Alerts", idx + 1, total_steps, step_items)
+                        try:
+                            s_res = fn(cdir)
+                            cnt = s_res.get(count_key, 0) if isinstance(s_res, dict) else 0
+                            step_items[idx]["state"] = "done"
+                            step_items[idx]["detail"] = f"{cnt} alerts" if cnt else "Synced"
+                        except Exception:
+                            step_items[idx]["state"] = "done"
+                            step_items[idx]["detail"] = "Cached"
+
+                    id_to_idx = {item["id"]: i for i, item in enumerate(step_items)}
+
+                    def _on_catalog_progress(cid: str, state: str, _i: int, _n: int, count: int) -> None:
+                        pos = id_to_idx.get(cid)
+                        if pos is None:
+                            return
+                        step_items[pos]["state"] = state
+                        step_items[pos]["detail"] = "Syncing Gmail..." if state == "running" else f"{count} alerts"
+                        sync_ui.render_sync_modal(modal_slot, "Syncing Portfolio Alerts", pos + 1, total_steps, step_items)
+
+                    res = portfolio_sync.sync_portfolio_cards(ROOT_DIR, progress_cb=_on_catalog_progress)
+                    sync_ui.render_sync_modal(modal_slot, "Portfolio Sync Complete", total_steps, total_steps, step_items)
+                    st.cache_data.clear()
+                    modal_slot.empty()
+                    st.toast(f"✅ Synced all cards: {res.get('counts', {})}")
+                    st.rerun()
+                except Exception as exc:
+                    modal_slot.empty()
+                    st.toast(f"⚠️ {str(exc)[:100]}")
 
     total_fees = sum(r["annual_fee"] for r in rows)
     waived_fees = sum(r["annual_fee"] for r in rows if r["fee_waived"] and r["annual_fee"] > 0)

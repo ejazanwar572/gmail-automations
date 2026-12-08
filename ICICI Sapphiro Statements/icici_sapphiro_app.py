@@ -14,6 +14,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import icici_engine
+import sync_ui
 
 # ─── Page Configuration ────────────────────────────────────────────────────────
 try:
@@ -380,14 +381,26 @@ with st.container(key="metal_wrap"):
             )
         with col_sync_btn:
             if st.button("Sync Alerts", use_container_width=True):
-                with st.spinner("Checking ICICI Gmail alerts..."):
-                    try:
-                        sync_res = icici_engine.trigger_live_sync(CARD_DIR)
-                        st.cache_data.clear()
-                        st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
-                        st.rerun()
-                    except Exception as exc:
-                        st.toast(f"ℹ️ Using cached ledger ({friendly_time}) • {str(exc)[:80]}")
+                modal_slot = st.empty()
+                sync_items = [
+                    {"label": "ICICI Alerts & Statements (••9009 / ••9006)", "state": "running", "detail": "Syncing..."},
+                    {"label": "EMI Signals & Milestone Gates", "state": "pending", "detail": "Queued"},
+                ]
+                sync_ui.render_sync_modal(modal_slot, "Syncing ICICI Sapphiro Dual", 1, 2, sync_items)
+                try:
+                    sync_res = icici_engine.trigger_live_sync(CARD_DIR)
+                    sync_items[0]["state"] = "done"
+                    sync_items[0]["detail"] = f"{sync_res.get('alert_count', 0)} alerts"
+                    sync_items[1]["state"] = "done"
+                    sync_items[1]["detail"] = "Reconciled"
+                    sync_ui.render_sync_modal(modal_slot, "Sync Complete", 2, 2, sync_items)
+                    st.cache_data.clear()
+                    modal_slot.empty()
+                    st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
+                    st.rerun()
+                except Exception as exc:
+                    modal_slot.empty()
+                    st.toast(f"ℹ️ Using cached ledger ({friendly_time}) • {str(exc)[:80]}")
 
     st.html("<div class='metal-divider-line'></div>")
 

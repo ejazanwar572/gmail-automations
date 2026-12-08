@@ -104,7 +104,7 @@ def parse_card_alert(card_id: str, subject: str, body: str, snippet: str, raw_dt
     }
 
 
-def sync_portfolio_cards(root_dir: Path = ROOT_DIR) -> Dict[str, Any]:
+def sync_portfolio_cards(root_dir: Path = ROOT_DIR, progress_cb=None) -> Dict[str, Any]:
     """Sync Gmail transaction alerts for all catalog cards into portfolio_alerts_cache.json."""
     catalog_path = root_dir / "portfolio_catalog.json"
     cache_path = root_dir / "portfolio_alerts_cache.json"
@@ -115,9 +115,12 @@ def sync_portfolio_cards(root_dir: Path = ROOT_DIR) -> Dict[str, Any]:
     service = alert_ingestion.build_service(root_dir)
     api = service.users().messages()
 
+    cards = catalog.get("cards", [])
     cards_data: Dict[str, List[Dict[str, Any]]] = {}
-    for card in catalog.get("cards", []):
+    for idx, card in enumerate(cards, start=1):
         cid = card["id"]
+        if progress_cb:
+            progress_cb(cid, "running", idx, len(cards), 0)
         q = card.get("gmail_query")
         txs: List[Dict[str, Any]] = []
         if q:
@@ -148,6 +151,8 @@ def sync_portfolio_cards(root_dir: Path = ROOT_DIR) -> Dict[str, Any]:
                     txs.append(parsed)
         txs.sort(key=lambda x: (x.get("date", ""), x.get("message_id", "")), reverse=True)
         cards_data[cid] = txs
+        if progress_cb:
+            progress_cb(cid, "done", idx, len(cards), len(txs))
 
     payload = {
         "synced_at": datetime.now(IST).isoformat(),

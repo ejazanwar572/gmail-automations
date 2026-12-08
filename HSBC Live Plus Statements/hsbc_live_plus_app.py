@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT_DIR))
 
 import importlib
 import hsbc_engine
+import sync_ui
 importlib.reload(hsbc_engine)
 
 
@@ -669,18 +670,30 @@ def render_app():
             with col_sync_btn:
                 st.html("<div class='mobile-sync-btn' style='display:none;'></div>")
                 if st.button("Sync Alerts", use_container_width=True):
-                    with st.spinner("Checking Gmail alerts..."):
-                        try:
-                            sync_res = hsbc_engine.trigger_live_sync(CARD_DIR)
-                            st.cache_data.clear()
-                            st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
-                            st.rerun()
-                        except Exception as exc:
-                            err_msg = str(exc)
-                            if "credentials are not configured" in err_msg:
-                                st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
-                            else:
-                                st.toast(f"⚠️ {err_msg[:100]}")
+                    modal_slot = st.empty()
+                    sync_items = [
+                        {"label": "Gmail OAuth & HSBC Alerts (••8690)", "state": "running", "detail": "Syncing..."},
+                        {"label": "MCC Registry & Cashback Cap", "state": "pending", "detail": "Queued"},
+                    ]
+                    sync_ui.render_sync_modal(modal_slot, "Syncing HSBC Live+", 1, 2, sync_items)
+                    try:
+                        sync_res = hsbc_engine.trigger_live_sync(CARD_DIR)
+                        sync_items[0]["state"] = "done"
+                        sync_items[0]["detail"] = f"{sync_res.get('alert_count', 0)} alerts"
+                        sync_items[1]["state"] = "done"
+                        sync_items[1]["detail"] = "Updated"
+                        sync_ui.render_sync_modal(modal_slot, "Sync Complete", 2, 2, sync_items)
+                        st.cache_data.clear()
+                        modal_slot.empty()
+                        st.toast(f"✅ Sync complete • {sync_res.get('alert_count', 0)} alerts in ledger")
+                        st.rerun()
+                    except Exception as exc:
+                        modal_slot.empty()
+                        err_msg = str(exc)
+                        if "credentials are not configured" in err_msg:
+                            st.toast(f"ℹ️ Mac daemon active • Ledger verified ({friendly_time})")
+                        else:
+                            st.toast(f"⚠️ {err_msg[:100]}")
 
         st.html("<div class='metal-divider-line'></div>")
 
