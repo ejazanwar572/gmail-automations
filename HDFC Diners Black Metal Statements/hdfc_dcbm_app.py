@@ -13,14 +13,13 @@ sys.path.insert(0, str(CARD_DIR))
 sys.path.insert(0, str(ROOT_DIR))
 
 import dcbm_engine
-import gripen_theme
 
 # ─── Page Configuration ────────────────────────────────────────────────────────
 try:
     st.set_page_config(
         page_title="HDFC Diners Black Metal · Control Center",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
 except Exception:
     pass
@@ -860,8 +859,6 @@ data = load_data()
 
 # ─── Top Header Bar & Hero Frame (Obsidian & Champagne Gold) ───────────────────
 with st.container(key="metal_wrap"):
-    gripen_theme.inject_gripen_theme()
-    gripen_theme.render_gripen_sidebar("HDFC Diners Club Black Metal")
     col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
     with col_head_left:

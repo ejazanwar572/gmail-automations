@@ -13,7 +13,6 @@ if str(CARD_DIR) not in sys.path:
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-import gripen_theme
 import icici_engine
 
 # ─── Page Configuration ────────────────────────────────────────────────────────
@@ -21,7 +20,7 @@ try:
     st.set_page_config(
         page_title="ICICI Sapphiro Dual · Control Center",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
 except Exception:
     pass
@@ -311,8 +310,6 @@ ms = gates["milestone"]
 
 # ─── Top Header Bar & Hero Frame (Obsidian Executive) ──────────────────────────
 with st.container(key="metal_wrap"):
-    gripen_theme.inject_gripen_theme()
-    gripen_theme.render_gripen_sidebar("ICICI Sapphiro Dual (MC + Amex)")
     col_head_left, col_head_right = st.columns([2.5, 1.5], vertical_alignment="center")
 
     with col_head_left:
