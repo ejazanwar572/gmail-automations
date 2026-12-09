@@ -1,7 +1,15 @@
 {
-  "synced_at": "2026-12-09T23:20:34.837853+05:30",
+  "synced_at": "2026-12-10T00:25:06.452732+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-09",
+        "amount": 30.0,
+        "merchant": "HSRHIGHSTREET",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a25bed45a37fe2b"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-09",
@@ -2393,17 +2401,33 @@
         "merchant": "HIMALAYAWELLNESS",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fa3aa658fd5600"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-07-27",
-        "amount": 15.0,
-        "merchant": "PUNERIAMRUTTULYA",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fa39fd7dc80c22"
       }
     ],
     "axis_airtel": [
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-10",
+        "amount": 1099.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 1099 spent on credit card no. XX6969",
+        "message_id": "1a25c1f529abafcb"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-10",
+        "amount": 1159.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 1159 spent on credit card no. XX6969",
+        "message_id": "1a25c1c7473ac839"
+      },
+      {
+        "card_id": "axis_airtel",
+        "date": "2026-12-09",
+        "amount": 652.0,
+        "merchant": "MYNTRA DESI",
+        "subject": "INR 652 spent on credit card no. XX6969",
+        "message_id": "1a25c0e61c673cca"
+      },
       {
         "card_id": "axis_airtel",
         "date": "2026-12-07",
