@@ -1,7 +1,15 @@
 {
-  "synced_at": "2026-12-09T15:49:18.607245+05:30",
+  "synced_at": "2026-12-09T16:53:43.955613+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-09",
+        "amount": 20.0,
+        "merchant": "MrMALLARAMP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a25a50d622d2e7b"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-08",
@@ -2393,14 +2401,6 @@
         "merchant": "Freshpointjuiceandc",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19f9ee91f5ef536e"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-07-26",
-        "amount": 80.0,
-        "merchant": "JOHANPALSON",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19f9cdd0a3913d20"
       }
     ],
     "axis_airtel": [
