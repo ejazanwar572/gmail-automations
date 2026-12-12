@@ -655,5 +655,23 @@
     "message_id": "1a23312d888d865a",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 2.0,
+    "date": "2026-12-12",
+    "email_date": "2026-12-12T01:42:18+05:30",
+    "merchant": "TFS YAMUNA AIRPORT SER",
+    "message_id": "1a266bc34b69c55e",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 2.0,
+    "date": "2026-12-12",
+    "email_date": "2026-12-12T05:16:55+05:30",
+    "merchant": "LOUNGEONE AI",
+    "message_id": "1a26780ac73f4fbb",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]

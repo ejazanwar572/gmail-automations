@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:25:56.793846",
+  "generated_at": "2026-12-12T10:51:50.105226",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
@@ -2671,6 +2671,24 @@
       "date": "2026-12-02",
       "merchant": "YATRA FLIGHT VIA SMART",
       "amount": 31634.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
+    },
+    {
+      "date": "2026-12-12",
+      "merchant": "TFS YAMUNA AIRPORT SER",
+      "amount": 2.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
+    },
+    {
+      "date": "2026-12-12",
+      "merchant": "LOUNGEONE AI",
+      "amount": 2.0,
       "type": "debit",
       "source": "gmail-api-unbilled",
       "card_ending": "2360",
