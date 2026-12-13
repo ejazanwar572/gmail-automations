@@ -1,7 +1,31 @@
 {
-  "synced_at": "2026-12-12T10:54:57.874957+05:30",
+  "synced_at": "2026-12-13T18:30:50.460218+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-13",
+        "amount": 8.0,
+        "merchant": "KHURSHEDTEA",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a26ee213c125b33"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-13",
+        "amount": 244.0,
+        "merchant": "Wb19h9550",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a26e3f6ac99342f"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-12",
+        "amount": 100.0,
+        "merchant": "RoyFood",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2690e2dba2012a"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-11",
@@ -2377,30 +2401,6 @@
         "merchant": "RAVIGOBI",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fb7db7f8c43460"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-07-31",
-        "amount": 100.0,
-        "merchant": "GHOUSEPEERNAZEERSAB",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fb7614a03465bf"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-07-30",
-        "amount": 40.0,
-        "merchant": "MalgudiAmruthachaha",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fb301aa5b0d6f8"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-07-29",
-        "amount": 50.0,
-        "merchant": "RabiyaS",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fae51c1862034e"
       }
     ],
     "axis_airtel": [

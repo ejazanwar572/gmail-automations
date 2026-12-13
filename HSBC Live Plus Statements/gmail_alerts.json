@@ -871,5 +871,14 @@
     "message_id": "1a26120b2fccd258",
     "source": "gmail-api",
     "subject": "Credit Card Transaction Alert"
+  },
+  {
+    "amount": 539.0,
+    "date": "2026-12-12",
+    "email_date": "2026-12-12T09:03:03+00:00",
+    "merchant": "SWIGGY FOOD",
+    "message_id": "1a2697dd828247c4",
+    "source": "gmail-api",
+    "subject": "Credit Card Transaction Alert"
   }
 ]
