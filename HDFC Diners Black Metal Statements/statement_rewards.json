@@ -1,12 +1,12 @@
 {
-  "source": "HDFC cumulative statement history through November 2026",
+  "source": "HDFC cumulative statement history through December 2026",
   "scope": "lifetime",
-  "statement_start": "2026-10-15",
-  "statement_end": "2026-11-13",
-  "total_points": 78420,
-  "closing_points": 55202,
-  "redeemed_points": 23128,
-  "base_points": 31950,
-  "accelerated_points": 26320,
-  "bonus_points": 20150
+  "statement_start": "2026-11-15",
+  "statement_end": "2026-12-13",
+  "total_points": 102108,
+  "closing_points": 23688,
+  "redeemed_points": 78330,
+  "base_points": 41315,
+  "accelerated_points": 40642,
+  "bonus_points": 20151
 }

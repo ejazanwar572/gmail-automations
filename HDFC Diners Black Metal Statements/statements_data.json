@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-14T23:39:50.313566",
+  "generated_at": "2026-12-15T11:36:40.370535",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
   ],
-  "statements_count": 5,
+  "statements_count": 6,
   "statements": [
     {
       "filename": "statement_2026_07_13.pdf",
@@ -1359,6 +1359,269 @@
           "statement_file": "statement_2026_11_13.pdf"
         }
       ]
+    },
+    {
+      "filename": "statement_2026_12_13.pdf",
+      "statement_date": "2026-12-13",
+      "due_date": "2027-01-02",
+      "total_amount_due": 181811.0,
+      "minimum_due": 30041.0,
+      "points": {
+        "opening": 55202,
+        "earned": 23688,
+        "redeemed": 55202,
+        "closing": 23688,
+        "base_points": 9365,
+        "accelerated_points": 14322,
+        "bonus_promo_points": 1,
+        "bonus_programs": {
+          "Retail Spends Greater50K": 1,
+          "SmartBuy_Bonus_5X_RP_Promo 0000": 14322
+        }
+      },
+      "transaction_count": 20,
+      "transactions": [
+        {
+          "date": "2026-11-15",
+          "time": "14:21",
+          "merchant": "CT FLIGHT VIA SMARTBUYBANGALORE",
+          "amount": 2467.0,
+          "type": "debit",
+          "reward_points": 80,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-15",
+          "time": "14:49",
+          "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
+          "amount": 3588.0,
+          "type": "debit",
+          "reward_points": 115,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-20",
+          "time": "09:01",
+          "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
+          "amount": 26560.0,
+          "type": "debit",
+          "reward_points": 885,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-22",
+          "time": "18:22",
+          "merchant": "EMI ASICSBANGALORE",
+          "amount": 7999.0,
+          "type": "debit",
+          "reward_points": 265,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-22",
+          "time": "17:45",
+          "merchant": "EMI THE WOODEN STREET FURNIBANGALORE",
+          "amount": 18999.0,
+          "type": "debit",
+          "reward_points": 630,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-27",
+          "time": "19:03",
+          "merchant": "EMI RELIANCE DIGITALBANGALORE",
+          "amount": 121990.0,
+          "type": "debit",
+          "reward_points": 4065,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-28",
+          "time": "12:47",
+          "merchant": "HENNES N MAURITZBENGALURU",
+          "amount": 1399.3,
+          "type": "debit",
+          "reward_points": 45,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "22:59",
+          "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
+          "amount": 23369.0,
+          "type": "debit",
+          "reward_points": 775,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "time": "22:13",
+          "merchant": "CREDIT CARD PAYMENTNet Banking (Ref# 00000000001130020379958) +",
+          "amount": 454812.0,
+          "type": "credit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-01",
+          "time": "00:35",
+          "merchant": "EMI CT FLIGHT VIA SMARTBUYBANGALORE",
+          "amount": 43726.0,
+          "type": "debit",
+          "reward_points": 1455,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "00:00",
+          "merchant": "AGGREGATOR\u0001EMI\u0001-\u0001OFFUS\u0001CREDIT - 4065 +",
+          "amount": 121990.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-02",
+          "time": "00:56",
+          "merchant": "EMI YATRA FLIGHT VIA SMARTBBANGALORE",
+          "amount": 31634.0,
+          "type": "debit",
+          "reward_points": 1050,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-03",
+          "time": "00:00",
+          "merchant": "OFFUS EMI,PROCNG FEE,00000000001490 (Ref# 09999999981203002667889)",
+          "amount": 299.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-03",
+          "time": "00:00",
+          "merchant": "IGST-VPS2733810478594-RATE 18.0 -29 (Ref# 09999999981203002667889)",
+          "amount": 53.82,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-12",
+          "time": "05:16",
+          "merchant": "LOUNGEONE AIAHMEDABAD",
+          "amount": 2.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-12",
+          "time": "00:00",
+          "merchant": "LOUNGEONE AIAHMEDABAD +",
+          "amount": 2.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "00:00",
+          "merchant": "M-AMAZON SELLER SERVIC,P:05,0001440",
+          "amount": 1224.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "00:00",
+          "merchant": "OFFUS EMI,PRIN NB:01,00000149014834 (Ref# 09999999981213021565428)",
+          "amount": 18780.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "00:00",
+          "merchant": "MER EMI ,INT NBR:05,00000144083502 (Ref# 09999999981213021565410)",
+          "amount": 89.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        },
+        {
+          "date": "2026-12-13",
+          "time": "00:00",
+          "merchant": "OFFUS EMI,INT NBR:01,00000149014834 (Ref# 09999999981213021565436)",
+          "amount": 1605.0,
+          "type": "debit",
+          "reward_points": 0,
+          "card_ending": "2360",
+          "card_role": "Primary",
+          "source": "statement-pdf",
+          "statement_file": "statement_2026_12_13.pdf"
+        }
+      ]
     }
   ],
   "transactions": [
@@ -2588,111 +2851,243 @@
     },
     {
       "date": "2026-11-15",
-      "merchant": "CT FLIGHT VIA SMARTBUY",
+      "time": "14:21",
+      "merchant": "CT FLIGHT VIA SMARTBUYBANGALORE",
       "amount": 2467.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 80,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-15",
-      "merchant": "EMT FLIGHT VIA SMARTBU",
+      "time": "14:49",
+      "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
       "amount": 3588.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 115,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-20",
-      "merchant": "EMT FLIGHT VIA SMARTBU",
+      "time": "09:01",
+      "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
       "amount": 26560.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 885,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-22",
-      "merchant": "THE WOODEN STREET FURN",
-      "amount": 18999.0,
-      "type": "debit",
-      "source": "gmail-api-unbilled",
-      "card_ending": "2360",
-      "card_role": "Primary"
-    },
-    {
-      "date": "2026-11-22",
-      "merchant": "ASICS",
+      "time": "18:22",
+      "merchant": "EMI ASICSBANGALORE",
       "amount": 7999.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 265,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-11-22",
+      "time": "17:45",
+      "merchant": "EMI THE WOODEN STREET FURNIBANGALORE",
+      "amount": 18999.0,
+      "type": "debit",
+      "reward_points": 630,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-27",
-      "merchant": "RELIANCE DIGITAL",
+      "time": "19:03",
+      "merchant": "EMI RELIANCE DIGITALBANGALORE",
       "amount": 121990.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 4065,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-28",
-      "merchant": "HENNES N MAURITZ",
+      "time": "12:47",
+      "merchant": "HENNES N MAURITZBENGALURU",
       "amount": 1399.3,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 45,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-11-30",
-      "merchant": "EMT FLIGHT VIA SMARTBU",
+      "time": "22:59",
+      "merchant": "EMI EMT FLIGHT VIA SMARTBUYBANGALORE",
       "amount": 23369.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 775,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "22:13",
+      "merchant": "CREDIT CARD PAYMENTNet Banking (Ref# 00000000001130020379958) +",
+      "amount": 454812.0,
+      "type": "credit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-12-01",
-      "merchant": "CT FLIGHT VIA SMARTBUY",
+      "time": "00:35",
+      "merchant": "EMI CT FLIGHT VIA SMARTBUYBANGALORE",
       "amount": 43726.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 1455,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-12-02",
-      "merchant": "YATRA FLIGHT VIA SMART",
+      "time": "00:00",
+      "merchant": "AGGREGATOR\u0001EMI\u0001-\u0001OFFUS\u0001CREDIT - 4065 +",
+      "amount": 121990.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "00:56",
+      "merchant": "EMI YATRA FLIGHT VIA SMARTBBANGALORE",
       "amount": 31634.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 1050,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "00:00",
+      "merchant": "OFFUS EMI,PROCNG FEE,00000000001490 (Ref# 09999999981203002667889)",
+      "amount": 299.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-03",
+      "time": "00:00",
+      "merchant": "IGST-VPS2733810478594-RATE 18.0 -29 (Ref# 09999999981203002667889)",
+      "amount": 53.82,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-12-12",
-      "merchant": "TFS YAMUNA AIRPORT SER",
+      "time": "05:16",
+      "merchant": "LOUNGEONE AIAHMEDABAD",
       "amount": 2.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 0,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     },
     {
       "date": "2026-12-12",
-      "merchant": "LOUNGEONE AI",
+      "time": "00:00",
+      "merchant": "LOUNGEONE AIAHMEDABAD +",
       "amount": 2.0,
       "type": "debit",
-      "source": "gmail-api-unbilled",
+      "reward_points": 0,
       "card_ending": "2360",
-      "card_role": "Primary"
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "00:00",
+      "merchant": "M-AMAZON SELLER SERVIC,P:05,0001440",
+      "amount": 1224.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "00:00",
+      "merchant": "OFFUS EMI,PRIN NB:01,00000149014834 (Ref# 09999999981213021565428)",
+      "amount": 18780.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "00:00",
+      "merchant": "MER EMI ,INT NBR:05,00000144083502 (Ref# 09999999981213021565410)",
+      "amount": 89.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-13",
+      "time": "00:00",
+      "merchant": "OFFUS EMI,INT NBR:01,00000149014834 (Ref# 09999999981213021565436)",
+      "amount": 1605.0,
+      "type": "debit",
+      "reward_points": 0,
+      "card_ending": "2360",
+      "card_role": "Primary",
+      "source": "statement-pdf",
+      "statement_file": "statement_2026_12_13.pdf"
     }
   ]
 }

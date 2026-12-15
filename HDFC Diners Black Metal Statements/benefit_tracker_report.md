@@ -8,7 +8,7 @@
 
 ## 2. Fee and Waiver Tracker
 - Progress: INR 1,117,687.61 of INR 800,000.00 (100.0%)
-- Days left: 192
+- Days left: 191
 - Status: Met
 
 ## 3. Welcome Benefit Tracker
@@ -21,8 +21,8 @@
 - Status: Met
 
 ## 5. Points Summary
-- Total estimated points: 103,720
-- Net available points: 25,390
-- HDFC posted liquid points: 0
-- Unbilled cycle accrual: 25,300
+- Total estimated points: 102,108
+- Net available points: 23,778
+- HDFC posted liquid points: 23,688
+- Unbilled cycle accrual: 0
 - Redemptions count: 5
