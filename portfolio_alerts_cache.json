@@ -1,7 +1,39 @@
 {
-  "synced_at": "2026-12-14T23:42:49.479097+05:30",
+  "synced_at": "2026-12-15T21:10:46.521649+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-15",
+        "amount": 1470.0,
+        "merchant": "ABHIRAJEGGSHOP",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a27a18e32405e8c"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-15",
+        "amount": 10.0,
+        "merchant": "SHANKARPRASAD",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a27a131fc442f49"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-15",
+        "amount": 40.0,
+        "merchant": "PrahaladFastFoodAnd",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a27a04745a377ab"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-15",
+        "amount": 12.0,
+        "merchant": "SHEETALSWEETS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a27a032091e7320"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-14",
@@ -2369,38 +2401,6 @@
         "merchant": "SEASONS",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fc72e0e7ec0b25"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-03",
-        "amount": 45.0,
-        "merchant": "CafeLevistaGTP",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fc720e3594a814"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-03",
-        "amount": 109.0,
-        "merchant": "SULTANRESTAURANTHAMM",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fc6c861d9b811f"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-03",
-        "amount": 170.0,
-        "merchant": "SULTANRESTAURANTHAMM",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fc6c72fb5281e9"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-02",
-        "amount": 42.0,
-        "merchant": "RBSPANSHOP",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fc391425e806c5"
       }
     ],
     "axis_airtel": [
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-15",
+        "amount": 1000.9,
+        "merchant": "Bharat Petroleum",
+        "subject": "Your transaction was successful",
+        "message_id": "1a279f3426f4cdcd"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-11",

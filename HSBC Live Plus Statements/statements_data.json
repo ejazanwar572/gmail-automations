@@ -885,6 +885,24 @@
       "message_id": "1a2697dd828247c4",
       "source": "gmail-api",
       "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 240.0,
+      "date": "2026-12-15",
+      "email_date": "2026-12-15T14:12:44+00:00",
+      "merchant": "PRAMOD LADDU BHANDAR",
+      "message_id": "1a27a0c7605e0780",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 256.0,
+      "date": "2026-12-15",
+      "email_date": "2026-12-15T14:50:42+00:00",
+      "merchant": "SWIGGY FOOD",
+      "message_id": "1a27a2f39d0f39dc",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
     }
   ]
 }

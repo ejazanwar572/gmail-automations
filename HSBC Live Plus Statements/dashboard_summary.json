@@ -1,10 +1,10 @@
 {
-  "alert_count": 98,
+  "alert_count": 100,
   "annual_fee": {
     "amount": 999,
-    "days_left": 196,
-    "progress": 92278.66,
-    "remaining": 107721.34,
+    "days_left": 195,
+    "progress": 92774.66,
+    "remaining": 107225.34,
     "waiver_spend": 200000.0
   },
   "card": {
@@ -12,28 +12,28 @@
     "name": "HSBC Live+ Credit Card"
   },
   "cycle": {
-    "days_remaining": 30,
+    "days_remaining": 29,
     "end": "2027-01-13",
-    "spend": 0,
+    "spend": 496.0,
     "start": "2026-12-14"
   },
-  "generated_at": "2026-12-14T23:39:06.119976+05:30",
+  "generated_at": "2026-12-15T21:07:03.563952+05:30",
   "period_totals": {
     "cashback": {
-      "current_cycle": 0.0,
-      "lifetime": 5390.630000000001
+      "current_cycle": 29.200000000000003,
+      "lifetime": 5419.830000000001
     },
     "spend": {
-      "current_cycle": 0,
-      "lifetime": 92278.66
+      "current_cycle": 496.0,
+      "lifetime": 92774.66
     }
   },
-  "run_id": "bc767613-b4f3-49aa-8567-76a70857d044",
+  "run_id": "1bcd5fdc-a712-4d3d-a493-cfe51d6a92fc",
   "schema_version": 2,
   "shared_cap": {
     "cap": 1200.0,
-    "earned": 0.0,
-    "remaining": 1200.0
+    "earned": 25.6,
+    "remaining": 1174.4
   },
   "welcome": {
     "met": true,
