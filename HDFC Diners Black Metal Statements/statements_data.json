@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:17:49.294977",
+  "generated_at": "2026-12-16T14:21:56.487595",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
@@ -3088,6 +3088,15 @@
       "card_role": "Primary",
       "source": "statement-pdf",
       "statement_file": "statement_2026_12_13.pdf"
+    },
+    {
+      "date": "2026-12-16",
+      "merchant": "ELITEASSIST TECHNOLOGY",
+      "amount": 2.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
     }
   ]
 }
