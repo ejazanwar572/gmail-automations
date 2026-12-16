@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T17:47:24.146404+00:00",
-  "statements_count": 6,
+  "generated_at": "2026-12-16T05:39:26.638485+00:00",
+  "statements_count": 7,
   "statements": [
     {
       "filename": "5241XXXXXXXX9009_314235_Retail_Sapphiro_NORM.pdf",
@@ -85,9 +85,127 @@
         "cash_advances": 0.0,
         "payments": 33760.0
       }
+    },
+    {
+      "filename": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf",
+      "period_raw": "November 16, 2026 to December 15, 2026",
+      "period_start": "2026-11-16",
+      "period_end": "2026-12-15",
+      "credit_limit": 300000.0,
+      "available_credit": 270847.48,
+      "summary": {
+        "previous_balance": 0.0,
+        "purchases": 34614.86,
+        "cash_advances": 0.0,
+        "payments": 16370.23
+      }
     }
   ],
   "transactions": [
+    {
+      "date": "2026-12-06",
+      "serial_no": "14715637138",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA Bangalore IN",
+      "amount": 107.5,
+      "is_credit": true,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "serial_no": "14685992918",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "IGST-CI@18%",
+      "amount": 36.54,
+      "is_credit": false,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "serial_no": "14685992914",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "IGST-CI@18%",
+      "amount": 44.85,
+      "is_credit": false,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "serial_no": "14685992911",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA Bangalore IN",
+      "amount": 249.17,
+      "is_credit": false,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "serial_no": "14685992910",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA Bangalore IN",
+      "amount": 0.0,
+      "is_credit": true,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-12-02",
+      "serial_no": "14685992897",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA Bangalore IN",
+      "amount": 13534.36,
+      "is_credit": true,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-11-29",
+      "serial_no": "14668959578",
+      "card_ending": "9009",
+      "card_label": "MC ••9009",
+      "merchant": "AMAZON PAY INDIA PRIVA Bangalore IN",
+      "amount": 13534.36,
+      "is_credit": false,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
+    {
+      "date": "2026-11-27",
+      "serial_no": "14656241246",
+      "card_ending": "9006",
+      "card_label": "AMEX ••9006",
+      "merchant": "RELIANCE DIGITAL T9OE BANGALORE IN",
+      "amount": 10333.33,
+      "is_credit": false,
+      "is_payment": false,
+      "is_emi": false,
+      "is_excluded": false,
+      "source": "5241XXXXXXXX9009_169105_Retail_Sapphiro_NORM.pdf"
+    },
     {
       "date": "2026-10-31",
       "serial_no": "14471319352",
