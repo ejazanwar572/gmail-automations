@@ -3,11 +3,11 @@
 ## 1. Executive Summary
 - Card ending: 2360
 - Current cycle: 2026-12-14 to 2027-01-13
-- Current cycle tracked spend: INR 2.00
-- Data freshness: 76 alerts; cached total INR 1,262,522.20.
+- Current cycle tracked spend: INR 4.00
+- Data freshness: 77 alerts; cached total INR 1,262,524.20.
 
 ## 2. Fee and Waiver Tracker
-- Progress: INR 1,117,689.61 of INR 800,000.00 (100.0%)
+- Progress: INR 1,117,691.61 of INR 800,000.00 (100.0%)
 - Days left: 190
 - Status: Met
 
@@ -16,7 +16,7 @@
 - Status: Met
 
 ## 4. Quarterly Bonus Tracker
-- Progress: INR 718,103.70 of INR 400,000.00 (100.0%)
+- Progress: INR 718,105.70 of INR 400,000.00 (100.0%)
 - Remaining: INR 0.00
 - Status: Met
 
