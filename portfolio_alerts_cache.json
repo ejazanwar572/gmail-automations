@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-17T23:28:07.942369+05:30",
+  "synced_at": "2026-12-18T00:32:44.938662+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,22 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-17",
+        "amount": 15112.5,
+        "merchant": "Agoda Want to convert this spend into EMI? Do it in just 3 e",
+        "subject": "Your transaction was successful",
+        "message_id": "1a285444bb5101f5"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-17",
+        "amount": 33163.35,
+        "merchant": "Booking.com Want to convert this spend into EMI? Do it in ju",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2853afa7ef82a8"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-15",
