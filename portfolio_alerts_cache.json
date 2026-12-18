@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-18T17:44:15.758234+05:30",
+  "synced_at": "2026-12-18T18:48:34.850911+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-18",
+        "amount": 1033.98,
+        "merchant": "Sowbhagya And Co",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2892a40410280a"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-17",
