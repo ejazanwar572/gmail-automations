@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-20T01:26:52.608258+05:30",
+  "synced_at": "2026-12-20T02:31:44.493847+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-20",
+        "amount": 14691.98,
+        "merchant": "Al Haramain Speed Rail King Abdullahsa Want to convert this ",
+        "subject": "Your transaction was successful",
+        "message_id": "1a28feca1411b180"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-19",
