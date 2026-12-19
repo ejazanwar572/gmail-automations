@@ -1,7 +1,15 @@
 {
-  "synced_at": "2026-12-19T23:17:35.884520+05:30",
+  "synced_at": "2026-12-20T00:22:01.990832+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-19",
+        "amount": 50.0,
+        "merchant": "SunilKumar",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a28f6ae2befec57"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-19",
@@ -2393,14 +2401,6 @@
         "merchant": "SULTANRESTAURANTHAMM",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fd18ecaf068686"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-04",
-        "amount": 30.0,
-        "merchant": "VASUDEVELOPERS",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fcd133d1db2a14"
       }
     ],
     "axis_airtel": [

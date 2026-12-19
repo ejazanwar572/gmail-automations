@@ -8,7 +8,7 @@
 
 ## 2. Fee and Waiver Tracker
 - Progress: INR 1,120,185.61 of INR 800,000.00 (100.0%)
-- Days left: 187
+- Days left: 186
 - Status: Met
 
 ## 3. Welcome Benefit Tracker
