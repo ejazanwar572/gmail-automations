@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T20:01:56.537355",
+  "generated_at": "2026-12-19T21:06:15.566818",
   "notes": [
     "Official statement data parsed directly from decrypted HDFC statement PDFs.",
     "Transactions include settled statement line items + unbilled live Gmail alerts."
@@ -3102,6 +3102,15 @@
       "date": "2026-12-16",
       "merchant": "TFS YAMUNA AIRPORT SER",
       "amount": 2.0,
+      "type": "debit",
+      "source": "gmail-api-unbilled",
+      "card_ending": "2360",
+      "card_role": "Primary"
+    },
+    {
+      "date": "2026-12-19",
+      "merchant": "ZUDIO",
+      "amount": 2494.0,
       "type": "debit",
       "source": "gmail-api-unbilled",
       "card_ending": "2360",

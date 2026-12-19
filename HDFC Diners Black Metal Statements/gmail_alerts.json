@@ -691,5 +691,14 @@
     "message_id": "1a27e6dea4a78bbb",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 2494.0,
+    "date": "2026-12-19",
+    "email_date": "2026-12-19T20:05:17+05:30",
+    "merchant": "ZUDIO",
+    "message_id": "1a28eba852b982f7",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]
