@@ -1,7 +1,31 @@
 {
-  "synced_at": "2026-12-19T08:30:09.208235+05:30",
+  "synced_at": "2026-12-19T12:34:10.979387+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-19",
+        "amount": 150.0,
+        "merchant": "Sunfreshchiken",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a28ce474e158333"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-19",
+        "amount": 147.0,
+        "merchant": "THEKOKOFRESH",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a28cdd4efa8c13e"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-19",
+        "amount": 646.23,
+        "merchant": "BharatConnectUtilitie",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a28cbbcf5d9d970"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-17",
@@ -2377,30 +2401,6 @@
         "merchant": "SagamRavindraReddy",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fcca2b1c6f890c"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-04",
-        "amount": 40.0,
-        "merchant": "SEASONS",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fcca1c23828802"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-04",
-        "amount": 40.0,
-        "merchant": "CafeLevistaGTP",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fcbcea15e90c04"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-03",
-        "amount": 14.0,
-        "merchant": "SagamRavindraReddy",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fc72f8091585fd"
       }
     ],
     "axis_airtel": [
