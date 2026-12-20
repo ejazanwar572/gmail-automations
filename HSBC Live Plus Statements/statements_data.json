@@ -921,6 +921,15 @@
       "message_id": "1a28aaa1c8dd2d19",
       "source": "gmail-api",
       "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 1725.0,
+      "date": "2026-12-20",
+      "email_date": "2026-12-20T12:44:39+00:00",
+      "merchant": "MR DIY",
+      "message_id": "1a2937b9be5bb246",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
     }
   ]
 }
