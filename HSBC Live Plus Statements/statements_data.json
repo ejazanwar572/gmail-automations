@@ -930,6 +930,15 @@
       "message_id": "1a2937b9be5bb246",
       "source": "gmail-api",
       "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 370.0,
+      "date": "2026-12-20",
+      "email_date": "2026-12-20T13:45:34+00:00",
+      "merchant": "SWIGGY",
+      "message_id": "1a293b3606d25a3c",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
     }
   ]
 }
