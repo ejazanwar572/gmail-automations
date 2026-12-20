@@ -1,7 +1,7 @@
 {
   "alert_count": 78,
   "annual_fee": {
-    "days_left": 186,
+    "days_left": 185,
     "fee_amount": 10000.0,
     "met": true,
     "period_end": "2027-06-24",
@@ -13,7 +13,7 @@
   "caps": {
     "billing_cycle": {
       "daily_cap": 10000,
-      "days_remaining": 24,
+      "days_remaining": 23,
       "earned": 0,
       "end_date": "2027-01-13",
       "flight_spend_capacity": 75000,
@@ -32,7 +32,7 @@
     },
     "calendar_month": {
       "daily_cap": 10000,
-      "days_remaining": 11,
+      "days_remaining": 10,
       "earned": 10000,
       "end_date": "2026-12-31",
       "flight_spend_capacity": 0,
@@ -82,11 +82,11 @@
     "total_cycle_points": 80,
     "transaction_count": 3
   },
-  "generated_at": "2026-12-20T23:57:10.238748+05:30",
+  "generated_at": "2026-12-21T01:01:43.425199+05:30",
   "quarterly_bonus": {
     "bonus_points": 10000,
     "daily_runrate_needed": 0.0,
-    "days_left": 11,
+    "days_left": 10,
     "label": "Q4 2026",
     "met": true,
     "progress": 100.0,
@@ -108,7 +108,7 @@
     "total_redeemed": 78330,
     "unbilled_accrual_points": 10080
   },
-  "run_id": "df954164-6de0-4445-a82d-50881878f9be",
+  "run_id": "b3c52407-464b-4735-b948-618cca76d555",
   "schema_version": 1,
   "welcome": {
     "days_left": 0,
