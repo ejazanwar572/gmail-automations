@@ -1,7 +1,15 @@
 {
-  "synced_at": "2026-12-21T18:51:55.071471+05:30",
+  "synced_at": "2026-12-21T19:56:13.827331+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-21",
+        "amount": 300.0,
+        "merchant": "MDMeatCenter",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a298c9afe5fb60e"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-21",
@@ -2393,14 +2401,6 @@
         "merchant": "BLITTIWALA",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fd86ff0e39eeaf"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-07",
-        "amount": 110.0,
-        "merchant": "MAYAMOMOSSHOP",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fd85fa317b45c3"
       }
     ],
     "axis_airtel": [
