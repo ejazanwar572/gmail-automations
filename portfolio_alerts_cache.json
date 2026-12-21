@@ -1,7 +1,23 @@
 {
-  "synced_at": "2026-12-21T19:56:13.827331+05:30",
+  "synced_at": "2026-12-21T21:00:42.362977+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-21",
+        "amount": 30.0,
+        "merchant": "SRIVENKATESHWARARICE",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a299203c92d3392"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-21",
+        "amount": 20.0,
+        "merchant": "PrathapS",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2991f32fc95e0d"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-21",
@@ -2385,22 +2401,6 @@
         "merchant": "Srishyambhojanalaya",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fdd28523f5d710"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-07",
-        "amount": 40.0,
-        "merchant": "NEWUDUPIGRANDVEG",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fdc1357c23bf42"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-07",
-        "amount": 270.0,
-        "merchant": "BLITTIWALA",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fd86ff0e39eeaf"
       }
     ],
     "axis_airtel": [
