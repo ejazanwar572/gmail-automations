@@ -1,7 +1,23 @@
 {
-  "synced_at": "2026-12-21T17:47:35.474851+05:30",
+  "synced_at": "2026-12-21T18:51:55.071471+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-21",
+        "amount": 30.0,
+        "merchant": "Zamzamfancystore",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a298beba02e13c1"
+      },
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2026-12-21",
+        "amount": 42.0,
+        "merchant": "HSRTimesquareCB",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a298928b23636e1"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-21",
@@ -2385,22 +2401,6 @@
         "merchant": "MAYAMOMOSSHOP",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fd85fa317b45c3"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-06",
-        "amount": 85.0,
-        "merchant": "NIRBHAYKRISHNAVARSHNE",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fd66fea2778e11"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-06",
-        "amount": 50.0,
-        "merchant": "Nadeemi",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fd66e3aa46414a"
       }
     ],
     "axis_airtel": [
