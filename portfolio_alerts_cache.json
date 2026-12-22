@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-22T19:27:01.365400+05:30",
+  "synced_at": "2026-12-22T20:31:45.988123+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-22",
+        "amount": 9702.0,
+        "merchant": "Www.saudiairlines.com Saudiairlinessa What\u2019s more? You can c",
+        "subject": "Your transaction was successful",
+        "message_id": "1a29e217b101efe5"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-20",
