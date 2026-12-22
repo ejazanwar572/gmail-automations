@@ -17,7 +17,7 @@
     "spend": 2825.0,
     "start": "2026-12-14"
   },
-  "generated_at": "2026-12-22T22:37:06.210770+05:30",
+  "generated_at": "2026-12-22T23:41:33.042871+05:30",
   "period_totals": {
     "cashback": {
       "current_cycle": 115.48,
@@ -28,7 +28,7 @@
       "lifetime": 95103.66
     }
   },
-  "run_id": "2f9b831a-4ce5-42c1-b15b-21e35fb62dcb",
+  "run_id": "6c765889-85b0-47a3-b327-56fd972de0d4",
   "schema_version": 2,
   "shared_cap": {
     "cap": 1200.0,
