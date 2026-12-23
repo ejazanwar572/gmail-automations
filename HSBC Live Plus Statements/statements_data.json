@@ -948,6 +948,15 @@
       "message_id": "1a2a13d8f6655ebc",
       "source": "gmail-api",
       "subject": "Credit Card Transaction Alert"
+    },
+    {
+      "amount": 212.0,
+      "date": "2026-12-23",
+      "email_date": "2026-12-23T06:49:11+00:00",
+      "merchant": "BLINKIT",
+      "message_id": "1a2a1a942270f37d",
+      "source": "gmail-api",
+      "subject": "Credit Card Transaction Alert"
     }
   ]
 }
