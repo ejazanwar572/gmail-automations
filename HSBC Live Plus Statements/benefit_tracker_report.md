@@ -3,12 +3,12 @@
 ## 1. Executive Summary
 - Card ending: 8690
 - Current cycle: 2026-12-14 to 2027-01-13
-- Current cycle tracked spend: INR 2,825.00
-- Current cycle cashback earned: INR 115.48
-- Data freshness: 104 alerts; cached total INR 95,109.66.
+- Current cycle tracked spend: INR 3,064.00
+- Current cycle cashback earned: INR 139.38
+- Data freshness: 105 alerts; cached total INR 95,348.66.
 
 ## 2. Fee and Waiver Tracker
-- Progress: INR 95,103.66 of INR 200,000.00 (47.6%)
+- Progress: INR 95,342.66 of INR 200,000.00 (47.7%)
 - Days left: 187
 - Status: In progress
 
@@ -18,5 +18,5 @@
 
 ## 4. Shared Cashback Cap (10% Dining, Food Delivery, Grocery)
 - Cap: INR 1,200.00 per billing cycle
-- Earned: INR 86.00
-- Remaining: INR 1,114.00
+- Earned: INR 109.90
+- Remaining: INR 1,090.10
