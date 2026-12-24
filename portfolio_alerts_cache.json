@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-23T13:47:01.368063+05:30",
+  "synced_at": "2026-12-24T22:22:58.545310+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,38 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-24",
+        "amount": 1388.92,
+        "merchant": "Keeta Sa",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2a83c81cd3961b"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-24",
+        "amount": 220.99,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2a72b5e3e07b79"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-24",
+        "amount": 270.34,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2a70710c57efa7"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-24",
+        "amount": 2.0,
+        "merchant": "Uber Gurgaon In",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2a48e6ecfebd7f"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-22",
