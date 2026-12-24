@@ -700,5 +700,14 @@
     "message_id": "1a28eba852b982f7",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 2.0,
+    "date": "2026-12-23",
+    "email_date": "2026-12-23T21:10:48+05:30",
+    "merchant": "TFS YAMUNA AIRPORT SER",
+    "message_id": "1a2a38ff0ac12f5d",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]
