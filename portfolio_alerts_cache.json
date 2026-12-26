@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-24T23:36:42.489858+05:30",
+  "synced_at": "2026-12-26T10:58:31.402928+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,222 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-26",
+        "amount": 311.75,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae978c38f7fbc"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-26",
+        "amount": 444.19,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae9636d90f084"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-26",
+        "amount": 259.17,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae9527ef1b613"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 520.58,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae47c1b89623d"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 467.75,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae464aac2a2a3"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 433.28,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae334856556bb"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 346.23,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ae318873a0d8e"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 3455.82,
+        "merchant": "Noon.com Sa Want to convert this spend into EMI? Do it in ju",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2adea249af6f13"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 138.14,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2adb0f3a4ed1d2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 502.48,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad9d1a41374fc"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 450.39,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad9860e4b662d"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 536.95,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad5350f366f89"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 536.95,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad4f58a407322"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 816.21,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad26652151846"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 890.62,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad2436c9ad3e2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 890.37,
+        "merchant": "Uber",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad1c9bb37b99a"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 537.45,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad1850deb8676"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 554.81,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad16184d636f9"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 485.11,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ad05fb9c3c125"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 571.92,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2acff79e370b81"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 502.23,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2acfc583e4d0bc"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 1165.66,
+        "merchant": "Al Romnsiah Co Makkah Sa",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2acd401e82e255"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 6.45,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2aa64f001d6004"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 398.56,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2aa5085e7ca028"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 173.61,
+        "merchant": "Mesbah Est Makkah Sa",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2aa1070c0c9f8a"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 818.47,
+        "merchant": "Express Food Company Jeddah Sa",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2aa07a76ae002c"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-25",
+        "amount": 1364.11,
+        "merchant": "Thawb Almaqam Almutawar Makkah Sa",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2a9db5b761c9fc"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-24",
