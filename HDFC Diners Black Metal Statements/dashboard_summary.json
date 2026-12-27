@@ -82,7 +82,7 @@
     "total_cycle_points": 80,
     "transaction_count": 4
   },
-  "generated_at": "2026-12-27T12:51:25.910663+03:00",
+  "generated_at": "2026-12-27T13:54:46.656662+03:00",
   "quarterly_bonus": {
     "bonus_points": 10000,
     "daily_runrate_needed": 0.0,
@@ -108,7 +108,7 @@
     "total_redeemed": 78330,
     "unbilled_accrual_points": 10080
   },
-  "run_id": "c7f55ead-6fc6-4bf2-b58c-04a6362a27c6",
+  "run_id": "86c3b6fd-156f-462d-ba82-d2b07f33ee02",
   "schema_version": 1,
   "welcome": {
     "days_left": 0,
