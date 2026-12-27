@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-27T12:13:55.464164+05:30",
+  "synced_at": "2026-12-27T13:17:09.521635+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-27",
+        "amount": 3646.0,
+        "merchant": "Booking.com Want to convert this spend into EMI? Do it in ju",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2b647581977db2"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-27",
