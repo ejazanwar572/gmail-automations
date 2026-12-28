@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-27T22:51:23.192741+05:30",
+  "synced_at": "2026-12-28T19:07:32.892723+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,46 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-28",
+        "amount": 7599.07,
+        "merchant": "Golden Sands (5) Hotel Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2bcb56638d7018"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-28",
+        "amount": 1013.21,
+        "merchant": "Golden Sands (5) Hotel Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2bcb3113d93214"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-28",
+        "amount": 2051.75,
+        "merchant": "Safe Trip Limousine Ll Dubai Ae Want to convert this spend i",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2bcad62a1954a3"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-28",
+        "amount": 593.74,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2ba1e584a6f7a6"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-28",
+        "amount": 992.06,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2b94b21cd5620c"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-27",
