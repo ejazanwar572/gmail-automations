@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-29T23:54:12.815524+05:30",
+  "synced_at": "2026-12-30T00:58:31.749202+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 1350.47,
+        "merchant": "J796 Alshaya Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c31f57716e567"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-29",
