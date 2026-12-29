@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-29T14:14:53.867159+05:30",
+  "synced_at": "2026-12-29T15:19:10.383865+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-29",
+        "amount": 687.98,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c1184ab715cdb"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-28",
