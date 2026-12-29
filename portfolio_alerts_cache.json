@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T00:58:31.749202+05:30",
+  "synced_at": "2026-12-30T02:02:39.686787+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,14 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 535.09,
+        "merchant": "Noon Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c355a08861b04"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-30",
