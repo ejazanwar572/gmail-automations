@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T23:00:04.055618+05:30",
+  "synced_at": "2026-12-31T00:04:14.684455+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,22 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 319.27,
+        "merchant": "Village Express Superm Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c82f07e916e6e"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 1353.69,
+        "merchant": "Lebanese Village Grill Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c8296d8147d7c"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-30",
