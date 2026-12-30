@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T21:55:55.094563+05:30",
+  "synced_at": "2026-12-30T23:00:04.055618+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,38 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 510.83,
+        "merchant": "Rta Sharaf Dg Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c7f7c309cc44c"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 510.83,
+        "merchant": "Rta Sharaf Dg Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c7f74c23d833c"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 538.41,
+        "merchant": "Masoud Naser Asadi Gene Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c7e76feb1d1df"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 4342.02,
+        "merchant": "Fakhruddin Khuman Dubai Ae Want to convert this spend into E",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c7cac3dad2ae1"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-30",
