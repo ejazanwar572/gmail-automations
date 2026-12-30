@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30T13:21:15.886853+05:30",
+  "synced_at": "2026-12-30T14:25:08.220504+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,38 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 383.12,
+        "merchant": "Careem",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c61e351ff5187"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 1466.58,
+        "merchant": "1673 Life Phy Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c6185eab88563"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 44.7,
+        "merchant": "Day To Day Karama Mall Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c60b3564e77c2"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-30",
+        "amount": 3087.17,
+        "merchant": "Day To Day Karama Mall Dubai Ae Want to convert this spend i",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2c609d04418fca"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-30",
