@@ -1,9 +1,9 @@
 {
-  "alert_count": 79,
-  "cached_total": 1265020.2,
+  "alert_count": 80,
+  "cached_total": 1265022.2,
   "card_ending": "2360",
   "card_name": "HDFC Diners Black Metal Credit Card",
-  "latest_alert_date": "2026-12-23",
+  "latest_alert_date": "2026-12-31",
   "message_ids_seen": [
     "19f18ae077518d99",
     "19f197a6dfbf8000",
@@ -83,9 +83,10 @@
     "1a27de867986a1a3",
     "1a27e6dea4a78bbb",
     "1a28eba852b982f7",
-    "1a2a38ff0ac12f5d"
+    "1a2a38ff0ac12f5d",
+    "1a2c8626672eaabc"
   ],
-  "parsed_count": 79,
+  "parsed_count": 80,
   "queried_message_ids": [
     "19f18ae077518d99",
     "19f197a6dfbf8000",
@@ -165,14 +166,15 @@
     "1a27de867986a1a3",
     "1a27e6dea4a78bbb",
     "1a28eba852b982f7",
-    "1a2a38ff0ac12f5d"
+    "1a2a38ff0ac12f5d",
+    "1a2c8626672eaabc"
   ],
   "query": "from:alerts@hdfcbank.bank.in subject:\"A payment was made using your Credit Card\" \"ending 2360\" -in:trash -in:spam",
   "redemption_count": 5,
-  "run_id": "fc48ca57-1789-41e9-87eb-93acf5af93e8",
+  "run_id": "c5cfc6ed-e2cd-4856-8be3-4146e108eb77",
   "skipped_duplicate_count": 0,
   "source": "gmail-api",
-  "synced_at": "2026-12-30T18:31:14.804850+00:00",
+  "synced_at": "2026-12-30T19:35:23.793136+00:00",
   "total_points_redeemed": 78330,
-  "unique_alert_count": 79
+  "unique_alert_count": 80
 }

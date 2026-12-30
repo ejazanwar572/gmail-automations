@@ -709,5 +709,14 @@
     "message_id": "1a2a38ff0ac12f5d",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 2.0,
+    "date": "2026-12-31",
+    "email_date": "2026-12-31T00:47:01+05:30",
+    "merchant": "ELITEASSIST TECHNOLOGY",
+    "message_id": "1a2c8626672eaabc",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]
