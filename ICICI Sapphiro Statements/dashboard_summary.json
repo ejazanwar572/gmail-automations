@@ -2,10 +2,10 @@
   "fy_label": "FY 2026-27",
   "anniversary_label": "Aug 2026 – Jul 2027",
   "q_label": "Q4 2026",
-  "q_days_left": 1,
+  "q_days_left": 0,
   "sync_metadata": {
     "alert_count": 9,
-    "last_synced": "2026-12-31T01:05:35.736898+05:30",
+    "last_synced": "2026-12-31T02:09:41.789204+05:30",
     "status": "ok"
   },
   "portfolio": {
