@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-31T02:12:18.773723+05:30",
+  "synced_at": "2027-01-01T05:47:40.214844+05:30",
   "cards": {
     "sbi_phonepe": [
       {
@@ -3262,6 +3262,62 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 572.02,
+        "merchant": "Noon Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cd2f2e9ab9469"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 817.17,
+        "merchant": "Texas Chicken Souq Al J Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cbd34ecfc078f"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 510.73,
+        "merchant": "Sheikh Zayed Grand Mos Abu Dhabi Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cb8ddc3f47657"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 102.15,
+        "merchant": "Wardat Al Mawardi B Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cb79faa7ae2ee"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 178.75,
+        "merchant": "Rara Avis Cafe Abudhabi Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cb77c513b5f5f"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 1276.82,
+        "merchant": "Rta Tom Gubaiba Statio Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cac74b3ea8c47"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2026-12-31",
+        "amount": 1276.82,
+        "merchant": "Rta Tom Gubaiba Statio Dubai Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2cac6f0a5adf9f"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-30",
