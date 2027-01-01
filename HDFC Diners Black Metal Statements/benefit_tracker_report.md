@@ -8,7 +8,7 @@
 
 ## 2. Fee and Waiver Tracker
 - Progress: INR 1,120,189.61 of INR 800,000.00 (100.0%)
-- Days left: 175
+- Days left: 174
 - Status: Met
 
 ## 3. Welcome Benefit Tracker
@@ -16,9 +16,9 @@
 - Status: Met
 
 ## 4. Quarterly Bonus Tracker
-- Progress: INR 720,603.70 of INR 400,000.00 (100.0%)
-- Remaining: INR 0.00
-- Status: Met
+- Progress: INR 0.00 of INR 400,000.00 (0.0%)
+- Remaining: INR 400,000.00
+- Status: In progress
 
 ## 5. Points Summary
 - Total estimated points: 112,188
