@@ -718,5 +718,14 @@
     "message_id": "1a2c8626672eaabc",
     "source": "gmail-api",
     "subject": "A payment was made using your Credit Card"
+  },
+  {
+    "amount": 22350.0,
+    "date": "2027-01-02",
+    "email_date": "2027-01-02T15:05:51+05:30",
+    "merchant": "YATRA FLIGHT VIA SMART",
+    "message_id": "1a2d5c16901e2bf5",
+    "source": "gmail-api",
+    "subject": "A payment was made using your Credit Card"
   }
 ]

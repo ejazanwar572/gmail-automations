@@ -1,7 +1,15 @@
 {
-  "synced_at": "2027-01-01T13:16:43.704335+05:30",
+  "synced_at": "2027-01-02T15:44:49.973887+05:30",
   "cards": {
     "sbi_phonepe": [
+      {
+        "card_id": "sbi_phonepe",
+        "date": "2027-01-02",
+        "amount": 814.42,
+        "merchant": "JioRecharge",
+        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
+        "message_id": "1a2d46f6b73d6d79"
+      },
       {
         "card_id": "sbi_phonepe",
         "date": "2026-12-22",
@@ -2393,14 +2401,6 @@
         "merchant": "BRAMHALINGESWARAJUICE",
         "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
         "message_id": "19fe5067fd409e50"
-      },
-      {
-        "card_id": "sbi_phonepe",
-        "date": "2026-08-09",
-        "amount": 40.0,
-        "merchant": "Dravidfruits",
-        "subject": "Transaction Alert from PhonePe SBI card SELECT BLACK",
-        "message_id": "19fe48c49d2853bd"
       }
     ],
     "axis_airtel": [
@@ -3262,6 +3262,30 @@
       }
     ],
     "federal_scapia": [
+      {
+        "card_id": "federal_scapia",
+        "date": "2027-01-02",
+        "amount": 3926.02,
+        "merchant": "Lc Au01 Addf Supermark Abu Dhabi Ae Want to convert this spe",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2d31b4441d7cd6"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2027-01-01",
+        "amount": 603.61,
+        "merchant": "Noon Ae",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2d229d3e11e623"
+      },
+      {
+        "card_id": "federal_scapia",
+        "date": "2027-01-01",
+        "amount": 2678.9,
+        "merchant": "Noon.com Ae Want to convert this spend into EMI? Do it in ju",
+        "subject": "Your transaction was successful",
+        "message_id": "1a2d17576b97ffcd"
+      },
       {
         "card_id": "federal_scapia",
         "date": "2026-12-31",
